@@ -95,16 +95,21 @@ The Zoom, Meet, Slides and ChatGPT surfaces create anonymous rooms: Free limits,
 
 ## Documentation
 
-Detailed documentation belongs in `docs/`, one file per topic, each linked from this table. **Only `docs/contracts/` is in this snapshot** (the invoice service's API contract). The other files below do not exist yet: writing them from the code is part of the course. When you write one, put it at its path here, and don't cite a file from this table as a source until it exists.
+Detailed documentation belongs in `docs/`, one file per topic, each linked from this table; [`docs/README.md`](docs/README.md) is the index. `docs/TESTS.md` and `docs/BACKLOG.md` do not exist yet: when you write one, put it at its path here, and don't cite a file from this table as a source until it exists.
 
 | File | What it covers |
 |---|---|
+| `docs/README.md` | The index: which doc answers which question, and how the docs are kept true |
 | `docs/architecture.md` | How the parts fit: request paths, the credentials and what each may do, realtime updates, rate limits |
 | `docs/permissions.md` | Roles, permissions, and where each is checked |
-| `docs/flows.md` | Journeys with side effects: opening, closing and keeping a room, surveys, email |
+| `docs/flows.md` | Journeys with side effects: opening, closing and keeping a room, surveys, email, scheduled work |
 | `docs/api.md` | The REST API and both MCP servers: every tool, its scope and its errors |
 | `docs/integrations.md` | Clerk, Supabase, Netlify, Zoom, Google, OpenAI and OpenRouter: what is configured where |
 | `docs/variables.md` | Every environment variable: what it does and who sets it |
+| `docs/automation.md` | AI moderation as an agent card: inputs, outputs, limits and what code enforces |
+| `docs/contracts/` | The invoice service's API contract |
+| `docs/product/` | The product from the user's side: value proposition, journeys, surfaces, glossary |
+| `docs/product/analytics/` | Dated behaviour-analytics snapshots (Microsoft Clarity) |
 | `docs/TESTS.md` | What the tests cover and which command runs which suite |
 | `docs/BACKLOG.md` | Deferred work, each item with the reason it waits |
 

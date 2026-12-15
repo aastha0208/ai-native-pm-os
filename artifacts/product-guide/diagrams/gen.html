@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>gen</title>
+<style>@font-face{font-family:"Virgil";src:url("lib/Virgil.woff2") format("woff2")}body{font-family:Virgil}</style>
+<script>window.EXCALIDRAW_ASSET_PATH="/lib/";</script>
+<script src="lib/react.production.min.js"></script>
+<script src="lib/react-dom.production.min.js"></script>
+<script src="lib/excalidraw.production.min.js"></script>
+<script src="scenes.js"></script>
+</head><body><p id="log">working…</p><div id="out"></div>
+<script>
+(async () => {
+  const log = m => document.getElementById("log").textContent += " | " + m;
+  try {
+    await document.fonts.load('20px "Virgil"');
+    const L = window.ExcalidrawLib;
+    for (const [name, skel] of Object.entries(window.SCENES)) {
+      const elements = L.convertToExcalidrawElements(skel, { regenerateIds: false });
+      const svg = await L.exportToSvg({ elements, appState: { exportBackground: true, viewBackgroundColor: "#ffffff" }, files: null, exportPadding: 24 });
+      document.getElementById("out").appendChild(svg.cloneNode(true));
+      await fetch("/save?name=" + name, { method: "POST", body: svg.outerHTML });
+      await fetch("/save?name=" + name + "_json", { method: "POST", body: JSON.stringify({ type: "excalidraw/clipboard", elements, files: {} }) });
+      log(name + " " + svg.outerHTML.length);
+    }
+    log("done");
+  } catch (e) { log("ERR " + e.message + " " + e.stack); }
+})();
+</script></body></html>

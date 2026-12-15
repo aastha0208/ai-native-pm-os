@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>mm</title>
+<script src="lib/mermaid.min.js"></script>
+</head><body><p id="log">working…</p><div id="out"></div>
+<script>
+const CLS = `
+  classDef people fill:#EFEAF4,stroke:#655D74,color:#1C1626
+  classDef app fill:#FFB338,stroke:#8A5A00,color:#1A1200,font-weight:bold
+  classDef store fill:#E3F4EC,stroke:#237452,color:#1C1626
+  classDef helper fill:#FFFFFF,stroke:#655D74,color:#1C1626
+  classDef ok fill:#E3F4EC,stroke:#237452,color:#1C1626
+  classDef wait fill:#FFF4E0,stroke:#8A5A00,color:#1C1626
+  classDef bad fill:#FBE3E7,stroke:#B12F46,color:#1C1626`;
+window.SRC = {
+big: `flowchart LR
+  subgraph People["People and programs"]
+    direction TB
+    P1["Audience phones"]
+    P2["Host's laptop"]
+    P3["The wall (projector)"]
+    P4["Zoom, Meet, Slides, ChatGPT"]
+    P5["AI agents and scripts"]
+  end
+  APP(["AskOne<br/>one web app"])
+  P1 & P2 & P3 & P4 & P5 --> APP
+  APP -- "saves and reads" --> DB[("Database<br/>(Supabase)")]
+  APP -- "which plan?" --> CK["Sign-in and plans<br/>(Clerk)"]
+  APP -- "is this question OK?" --> AI["AI moderator<br/>(OpenRouter)"]
+  APP -- "sends the summary" --> ML["Email<br/>(Resend)"]
+  class P1,P2,P3,P4,P5 people
+  class APP app
+  class DB store
+  class CK,AI,ML helper
+${CLS}`,
+ask: `flowchart TB
+  Q["Someone asks<br/>on their phone"] --> S["Saved as waiting"] --> D{"AI check<br/>within 2.5 s"}
+  D -- "sure it's fine" --> OK["Shown to everyone"]
+  D -- "unsure, or AI down" --> W["Waits for a person"]
+  D -- "sure it's abuse" --> H["Hidden"]
+  W --> M{"Moderator"}
+  M -- "approves" --> OK
+  M -- "rejects" --> H
+  OK --> WALL["The wall and<br/>every phone"]
+  class Q,WALL people
+  class S,D app
+  class OK ok
+  class W,M wait
+  class H bad
+${CLS}`,
+live: `sequenceDiagram
+  participant W as The wall
+  participant A as AskOne
+  participant D as Database
+  loop Every 5 seconds
+    W->>A: Anything new?
+    A->>D: Read the latest
+    D-->>A: Top questions
+    A-->>W: Fresh page
+  end
+  Note over W,D: Phones and the host's screen do the same.<br/>A new vote can take up to 5 s to appear.`,
+keys: `flowchart LR
+  A1["Audience"] -- "signed cookie, no account" --> G
+  A2["Hosts and moderators"] -- "Clerk sign-in" --> G
+  A3["Agents and scripts"] -- "API key or admin sign-in" --> G
+  A4["The wall"] -- "no pass needed" --> G
+  G{{"AskOne checks<br/>every request"}} -- "the only key" --> DB[("Database")]
+  B["Any browser"] -.-x|"never directly"| DB
+  class A1,A2,A3,A4 people
+  class G app
+  class DB store
+  class B bad
+${CLS}`,
+plan: `flowchart LR
+  H["Host presses<br/>Open room"] --> C["Clerk: which plan?"] --> N{"Database counts<br/>the open rooms"}
+  N -- "room left" --> Y["Room opens, its limits<br/>stamped on it"]
+  N -- "at the limit" --> X["Close a room first"]
+  class H people
+  class C helper
+  class N store
+  class Y ok
+  class X bad
+${CLS}`,
+tidy: `stateDiagram-v2
+  direction LR
+  [*] --> Open: started in Zoom, Meet, Slides or ChatGPT
+  Open --> Closed: after 48 hours
+  Closed --> Deleted: 7 days later
+  Deleted --> [*]
+  Open --> Kept: keep link and sign-up
+  Closed --> Kept: keep link and sign-up
+  Kept: Kept in an organization, same codes and links
+  classDef ok fill:#E3F4EC,stroke:#237452,color:#1C1626
+  classDef bad fill:#FBE3E7,stroke:#B12F46,color:#1C1626
+  classDef wait fill:#FFF4E0,stroke:#8A5A00,color:#1C1626
+  class Kept ok
+  class Deleted bad
+  class Closed wait`
+};
+(async () => {
+  const log = m => document.getElementById("log").textContent += " | " + m;
+  try {
+    mermaid.initialize({ startOnLoad: false, securityLevel: "strict", theme: "base", htmlLabels: false,
+      fontFamily: "Arial, Helvetica, sans-serif",
+      flowchart: { htmlLabels: false, curve: "basis", padding: 14 }, sequence: { mirrorActors: false },
+      themeVariables: { fontFamily: "Arial, Helvetica, sans-serif", fontSize: "16px", primaryColor: "#FFF4E0",
+        primaryBorderColor: "#8A5A00", primaryTextColor: "#1C1626", lineColor: "#655D74", textColor: "#1C1626",
+        secondaryColor: "#EFEAF4", tertiaryColor: "#FFFFFF", clusterBkg: "#F6F3F9", clusterBorder: "#C9C1D6",
+        edgeLabelBackground: "#FFFFFF", actorBkg: "#EFEAF4", actorBorder: "#655D74", noteBkgColor: "#FFF4E0",
+        noteBorderColor: "#8A5A00", labelBoxBkgColor: "#FFF4E0", signalColor: "#1C1626" } });
+    for (const [name, src] of Object.entries(window.SRC)) {
+      const { svg } = await mermaid.render("mm-" + name, src);
+      const d = document.createElement("div"); d.innerHTML = svg; document.getElementById("out").appendChild(d);
+      await fetch("/save?name=mm_" + name, { method: "POST", body: svg });
+      await fetch("/save?name=mm_" + name + "_src", { method: "POST", body: src });
+      log(name + " " + svg.length + (svg.includes("foreignObject") ? " FO" : ""));
+    }
+    log("done");
+  } catch (e) { log("ERR " + e.message); }
+})();
+</script></body></html>

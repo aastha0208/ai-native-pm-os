@@ -1,0 +1,54 @@
+# AskOne product guide: the artifact template
+
+`index.html` is the source of the **AskOne product guide**, an interactive page published as a private claude.ai artifact. This folder is the template for refreshing it: change the facts here, check them, and republish over the same artifact so its link keeps working.
+
+To refresh it, ask Claude Code to *"refresh the product guide"*: the project skill [`.claude/skills/refresh-product-guide`](../../.claude/skills/refresh-product-guide/SKILL.md) runs the steps below.
+
+| | |
+|---|---|
+| Artifact title | AskOne product guide |
+| Artifact slug | `5040cd21-6e81-4d95-8d77-7756d79d11e4` |
+| Link | https://claude.ai/artifact/AunEevBTQk9vMoULWdJfw9 (private to its owner; sharing is done in claude.ai) |
+| Published from | this folder's `index.html`, as the artifact's `index.html` |
+| Facts come from | the docs in [`docs/`](../../docs/README.md), which cite the code; the code wins where they disagree |
+
+## What's in the page, and where each tab's facts live
+
+One self-contained HTML file: no outside requests except Google Fonts (the artifact's rules block outside loads; the page falls back to system fonts). Styling copies AskOne's own tokens from [`design/tokens.css`](../../design/tokens.css). Tabs switch by URL hash (`#value`, `#journeys`, …).
+
+| Tab (hash) | Markup | Data in the page's script | Source of truth |
+|---|---|---|---|
+| Value proposition (`#value`) | `id="v-value"` | `MODES`, `Q` (sample room), `SEG`, `JOBS`, `FEATS`, `PL`, `U`, `G` | [docs/product/value-proposition.md](../../docs/product/value-proposition.md) |
+| User journeys (`#journeys`) | `id="v-journeys"` | `J` (steps and screen sketches), `OQ` | [docs/product/journeys.md](../../docs/product/journeys.md) |
+| Surfaces (`#surfaces`) | `id="v-surfaces"` | `WHO`, `GROUPS`, `S` | [docs/product/surfaces.md](../../docs/product/surfaces.md) |
+| AI and code (`#ai`) | `id="v-ai"` (cards and notes are static HTML) | `SC` (when to use which), `M` (what each door can do), `L` (listings) | [docs/api.md](../../docs/api.md) |
+| How it works, Excalidraw (`#simple`) | `id="v-simple"`, six inline SVGs | `<script id="x-<key>">` copy data | [diagrams/scenes.js](diagrams/scenes.js) |
+| How it works, Mermaid (`#mermaid`) | `id="v-mermaid"`, six inline SVGs | `<script id="m-<key>">` copy data | [diagrams/mm.html](diagrams/mm.html) |
+| Analytics insights (`#insights`) | `id="v-insights"` (static HTML) | `D` (dead-click chart) | [docs/product/analytics/](../../docs/product/analytics/) |
+| System design, technical (`#system`) | `id="v-system"` | `N`, `E`, `F` (diagram and flows), `FACTS`, `LIM`, `ENT` | [docs/architecture.md](../../docs/architecture.md), [docs/flows.md](../../docs/flows.md) |
+
+Every fact on the page carries a source chip (`<span class="src">`, or `class="src inf"` when inferred). Keep that when you change a fact.
+
+The `<meta name="claude:search">` description must list the tabs as they are: update it when a tab is added, removed or renamed.
+
+## Refreshing
+
+1. **Find what changed.** Compare the code with the docs (the `document-app` skill's check mode: "check our docs against the code"), or start from the change you were asked to reflect. Update the doc first, then the page.
+2. **Edit `index.html`.** Change the data blocks or the static markup listed above. Keep facts, source chips and the "what I don't know" sections in step with the docs.
+3. **Redraw only if a drawing's facts changed.** Edit the scene in [diagrams/scenes.js](diagrams/scenes.js) (Excalidraw) or the source in [diagrams/mm.html](diagrams/mm.html) (Mermaid), keeping the six keys `big, ask, live, keys, plan, tidy`, then:
+
+   ```sh
+   sh artifacts/product-guide/diagrams/fetch-libs.sh          # once: pinned Excalidraw 0.17.6, Mermaid 11.4.1, React 18.3.1
+   python artifacts/product-guide/diagrams/serve.py 8765      # serves the folder; POST /save writes out/<name>.svg
+   ```
+
+   Open `http://127.0.0.1:8765/gen.html` (Excalidraw) and `http://127.0.0.1:8765/mm.html` (Mermaid) in a browser and wait for "done", then:
+
+   ```sh
+   python -I artifacts/product-guide/diagrams/splice.py artifacts/product-guide/index.html artifacts/product-guide/diagrams/out
+   ```
+
+   `splice.py` replaces the twelve figures and the copy buttons' data, keeping each figure's label. Run on unchanged renders it reproduces the page byte for byte. Stop the server afterwards.
+4. **Check it in a browser** at about 375 px and 1280 px wide: every tab opens on its own, nothing spills sideways (wide diagrams and tables scroll inside their frame), no script errors, and every picker responds (click buttons one at a time: they redraw themselves).
+5. **Republish over the same artifact.** With the claude-artifacts tools: `get_artifact` for the live version and its read mode, then `publish_files` with the slug above, `base_version` set to that version, `shared_live` if it is shared, and `files: [{as: "index.html", path: <absolute path to this index.html>}]`. Never create a new artifact for a refresh: the link would change.
+6. **Commit** `index.html`, any changed tool and the docs together, so the page and its sources move as one.
