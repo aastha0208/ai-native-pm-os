@@ -332,7 +332,7 @@ footer{padding:28px 0 48px;color:var(--mute);font-size:13.5px;border-top:1px sol
     <div><b>24 of 25</b><span>abusive, spam or nonsense questions caught. The 25th was held for a person</span></div>
     <div><b>195 ms</b><span>median time to a decision</span></div>
   </div>
-  <p><span class="src">src/lib/metadata.ts:91 · the team's own 100-question check, 2 Dec 2026</span></p>
+  <p><span class="src">src/components/screens/Landing.tsx:91 · the team's own 100-question check, 2 Dec 2026</span></p>
 </section>
 
 <section id="gaps">
@@ -810,7 +810,7 @@ footer{padding:28px 0 48px;color:var(--mute);font-size:13.5px;border-top:1px sol
 </div>
 <p class="jmeta" id="jmeta"></p>
 <ol class="jsteps" id="jsteps"></ol>
-<div class="note"><h3>Open questions the journeys raised</h3><ul class="oq" id="oq"></ul></div>
+<div class="note"><h3>What the journeys leave open</h3><ul class="oq" id="oq"></ul></div>
 </div>
 
 </main>
@@ -980,7 +980,7 @@ const G=[
  ['How competitors compare','The code names six competitors, only to check the landing page never mentions them: Slido, Mentimeter, Pigeonhole, Vevox, Wooclap and Poll Everywhere (tests/e2e/landing.spec.ts:137). Nothing compares their features or prices. The headline "Moderation is free" implies rivals charge for it; that is unverified.','Competitive scan · value curve'],
  ['Prices','Plans and prices live in Clerk Billing; the code deliberately holds no amount. I can\'t say what Premium costs or how it compares.','Clerk dashboard'],
  ['Customer evidence','No interviews, surveys, support tickets or reviews are in the repo. The skill says to test a value proposition with real customers before finalizing it; none of this has been tested.','User research'],
- ['Usage and business metrics','No figures on rooms, participants, Free-to-Premium conversion, retention or which surface (Zoom, Meet, web) brings hosts in.','Analytics, database'],
+ ['Usage and business metrics','No figures on rooms, Free-to-Premium conversion or retention. The Usage data tab covers part of it from three days of Clarity: who visits, on which device, and how rarely the Create your own room link converts.','Database, billing data'],
  ['How big each segment is, and who buys','"Solo educators" is named as the first customer, but there is no sizing, no ideal customer profile, and no data on who decides to pay inside a team.','Market sizing, sales notes'],
  ['How strong the moderation claim is','The only measurement is the team\'s own 100-question check on 2 Dec 2026. Fine as a signal, thin as proof for a headline claim.','Larger labelled eval, live data']
 ];
@@ -1269,14 +1269,13 @@ const J=[
    f:'desk',r:'askone.org/k/…',el:[['p','Open this link in your browser to create an account or sign in. It works once, within an hour.']]},
   {t:'Sign up',does:'Creates an account.',sys:'The sign-up page switches its heading for keepers.',src:'sign-up/page.tsx:18-21',
    f:'desk',r:'/sign-up',el:[['h','Create an account to keep your rooms.'],['fld','Email address'],['btn','Continue']]},
-  {t:'Confirm',does:'Picks an organization and presses Keep.',sys:'All rooms move into the organization; codes and links stay the same; today\'s AI usage moves with them. If the organization is already at its open-room limit, the incoming open room is closed.',src:'ZoomKeep.tsx:29-41 · …_anonymous_zoom_rooms.sql:245-290',
+  {t:'Confirm',does:'Picks an organization and presses Keep.',sys:'All rooms move into the organization; codes and links stay the same; today\'s AI usage moves with them. If the organization is already at its open-room limit, the incoming open room is closed, and the screen warns about this before the host confirms.',src:'ZoomKeep.tsx:20-38 · …_anonymous_zoom_rooms.sql:245-290',
    f:'desk',r:'/keep',el:[['h','Keep 2 rooms'],['p','Your rooms move only when you choose Keep.'],['fine','Your room codes and audience links stay the same.'],['btn','Keep']]}
  ]}
 ];
 const OQ=[
- ['Closed organization rooms get a delete date but are never deleted.','close_room sets purge_after to 30 days, yet the only purge job deletes anonymous rooms. The console says "Nothing is deleted". Which is the intent?'],
- ['How does a solo host end up with an "organization of one"?','The app requires a Clerk organization; the step that creates it is Clerk\'s hosted flow, not app code. Worth walking through for drop-off.'],
- ['Is the keep-limit warning on the /keep screen?','Keeping into an organization at its open-room limit closes the incoming open room. The Zoom and Meet docs pages disclose it; I didn\'t confirm the /keep screen does.']
+ ['Do new hosts drop off at the "create an organization" step?','Every new user must create or pick an organization before the app works: Clerk\'s force_organization_selection setting requires it, and a session without one counts as signed out (decision 2026-09-20, WorkspaceOrganizationSwitcher.tsx:17-25). How many solo hosts give up there needs sign-up funnel data, which cookieless Clarity can\'t provide.'],
+ ['Known and planned, not open: closed organization rooms aren\'t deleted yet.','close_room sets a delete date 30 days out, but the job that would delete organization rooms isn\'t built. The code says retention "is planned; no organization purge job runs yet" (rooms.ts:105), and the help page says the team deletes on request until then (docs/close-a-room/page.tsx:97-101). A backlog item, not a question.']
 ];
 let jk='open';
 const fr={desk:'scr',phone:'scr phone',wall:'scr wall',panel:'scr panel',mail:'scr',agent:'scr'};

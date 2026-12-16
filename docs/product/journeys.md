@@ -65,10 +65,16 @@ Five journeys, step by step: what the person does and what the system does behin
 | The room expires | Nothing: it closes on its own | A database job every 15 minutes closes the room 48 hours after it opened and deletes it 7 days after it closed | [`supabase/migrations/20261003120001_anonymous_room_48_hours.sql`](../../supabase/migrations/20261003120001_anonymous_room_48_hours.sql) · [../flows.md § Scheduled work](../flows.md#scheduled-work) |
 | Open the keep link | Opens the link or scans its QR in a browser | A one-time ticket, valid one hour, carried to `/keep` in a cookie | [`src/components/screens/ZoomHostPanel.tsx:112-119`](../../src/components/screens/ZoomHostPanel.tsx#L112-L119) · <code>[src/app/k/[code]/route.ts](<../../src/app/k/[code]/route.ts>)</code> |
 | Sign up | Creates an account | The sign-up page switches its heading for keepers | <code>[src/app/sign-up/[[...sign-up]]/page.tsx:18-21](<../../src/app/sign-up/[[...sign-up]]/page.tsx#L18-L21>)</code> |
-| Confirm | Picks an organization and presses Keep | All rooms move into the organization; codes and links stay the same; today's AI usage moves with them. At the organization's open-room limit, the incoming open room is closed. | [`src/components/screens/ZoomKeep.tsx:20-38`](../../src/components/screens/ZoomKeep.tsx#L20-L38) · [`supabase/migrations/20261001120000_anonymous_zoom_rooms.sql:245-290`](../../supabase/migrations/20261001120000_anonymous_zoom_rooms.sql#L245-L290) |
+| Confirm | Picks an organization and presses Keep | All rooms move into the organization; codes and links stay the same; today's AI usage moves with them. At the organization's open-room limit, the incoming open room is closed; the screen warns about this before the host confirms. | [`src/components/screens/ZoomKeep.tsx:20-38`](../../src/components/screens/ZoomKeep.tsx#L20-L38) · [`supabase/migrations/20261001120000_anonymous_zoom_rooms.sql:245-290`](../../supabase/migrations/20261001120000_anonymous_zoom_rooms.sql#L245-L290) |
 
 ## Open questions
 
-- **Closed organization rooms get a delete date but are never deleted.** `close_room` sets `purge_after` to 30 days, yet the only purge job deletes anonymous rooms, and the console says "Nothing is deleted". Which is the intent? See [../flows.md § Scheduled work](../flows.md#scheduled-work).
-- **How does a solo host end up with an "organization of one"?** The app requires a Clerk organization; the step that creates it is Clerk's hosted flow, not app code. Worth walking through for drop-off.
-- **Is the keep-limit warning on the `/keep` screen?** Keeping into an organization at its open-room limit closes the incoming open room. The Zoom and Meet docs pages disclose it; the `/keep` screen wasn't confirmed.
+- **Do new hosts drop off at the "create an organization" step?** Every new user must create or pick an organization before the app works: Clerk's `force_organization_selection` setting requires it, and a session without one counts as signed out (`2026-09-20`, [`WorkspaceOrganizationSwitcher.tsx:17-25`](../../src/components/screens/WorkspaceOrganizationSwitcher.tsx#L17-L25)). How many solo hosts give up there needs sign-up funnel data, which cookieless Clarity can't provide.
+
+## Known and planned
+
+- **Closed organization rooms aren't deleted yet.** `close_room` sets `purge_after` 30 days out, but no job deletes organization rooms. This is known, planned work, not an open question: "Organization retention is planned; no organization purge job runs yet" ([`src/lib/rooms.ts:105`](../../src/lib/rooms.ts#L105)), and the help page tells hosts the team deletes on request until then ([`src/app/docs/close-a-room/page.tsx:97-101`](../../src/app/docs/close-a-room/page.tsx#L97-L101)). See [../flows.md § Scheduled work](../flows.md#scheduled-work).
+
+## Settled while checking
+
+- **The keep-limit warning is on the `/keep` screen.** Before the host confirms, the screen warns that keeping will close their open room if the organization is at its limit ([`src/components/screens/ZoomKeep.tsx:30-32`](../../src/components/screens/ZoomKeep.tsx#L30-L32)).
