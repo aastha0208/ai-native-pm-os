@@ -32,7 +32,7 @@ Start with [architecture.md](architecture.md) for how the parts fit, or with [pr
 
 ## The product primer
 
-The interactive [AskOne Product Primer](https://claude.ai/artifact/AunEevBTQk9vMoULWdJfw9) (a private claude.ai artifact) shows these docs as seven tabs: Value proposition, User journeys, Surfaces, System, simply, System, in depth, Usage data, and Agents and API. Its source and refresh steps are in [`artifacts/product-guide/`](../artifacts/product-guide/README.md). To refresh it, ask Claude Code to *refresh the product primer*.
+The interactive [AskOne Product Primer](https://claude.ai/artifact/AunEevBTQk9vMoULWdJfw9) (a private claude.ai artifact) shows these docs as seven tabs: Value proposition, User journeys, Surfaces, System, simply, System, in depth, Usage data, and Agents and API. Its source and refresh steps are in [`artifacts/product-primer/`](../artifacts/product-primer/README.md). To refresh it, ask Claude Code to *refresh the product primer*.
 
 ## Keeping the docs true
 

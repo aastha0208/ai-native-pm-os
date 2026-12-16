@@ -5,7 +5,7 @@ description: Refresh the AskOne Product Primer (formerly the product guide), the
 
 # Refresh the AskOne Product Primer
 
-The primer's source is `artifacts/product-guide/index.html`; its facts come from `docs/`, which cites the code. The template's README, `artifacts/product-guide/README.md`, is the reference: read it first. It maps every tab to its markup, its data blocks and its source doc, and gives the artifact's slug.
+The primer's source is `artifacts/product-primer/index.html`; its facts come from `docs/`, which cites the code. The template's README, `artifacts/product-primer/README.md`, is the reference: read it first. It maps every tab to its markup, its data blocks and its source doc, and gives the artifact's slug.
 
 ## Steps
 

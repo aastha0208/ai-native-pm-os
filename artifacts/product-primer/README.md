@@ -37,14 +37,14 @@ Tab names and order follow the course's reference primer. The `<meta name="claud
 3. **Redraw only if a drawing's facts changed.** Edit the scene in [diagrams/scenes.js](diagrams/scenes.js) (Excalidraw) or the source in [diagrams/mm.html](diagrams/mm.html) (Mermaid), keeping the six keys `big, ask, live, keys, plan, tidy`, then:
 
    ```sh
-   sh artifacts/product-guide/diagrams/fetch-libs.sh          # once: pinned Excalidraw 0.17.6, Mermaid 11.4.1, React 18.3.1
-   python artifacts/product-guide/diagrams/serve.py 8765      # serves the folder; POST /save writes out/<name>.svg
+   sh artifacts/product-primer/diagrams/fetch-libs.sh          # once: pinned Excalidraw 0.17.6, Mermaid 11.4.1, React 18.3.1
+   python artifacts/product-primer/diagrams/serve.py 8765      # serves the folder; POST /save writes out/<name>.svg
    ```
 
    Open `http://127.0.0.1:8765/gen.html` (Excalidraw) and `http://127.0.0.1:8765/mm.html` (Mermaid) in a browser and wait for "done", then:
 
    ```sh
-   python -I artifacts/product-guide/diagrams/splice.py artifacts/product-guide/index.html artifacts/product-guide/diagrams/out
+   python -I artifacts/product-primer/diagrams/splice.py artifacts/product-primer/index.html artifacts/product-primer/diagrams/out
    ```
 
    `splice.py` replaces the twelve figures and the copy buttons' data, keeping each figure's label. Run on unchanged renders it reproduces the page byte for byte. Stop the server afterwards.
