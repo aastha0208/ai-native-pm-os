@@ -4,8 +4,8 @@ Usage:  python -I splice.py <path to index.html> <path to the out/ folder>
 
 gen.html and mm.html write their renders to out/: <key>.svg and <key>_json.svg for
 Excalidraw, mm_<key>.svg and mm_<key>_src.svg for Mermaid. This script replaces,
-in order, the six Excalidraw figures on the "How it works (Excalidraw)" tab and the
-six Mermaid figures on the "How it works (Mermaid)" tab, plus the data the copy
+in order, the six Excalidraw figures and then the six Mermaid figures on the
+"System, simply" tab, plus the data the copy
 buttons read (<script id="x-<key>"> and <script id="m-<key>">). Each figure keeps
 its aria-label. It writes index.html in place and prints what it changed.
 """

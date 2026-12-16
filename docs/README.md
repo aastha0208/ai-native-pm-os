@@ -30,9 +30,9 @@ Start with [architecture.md](architecture.md) for how the parts fit, or with [pr
 - **Analytics snapshots** ([product/analytics/](product/analytics/)) are dated, because behaviour changes. Add a new file per snapshot; don't overwrite the old one.
 - Every doc ends with **Open questions**: what the code doesn't answer. That's the place to start when talking to the owner.
 
-## The product guide
+## The product primer
 
-The interactive [AskOne product guide](https://claude.ai/artifact/AunEevBTQk9vMoULWdJfw9) (a private claude.ai artifact) shows these docs as eight tabs. Its source and refresh steps are in [`artifacts/product-guide/`](../artifacts/product-guide/README.md). To refresh it, ask Claude Code to *refresh the product guide*.
+The interactive [AskOne Product Primer](https://claude.ai/artifact/AunEevBTQk9vMoULWdJfw9) (a private claude.ai artifact) shows these docs as seven tabs: Value proposition, User journeys, Surfaces, System, simply, System, in depth, Usage data, and Agents and API. Its source and refresh steps are in [`artifacts/product-guide/`](../artifacts/product-guide/README.md). To refresh it, ask Claude Code to *refresh the product primer*.
 
 ## Keeping the docs true
 

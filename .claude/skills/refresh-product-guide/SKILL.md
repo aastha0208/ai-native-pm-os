@@ -1,11 +1,11 @@
 ---
 name: refresh-product-guide
-description: Refresh the AskOne product guide, the interactive claude.ai artifact (value proposition, journeys, surfaces, AI and code, simple and technical system design, analytics insights), from the docs and code, and republish it over the same artifact. Use when asked to refresh, update or republish the product guide or "the artifact", or to add or change one of its tabs.
+description: Refresh the AskOne Product Primer (formerly the product guide), the interactive claude.ai artifact (value proposition, user journeys, surfaces, system simply, system in depth, usage data, agents and API), from the docs and code, and republish it over the same artifact. Use when asked to refresh, update or republish the product primer, the product guide or "the artifact", or to add or change one of its tabs.
 ---
 
-# Refresh the AskOne product guide
+# Refresh the AskOne Product Primer
 
-The guide's source is `artifacts/product-guide/index.html`; its facts come from `docs/`, which cites the code. The template's README, `artifacts/product-guide/README.md`, is the reference: read it first. It maps every tab to its markup, its data blocks and its source doc, and gives the artifact's slug.
+The primer's source is `artifacts/product-guide/index.html`; its facts come from `docs/`, which cites the code. The template's README, `artifacts/product-guide/README.md`, is the reference: read it first. It maps every tab to its markup, its data blocks and its source doc, and gives the artifact's slug.
 
 ## Steps
 

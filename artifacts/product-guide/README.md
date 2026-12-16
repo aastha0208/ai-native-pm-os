@@ -1,12 +1,12 @@
-# AskOne product guide: the artifact template
+# AskOne Product Primer: the artifact template
 
-`index.html` is the source of the **AskOne product guide**, an interactive page published as a private claude.ai artifact. This folder is the template for refreshing it: change the facts here, check them, and republish over the same artifact so its link keeps working.
+`index.html` is the source of the **AskOne Product Primer** (called the product guide before 16 Dec 2026), an interactive page published as a private claude.ai artifact. This folder is the template for refreshing it: change the facts here, check them, and republish over the same artifact so its link keeps working.
 
-To refresh it, ask Claude Code to *"refresh the product guide"*: the project skill [`.claude/skills/refresh-product-guide`](../../.claude/skills/refresh-product-guide/SKILL.md) runs the steps below.
+To refresh it, ask Claude Code to *"refresh the product primer"*: the project skill [`.claude/skills/refresh-product-guide`](../../.claude/skills/refresh-product-guide/SKILL.md) runs the steps below.
 
 | | |
 |---|---|
-| Artifact title | AskOne product guide |
+| Artifact title | AskOne Product Primer |
 | Artifact slug | `5040cd21-6e81-4d95-8d77-7756d79d11e4` |
 | Link | https://claude.ai/artifact/AunEevBTQk9vMoULWdJfw9 (private to its owner; sharing is done in claude.ai) |
 | Published from | this folder's `index.html`, as the artifact's `index.html` |
@@ -21,15 +21,14 @@ One self-contained HTML file: no outside requests except Google Fonts (the artif
 | Value proposition (`#value`) | `id="v-value"` | `MODES`, `Q` (sample room), `SEG`, `JOBS`, `FEATS`, `PL`, `U`, `G` | [docs/product/value-proposition.md](../../docs/product/value-proposition.md) |
 | User journeys (`#journeys`) | `id="v-journeys"` | `J` (steps and screen sketches), `OQ` | [docs/product/journeys.md](../../docs/product/journeys.md) |
 | Surfaces (`#surfaces`) | `id="v-surfaces"` | `WHO`, `GROUPS`, `S` | [docs/product/surfaces.md](../../docs/product/surfaces.md) |
-| AI and code (`#ai`) | `id="v-ai"` (cards and notes are static HTML) | `SC` (when to use which), `M` (what each door can do), `L` (listings) | [docs/api.md](../../docs/api.md) |
-| How it works, Excalidraw (`#simple`) | `id="v-simple"`, six inline SVGs | `<script id="x-<key>">` copy data | [diagrams/scenes.js](diagrams/scenes.js) |
-| How it works, Mermaid (`#mermaid`) | `id="v-mermaid"`, six inline SVGs | `<script id="m-<key>">` copy data | [diagrams/mm.html](diagrams/mm.html) |
-| Analytics insights (`#insights`) | `id="v-insights"` (static HTML) | `D` (dead-click chart) | [docs/product/analytics/](../../docs/product/analytics/) |
-| System design, technical (`#system`) | `id="v-system"` | `N`, `E`, `F` (diagram and flows), `FACTS`, `LIM`, `ENT` | [docs/architecture.md](../../docs/architecture.md), [docs/flows.md](../../docs/flows.md) |
+| System, simply (`#simple`) | `id="v-simple"`: a switch (`#drawtool`) shows `#tool-x` (six Excalidraw SVGs) or `#tool-m` (six Mermaid SVGs); old `#mermaid` links open it on Mermaid | `<script id="x-<key>">` and `<script id="m-<key>">` copy data | [diagrams/scenes.js](diagrams/scenes.js), [diagrams/mm.html](diagrams/mm.html) |
+| System, in depth (`#system`) | `id="v-system"`, plus the static "Who holds which key" table | `N`, `E`, `F` (map and flows), `FACTS`, `LIM`, `ENT` | [docs/architecture.md](../../docs/architecture.md), [docs/flows.md](../../docs/flows.md), [docs/permissions.md](../../docs/permissions.md), [docs/integrations.md](../../docs/integrations.md) |
+| Usage data (`#usage`; old `#insights` links still work) | `id="v-usage"` (static HTML) | `D` (dead-click chart) | [docs/product/analytics/](../../docs/product/analytics/) |
+| Agents and API (`#mcp`; old `#ai` links still work) | `id="v-mcp"` (cards and notes are static HTML) | `SC` (when to use which), `M` (what each door can do), `L` (listings) | [docs/api.md](../../docs/api.md) |
 
 Every fact on the page carries a source chip (`<span class="src">`, or `class="src inf"` when inferred). Keep that when you change a fact.
 
-The `<meta name="claude:search">` description must list the tabs as they are: update it when a tab is added, removed or renamed.
+Tab names and order follow the course's reference primer. The `<meta name="claude:search">` description must list the tabs as they are: update it when a tab is added, removed or renamed, and keep old hashes working through `OLD` in the router.
 
 ## Refreshing
 
