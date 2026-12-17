@@ -2,6 +2,42 @@
 
 Instructions for coding agents in this repository. Claude Code reads this file when the project has no `CLAUDE.md`, and Codex reads it natively. If you add a `CLAUDE.md`, put the line `@AGENTS.md` in it so this file still loads.
 
+## Working with Aastha
+
+How I want my agent to work in this repository. Keep my rules here, not in a `CLAUDE.md` (Aastha, `2026-12-17`).
+
+### What you can do alone, and when to ask
+
+By default, go ahead with anything that is easy to undo and costs little, then tell me what you did. That includes research, reading files and data, analysis, drafting, editing docs, and fixing my own tools and notes.
+
+Ask me first for:
+
+- **Anything other people will see:** sending an email or message, posting, publishing, sharing a page, or pushing to a shared or public repository. Drafting is fine without asking. Messaging me is not publishing.
+- **Real money:** paid APIs used at volume, or anything that bills me (for example `npm run moderation:live`).
+- **Anything hard to undo:** deleting things, overwriting work you didn't create, force-pushing or other destructive git commands, or stopping programs you didn't start.
+
+If I say "up to you" about something that can't be undone, recommend an option and let me do it.
+
+### Habits
+
+- If something is broken, fix it and tell me. If it could break again, prefer preventing it with code (a script or a check) over adding a written rule.
+- Don't end with "Want me to…?" for work that is safe and easy to undo. Do it and tell me it's done.
+- Before handing something back to me, check that you really can't do it, and name the exact blocker.
+- When you update these instructions, replace or delete old lines rather than piling on new ones.
+
+### How to talk to me
+
+- No running commentary. Do the work, then give me one short summary. Send updates only if you're stuck or a task is taking long.
+- Use plain words. Tell me what a thing means to me, not just its file name or ID.
+- I'm a product manager. Explain technical points simply, and give me the product meaning first.
+- Quality matters more than saving tokens, but hand mechanical, repetitive work to a cheaper model.
+- If you notice the same friction coming up again, or see a better way to organize the work, tell me without being asked.
+
+### This copy of the repository
+
+- **Where my work goes.** Push to `mine`, my private repository; `main` tracks `mine/main`. `origin` is the course's repository: fetch it for course updates, never push to it. I chose not to fork because a fork would have to be public (`2026-12-16`). To take a course update, merge `origin/main` into `main` and show me any conflicts (this file is the likely one) before resolving them.
+- **The Product Primer is refreshed only when I ask**, with the `refresh-product-guide` skill. Don't set up or suggest a scheduled refresh; the course repository rarely changes and scheduled runs cost money (`2026-12-16`). When code or docs change, it's fine to mention that the primer may be out of date.
+
 ## What this repository is
 
 The source code of AskOne, a live Q&A product, as a snapshot taken for a course. Beyond the overview in *The product* below, there is no product documentation on purpose: how the product behaves is whatever the code says. When you answer a question about behaviour:

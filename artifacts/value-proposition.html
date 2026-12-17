@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AskOne value proposition</title>
+<meta name="claude:search" content="An interactive product guide to AskOne, a live Q&amp;A product. Tabs cover the value proposition with a value curve, five user journeys with sketched screens, every surface and who uses it, a simplified system design in six hand-drawn Excalidraw-style diagrams for non-technical PMs, and a technical system design that traces data flows.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--house:light-dark(#F6F3F9,#121016);--panel:light-dark(#FFFFFF,#1A1722);--panel2:light-dark(#EFEAF4,#221E2C);--raise:light-dark(#E4DEEC,#2B2537);
+--text:light-dark(#1C1626,#F1EEF6);--mute:light-dark(#655D74,#948EA6);--faint:light-dark(#8A8399,#635D74);
+--line:light-dark(rgba(28,22,38,.12),rgba(241,238,246,.10));--amber:#FFB338;--amtext:light-dark(#8A5A00,#FFB338);--amink:#1A1200;
+--mint:light-dark(#237452,#63D9A8);--rose:light-dark(#B12F46,#FF7A7A);--wash:light-dark(#FFF4E0,oklch(26.2% 0.02 74.4));
+--disp:"Bricolage Grotesque","Figtree",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--house);color:var(--text);font:16px/1.55 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,60px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:var(--disp);line-height:1.05;margin:0;font-weight:700}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(26px,3.4vw,38px);margin-bottom:10px}h3{font-size:19px;line-height:1.2}
+p{margin:0}
+.lede{color:var(--mute);max-width:68ch;margin-top:12px;font-size:17px}
+.hero{background:var(--panel);border-bottom:1px solid var(--line)}
+.top{display:flex;flex-wrap:wrap;gap:16px;align-items:end;justify-content:space-between}
+.code{font-family:var(--disp);font-size:15px;letter-spacing:.08em;background:var(--wash);color:var(--amtext);padding:6px 12px;border-radius:8px;display:inline-block;margin-bottom:14px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.tabs button,.seg button{font:600 16px Figtree,sans-serif;min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);color:var(--text);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--amber);color:var(--amink);border-color:var(--amber)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:20px;margin-top:22px}
+@media(max-width:860px){.stage{grid-template-columns:minmax(0,1fr)}}
+.statement{background:var(--house);border-radius:16px;padding:22px;border:1px solid var(--line)}
+.statement .q{font-family:var(--disp);font-size:clamp(21px,2.4vw,27px);line-height:1.2}
+.statement .pos{color:var(--mute);margin-top:16px;font-size:15px;border-top:1px solid var(--line);padding-top:14px}
+.small{font-size:13px;color:var(--faint);margin-top:12px}
+.flow{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1.15fr) 28px minmax(0,1fr);align-items:stretch}
+.flow .arrow{display:grid;place-items:center;color:var(--faint);font-size:22px}
+@media(max-width:620px){.flow{grid-template-columns:minmax(0,1fr)}.flow .arrow{transform:rotate(90deg);height:28px}}
+.col{background:var(--house);border:1px solid var(--line);border-radius:16px;padding:16px}
+.col.how{background:var(--wash);border-color:transparent}
+.col h3{margin-bottom:10px}
+.col h3 span{display:block;font:600 13px Figtree,sans-serif;color:var(--mute);margin-bottom:4px}
+ul{margin:0;padding:0;list-style:none}
+li.c{padding:8px 0;border-top:1px solid var(--line);font-size:15px;transition:opacity .2s}
+li.c:first-child{border-top:0;padding-top:0}
+li.c.dim{opacity:.22}
+.src{display:inline-block;font-size:13px;margin-left:6px;padding:1px 8px;border-radius:999px;background:var(--panel2);color:var(--mute);white-space:nowrap}
+.src.inf{background:transparent;border:1px dashed var(--faint)}
+.src.gap{background:transparent;border:1px solid var(--rose);color:var(--rose)}
+.bar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;margin-top:30px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{font-size:15px;min-height:44px;padding:6px 14px}
+.seg button[aria-pressed=true]{background:var(--text);color:var(--house);border-color:var(--text)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+@media(max-width:860px){.grid3{grid-template-columns:minmax(0,1fr)}}
+.ev{display:flex;gap:4px;height:10px;border-radius:5px;overflow:hidden;margin-top:12px;background:var(--raise)}
+.ev i{display:block;height:100%}
+.uniq{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:0;margin-top:20px;border-top:2px solid var(--text)}
+.u{padding:20px 20px 22px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:56px minmax(0,1fr);gap:4px 14px}
+.u b{font-family:var(--disp);font-size:34px;color:var(--amtext);line-height:1;grid-row:span 3}
+.u p{color:var(--mute);font-size:15px}
+.u .vs{font-size:13px;color:var(--faint)}
+.fig{display:flex;flex-wrap:wrap;gap:12px 40px;margin-top:26px;padding:20px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.fig div{font-size:14px;color:var(--mute);max-width:200px}
+.fig strong{display:block;font-family:var(--disp);font-size:clamp(30px,4vw,44px);color:var(--text);line-height:1}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;margin-top:18px;font-size:15px}
+th,td{text-align:left;padding:12px 12px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:600;border-bottom:2px solid var(--text)}
+td:first-child{font-weight:600}
+td.y{color:var(--mint);font-weight:600}
+.gaps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:16px;margin-top:20px}
+.g{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+.g h3{display:flex;gap:10px;align-items:baseline}
+.g h3 em{font:600 13px Figtree,sans-serif;font-style:normal;color:var(--rose);flex:none}
+.g p{color:var(--mute);font-size:15px;margin-top:8px}
+.g .next{color:var(--text);font-size:14px;margin-top:10px}
+.alt{background:var(--panel)}
+footer{color:var(--faint);font-size:13px}
+@font-face{font-family:Virgil;src:url(https://cdn.jsdelivr.net/npm/@excalidraw/excalidraw@0.17.6/dist/excalidraw-assets/Virgil.woff2) format("woff2");font-display:swap}
+.simple{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:28px;align-items:center}
+@media(max-width:900px){.simple{grid-template-columns:minmax(0,1fr)}}
+.stxt p{color:var(--mute);margin-top:10px}
+.stxt .pm{color:var(--text);border-left:3px solid var(--amber);padding-left:12px}
+.paper{background:#fff;border-radius:16px;padding:14px;border:1px solid var(--line)}
+.paper svg{display:block;width:100%;min-width:600px;height:auto}
+.paper svg text{font-family:Virgil,"Segoe Print","Comic Sans MS",cursive}
+.toc{display:flex;gap:8px;margin-top:20px;padding-bottom:4px}
+.toc a{flex:none;max-width:260px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--house);color:var(--text);text-decoration:none;font-size:14px;min-height:44px;display:flex;align-items:center}
+.toc a:hover{border-color:var(--amber)}
+.jactor{color:var(--mute);margin-top:14px}
+.steps{display:flex;gap:6px;margin-top:14px;padding-bottom:4px}
+.steps button{flex:1 0 140px;text-align:left;min-height:56px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--house);color:var(--mute);font:500 14px/1.25 Figtree,sans-serif;cursor:pointer}
+.steps button b{display:block;font-size:13px;color:var(--faint)}
+.steps button[aria-selected=true]{border-color:var(--amber);color:var(--text);background:var(--wash)}
+.jstage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:22px;align-items:start}
+@media(max-width:800px){.jstage{grid-template-columns:minmax(0,1fr)}}
+.jinfo h2{margin:6px 0 4px}
+.jinfo .rt,.code{font-family:ui-monospace,Consolas,monospace;font-size:13px;color:var(--amtext);overflow-wrap:anywhere;margin:0 0 12px}
+.jinfo .code{color:var(--faint);margin-top:12px}
+.jnav{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.jnav button{font:600 15px Figtree,sans-serif;min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);color:var(--text);cursor:pointer}
+.jnav button:disabled{opacity:.4;cursor:default}
+.device{margin:0 auto;width:100%;background:#121016;color:#F1EEF6;border:10px solid #2B2537;border-radius:22px;padding:16px;min-height:360px}
+.device.phone{max-width:290px;border-radius:34px;padding-top:26px;min-height:500px}
+.device.desk{max-width:520px;border-radius:12px;border-width:14px 10px 22px}
+.device.wall{max-width:560px;border-radius:6px;border-width:8px}
+.device.light{background:#F6F3F9;color:#1C1626;border-color:#E4DEEC}
+.device .bar{display:flex;justify-content:space-between;gap:8px;font-size:12px;opacity:.6;margin-bottom:12px;overflow-wrap:anywhere}
+.ui-h{font-family:var(--disp);font-weight:700;font-size:20px;line-height:1.15;margin:4px 0 10px}
+.ui-t{font-size:13px;opacity:.75;margin:6px 0}
+.ui-in{border:1px solid rgba(148,142,166,.5);border-radius:10px;padding:9px 11px;font-size:13px;opacity:.85;margin:6px 0}
+.ui-btn{display:inline-block;background:#FFB338;color:#1A1200;font-weight:700;font-size:13px;border-radius:999px;padding:8px 14px;margin:6px 6px 0 0}
+.ui-ghost{display:inline-block;border:1px solid rgba(148,142,166,.6);font-weight:600;font-size:13px;border-radius:999px;padding:7px 13px;margin:6px 6px 0 0}
+.ui-q{display:flex;gap:10px;align-items:center;border-top:1px solid rgba(148,142,166,.25);padding:9px 0;font-size:13px}
+.ui-q .v{flex:none;width:44px;text-align:center;border:1px solid rgba(148,142,166,.5);border-radius:8px;padding:3px 0;font-weight:700}
+.ui-q .v.on{border-color:#FFB338;color:#FFB338}
+.ui-q .tg{margin-left:auto;flex:none;font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid currentColor;opacity:.8}
+.ui-q .tg.a{color:#63D9A8;opacity:1}.ui-q .tg.p{color:#FFB338;opacity:1}
+.ui-code{font-family:var(--disp);font-weight:700;font-size:34px;letter-spacing:.12em;color:#FFB338;line-height:1}
+.ui-seg{display:flex;gap:4px;flex-wrap:wrap;margin:6px 0}
+.ui-seg span{font-size:12px;border:1px solid rgba(148,142,166,.5);border-radius:999px;padding:5px 10px}
+.ui-seg span.on{background:#FFB338;color:#1A1200;border-color:#FFB338;font-weight:700}
+.ui-qr{width:84px;height:84px;background:conic-gradient(#121016 25%,#F1EEF6 0 50%,#121016 0 75%,#F1EEF6 0) 0 0/21px 21px;border:6px solid #F1EEF6;border-radius:6px;margin:8px 0}
+.ui-bar{display:flex;align-items:center;gap:8px;font-size:13px;margin:6px 0}
+.ui-bar i{display:block;height:12px;border-radius:6px;background:rgba(148,142,166,.7)}
+.ui-err{font-size:13px;color:#FF7A7A;margin:6px 0}
+.ui-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.arch{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-top:22px;padding:18px;background:var(--house);border:1px solid var(--line);border-radius:16px}
+.arch .ext{grid-column:1/-1}
+.arch .ext .nodes{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+@media(max-width:820px){.arch{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+#wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:0}
+.lane{position:relative;z-index:1}
+.lane h4{margin:0 0 8px;font-size:13px;color:var(--mute);font-weight:600}
+.nodes{display:flex;flex-direction:column;gap:8px}
+.node{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:9px 11px;font-size:14px;line-height:1.3;transition:opacity .2s,border-color .2s}
+.node small{display:block;font-size:13px;color:var(--mute);margin-top:2px}
+.arch.focus .node{opacity:.3}
+.arch.focus .node.on{opacity:1;border-color:var(--amber);background:var(--wash)}
+.node .n{position:absolute;top:-9px;right:-6px;min-width:22px;height:22px;padding:0 5px;border-radius:11px;background:var(--amber);color:var(--amink);font:700 12px/22px Figtree,sans-serif;text-align:center;display:none;z-index:2}
+.arch.focus .node.on .n{display:block}
+.fsteps{margin:22px 0 0;padding-left:1.4em;columns:2 320px;column-gap:32px}
+.fsteps li{padding:6px 0;break-inside:avoid;font-size:15px}
+.pipe{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;margin-top:20px;counter-reset:p}
+.pipe div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;font-size:14px;color:var(--mute)}
+.pipe div b{display:block;color:var(--text);font-size:15px;margin-bottom:4px}
+.pipe div b::before{counter-increment:p;content:counter(p) " · ";color:var(--amtext)}
+.pipe .end{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;padding:0;border:0;background:none}
+.pipe .end span{font-size:13px;padding:2px 9px;border-radius:999px;border:1px solid var(--line);color:var(--text)}
+.who{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px;margin-top:22px}
+.who .grp{background:var(--house);border:1px solid var(--line);border-radius:16px;padding:16px}
+.who .grp h3{display:flex;justify-content:space-between;gap:8px}
+.who .grp h3 small{font:600 13px Figtree,sans-serif;color:var(--mute)}
+.who .grp p{font-size:14px;color:var(--mute);margin:4px 0 10px}
+.chipb{display:inline-flex;align-items:center;min-height:36px;margin:4px 4px 0 0;padding:4px 12px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);color:var(--text);font:600 14px Figtree,sans-serif;cursor:pointer}
+.chipb.acc{background:var(--wash);border-color:transparent}
+.scards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:16px;margin-top:18px}
+.sc{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;scroll-margin-top:80px}
+.sc.hl{outline:3px solid var(--amber)}
+.sc .rt{font-family:ui-monospace,Consolas,monospace;font-size:13px;color:var(--amtext);overflow-wrap:anywhere}
+.sc dl{margin:12px 0 0;display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:6px 10px;font-size:14px}
+.sc dt{color:var(--mute)}.sc dd{margin:0}
+.sc .tools{display:flex;flex-wrap:wrap;gap:4px}
+.sc .tools code{font-size:12.5px;background:var(--panel2);padding:2px 6px;border-radius:6px}
+.sc .code{font-size:13px;color:var(--faint);margin-top:12px;overflow-wrap:anywhere}
+.roles td:nth-child(n+3),.roles th:nth-child(n+3){text-align:center}
+.mini{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:0 28px;margin-top:18px;border-top:2px solid var(--text)}
+.mini div{padding:14px 0;border-bottom:1px solid var(--line)}
+.mini b{display:block}.mini span{font-size:14px;color:var(--mute)}
+.mini code{font-size:13px;color:var(--amtext)}
+.views{position:sticky;top:0;z-index:5;background:var(--house);border-bottom:1px solid var(--line);padding-inline:max(5vw,16px)}
+.vin{display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap;min-height:60px}
+.brand{font-family:var(--disp);font-weight:700;font-size:17px}
+.vtabs{display:flex;gap:4px;scrollbar-width:none}.vtabs::-webkit-scrollbar{display:none}
+.vtabs a{flex:none;display:flex;align-items:center;min-height:48px;padding:0 12px;color:var(--mute);text-decoration:none;font-weight:600;border-bottom:3px solid transparent}
+.vtabs a[aria-current=page]{color:var(--text);border-bottom-color:var(--amber)}
+.vtabs a:hover{color:var(--text)}
+.chart{margin-top:14px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px 8px}
+#vc{display:block;width:100%;height:400px}
+#vc text{font:13px Figtree,sans-serif;fill:var(--mute)}
+#vc .ax{stroke:var(--line)}
+#lines button{display:inline-flex;align-items:center;gap:8px}
+#lines button i{display:inline-block;width:22px;height:0;border-top:3px solid}
+#lines button[aria-pressed=true]{background:var(--panel);color:var(--text);border-color:var(--mute)}
+#lines button[aria-pressed=false]{opacity:.45;text-decoration:line-through}
+.vt td{text-align:right;font-variant-numeric:tabular-nums}
+.vt td:first-child{text-align:left}.vt th:not(:first-child){text-align:right}
+.vt td.us{color:var(--amtext);font-weight:700}
+.vt .s{display:block;font-size:13px;font-weight:400;color:var(--faint)}
+.vt .top{color:var(--amtext);font-weight:700}
+.read{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:28px;margin-top:30px}
+.rd li{padding:10px 0;border-top:1px solid var(--line);font-size:15px}
+.rd li b{font-weight:700}
+.rd{margin-top:8px}
+.altline{margin-top:30px;background:var(--wash);border-radius:16px;padding:22px}
+.altline .q{font-family:var(--disp);font-size:clamp(19px,2.2vw,24px);line-height:1.25}
+.srcs{margin-top:26px;font-size:15px}.srcs summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.srcs li{padding:4px 0}.srcs a{color:var(--amtext)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:400;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<nav class="views" aria-label="Views"><div class="wrap vin">
+  <span class="brand">AskOne for a new PM</span>
+  <div class="vtabs scroll" id="vtabs">
+    <a href="#value" data-v="value">Value proposition</a>
+    <a href="#journeys" data-v="journeys">User journeys</a>
+    <a href="#surfaces" data-v="surfaces">Surfaces</a>
+    <a href="#simple" data-v="simple">System design, simplified</a>
+    <a href="#system" data-v="system">System design</a>
+  </div>
+</div></nav>
+<main class="view" id="v-value">
+
+<section class="band hero">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <span class="code">ASKONE</span>
+        <h1>A ranked list the room fills, and moderation that needs nobody watching</h1>
+        <p class="lede">AskOne's value proposition in the 6-part form, one segment at a time. Every claim is labelled with where it comes from: read from the repository, inferred from it, or missing.</p>
+      </div>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Segment" id="tabs"></div>
+    <div class="stage">
+      <div class="statement">
+        <p class="small" style="margin:0 0 10px" id="whoTag"></p>
+        <p class="q" id="stmt"></p>
+        <p class="pos" id="pos"></p>
+        <p class="small">Both statements are drafts written from the code for this page, not the company's published copy.</p>
+      </div>
+      <div class="flow" id="flow"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>All six parts for this segment</h2>
+    <p class="lede" style="margin-top:0">Filter to see how much of the proposition rests on the code and how much is guesswork.</p>
+    <div class="bar">
+      <div class="seg" id="filter" aria-label="Evidence filter">
+        <button data-f="all" aria-pressed="true">All claims</button>
+        <button data-f="read" aria-pressed="false">Read from the repo</button>
+        <button data-f="inf" aria-pressed="false">Inferred</button>
+        <button data-f="gap" aria-pressed="false">Missing</button>
+      </div>
+      <div style="flex:1 1 260px;max-width:420px">
+        <div class="ev" id="ev" aria-hidden="true"></div>
+        <p class="small" style="margin-top:6px" id="evText"></p>
+      </div>
+    </div>
+    <div class="grid3" id="six"></div>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <h2>What's unique</h2>
+    <p class="lede" style="margin-top:0">Measured against what the code itself compares with: a meeting chat and a person reading it out loud. Against named competitors, see the value curve below: scored from public pages, not from customers.</p>
+    <div class="uniq" id="uniq"></div>
+    <div class="fig">
+      <div><strong>0 of 55</strong>civil questions rejected by the AI in the team's 100-question check</div>
+      <div><strong>24 of 25</strong>abusive, spam or nonsense questions caught; the 25th held for a person</div>
+      <div><strong>195 ms</strong>median time to a moderation decision</div>
+    </div>
+    <p class="small">From the check of 2 December 2026, quoted on the landing page (src/components/screens/Landing.tsx). The code's own comment calls it a sample, not a guarantee.</p>
+  </div>
+</section>
+
+<section class="band" id="curve">
+  <div class="wrap">
+    <h2>Value curve: free moderation is the gap, and only on that does AskOne pull away</h2>
+    <p class="lede" style="margin-top:0">For one segment: <strong>solo educators and creators</strong> who run cohorts and webinars alone. The factors are their needs, ordered left to right by assumed importance. Scores run 0–100, where higher is better for the host.</p>
+    <div class="seg" id="lines" aria-label="Show offerings" style="margin-top:18px"></div>
+    <div class="chart"><svg id="vc" role="img" aria-label="Value curve chart: five offerings scored 0 to 100 on seven needs"></svg></div>
+    <p class="small">No customer interviews exist yet, so every score is an assumption. Competitor scores come from public pricing and review pages, AskOne's from its own code. Click an offering to hide or show it.</p>
+
+    <h3 style="margin-top:34px">Scores and their sources</h3>
+    <div class="scroll">
+      <table class="vt">
+        <thead><tr><th>Need (0–100, higher is better for the host)</th><th>Opportunity</th><th>AskOne</th><th>Slido</th><th>Mentimeter</th><th>Wooclap</th><th>Meeting chat</th></tr></thead>
+        <tbody id="vtb"></tbody>
+      </table>
+    </div>
+    <p class="small">Opportunity = importance × (1 − satisfaction with today's tools), both 0–1, both assumed (Dan Olsen's formula, as the skill specifies). Highest opportunity is marked.</p>
+
+    <div class="read">
+      <div>
+        <h3>Reading the curve</h3>
+        <ul class="rd" id="reading"></ul>
+      </div>
+      <div>
+        <h3>Four actions, in the host's direction</h3>
+        <ul class="rd" id="actions"></ul>
+      </div>
+    </div>
+
+    <div class="altline">
+      <p class="small" style="margin:0 0 6px">The Alternatives line this gives the value proposition</p>
+      <p class="q">Unlike the meeting chat, the room ranks the questions. Unlike Slido, Mentimeter and Wooclap, where holding a question back needs a paid plan, AskOne screens every question on the free plan, and holds what it is unsure of for a person.</p>
+    </div>
+
+    <h3 style="margin-top:34px">Weakest assumptions, to test next</h3>
+    <ul class="rd" id="tests"></ul>
+
+    <details class="srcs"><summary>Sources for competitor scores</summary>
+      <ul>
+        <li><a href="https://www.productcompass.pm/p/slido-free-plan">productcompass.pm: Is Slido free?</a></li>
+        <li><a href="https://www.productcompass.pm/p/slido-vs-mentimeter">productcompass.pm: Slido vs Mentimeter</a></li>
+        <li><a href="https://rilifi.com/compare/slido-pricing">rilifi.com: Slido pricing</a></li>
+        <li><a href="https://www.itqlick.com/slido/pricing">itqlick.com: Slido pricing</a></li>
+        <li><a href="https://help.mentimeter.com/en/articles/17748764-settings-that-create-psychological-safety-in-your-menti">Mentimeter help: settings that create psychological safety</a></li>
+        <li><a href="https://shuffleturn.com/is-mentimeter-free">shuffleturn.com: Is Mentimeter free?</a></li>
+        <li><a href="https://www.claryoo.com/blog/mentimeter-pricing">claryoo.com: Mentimeter pricing</a></li>
+        <li><a href="https://tekpon.com/software/wooclap/reviews/">tekpon.com: Wooclap reviews</a></li>
+        <li><a href="https://www.socialatoz.com/software/wooclap/">socialatoz.com: Wooclap pricing</a></li>
+        <li><a href="https://resources.rework.com/tools/events/vevox-vs-ahaslides-vs-wooclap">rework.com: Vevox vs AhaSlides vs Wooclap</a></li>
+      </ul>
+      <p class="small">Searched 15 December 2026. Sources conflict on Slido's paid prices, Mentimeter's free participant cap and Wooclap's free limits; check each vendor's own pricing page before quoting a number.</p>
+    </details>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <h2>Features and capabilities, by plan</h2>
+    <p class="lede" style="margin-top:0">The design rule in src/lib/plan.ts and the landing page: a team pays for capacity and branding, never for moderation.</p>
+    <div class="scroll">
+      <table class="stack">
+        <thead><tr><th>Capability</th><th>What the host gets</th><th>Free</th><th>Premium</th></tr></thead>
+        <tbody id="feat"></tbody>
+      </table>
+    </div>
+    <p class="small">Plan numbers from src/lib/plan.ts. Prices are not in the code: they live in Clerk.</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>What I couldn't find in the repository</h2>
+    <p class="lede" style="margin-top:0">The skill asks for every part to be filled from evidence and tested with real customers. The code is evidence of what the product does, not of what customers think of it.</p>
+    <div class="gaps" id="gaps"></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <footer>Framework: the value-proposition skill from phuryn/product-engineering (6-part JTBD template by Paweł Huryn and Aatir Abdul Rauf). Sources: AGENTS.md, src/components/screens/Landing.tsx, src/lib/plan.ts, src/lib/metadata.ts, src/lib/mcp-server.ts, tests/e2e/landing.spec.ts. Read 15 December 2026.</footer>
+  </div>
+</section>
+</main>
+<main class="view" id="v-journeys" hidden>
+<section class="band hero">
+  <div class="wrap">
+    <h1>Five journeys, from sign-up to the closed room</h1>
+    <p class="lede">Step by step, with the key screen at each step and the rules the code enforces there. Screens are simplified sketches of the real components, not screenshots; their text is close to the product's copy but shortened.</p>
+    <div class="tabs" role="tablist" aria-label="Journey" id="jtabs"></div>
+    <p class="jactor" id="jactor"></p>
+    <div class="steps scroll" id="jsteps" role="tablist" aria-label="Steps"></div>
+    <div class="jstage">
+      <div class="device" id="jdev"></div>
+      <div class="jinfo">
+        <p class="small" style="margin:0" id="jnum"></p>
+        <h2 id="jtitle"></h2>
+        <p class="rt" id="jroute"></p>
+        <p id="jtext"></p>
+        <ul class="rd" id="jrules"></ul>
+        <p class="code" id="jcode"></p>
+        <div class="jnav"><button id="jprev">Previous step</button><button id="jnext">Next step</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="band">
+  <div class="wrap">
+    <h2>The screens behind the journeys</h2>
+    <p class="lede" style="margin-top:0">The main components in src/components/screens/, grouped by who sees them.</p>
+    <div class="mini" id="screens"></div>
+  </div>
+</section>
+</main>
+
+<main class="view" id="v-surfaces" hidden>
+<section class="band hero">
+  <div class="wrap">
+    <h1>Nine ways in, and only one of them needs an AskOne account</h1>
+    <p class="lede">Every surface where a person or a program touches AskOne: who uses it, how the product knows who they are, and what they can do there. Filter by who it is for.</p>
+    <div class="seg" id="sfilter" style="margin-top:22px" aria-label="Filter surfaces"></div>
+    <div class="who" id="whomap"></div>
+  </div>
+</section>
+<section class="band">
+  <div class="wrap">
+    <h2>Each surface in detail</h2>
+    <div class="scards" id="scards"></div>
+  </div>
+</section>
+<section class="band alt">
+  <div class="wrap">
+    <h2>Two roles decide what a signed-in person may do</h2>
+    <p class="lede" style="margin-top:0">Clerk's org:admin becomes Admin and org:moderator becomes Moderator; any other Clerk role gets nothing (src/lib/authz.ts:37-96).</p>
+    <div class="scroll"><table class="roles"><thead><tr><th>Permission</th><th>What it allows</th><th>Admin</th><th>Moderator</th></tr></thead><tbody id="roles"></tbody></table></div>
+    <h3 style="margin-top:34px">Anonymous rooms: the rules for Zoom, Meet, Slides and ChatGPT</h3>
+    <ul class="rd" id="anon"></ul>
+  </div>
+</section>
+<section class="band">
+  <div class="wrap">
+    <h2>Supporting surfaces that are not in AGENTS.md's table</h2>
+    <div class="mini" id="mini"></div>
+    <p class="small">Read from the code by a research subagent and checked against AGENTS.md. A few points are marked as inferred where the code was not read in full.</p>
+  </div>
+</section>
+</main>
+
+<main class="view" id="v-simple" hidden>
+<section class="band hero">
+  <div class="wrap">
+    <h1>How AskOne works, in six drawings</h1>
+    <p class="lede">The same system as the System design tab, without the jargon. Each drawing answers one question a PM gets asked, and ends with what it means for product decisions.</p>
+    <div class="scroll toc" id="stoc"><a href="#simple" data-k="big">1. AskOne is one website, one notebook and three helpers</a><a href="#simple" data-k="question">2. A question passes two checks before anyone sees it</a><a href="#simple" data-k="poll">3. Screens ask for news; nobody pushes it to them</a><a href="#simple" data-k="roles">4. Every request is checked at one door</a><a href="#simple" data-k="tidy">5. Rooms started in a meeting clean up after themselves</a><a href="#simple" data-k="down">6. If a helper goes down, most of the product keeps going</a></div>
+  </div>
+</section>
+<section class="band">
+  <div class="wrap simple">
+    <div class="stxt"><p class="small" style="margin:0 0 6px">1 of 6</p><h2>AskOne is one website, one notebook and three helpers</h2><p>Everyone, from a phone in the audience to an AI agent, talks to the same AskOne app. Only the app writes in the database, and it calls three outside helpers for sign-in, AI checks and email.</p><p class="pm"><b>For you as a PM:</b> When someone proposes a feature, ask which box it lives in. Almost everything is a change to the app; a new helper is a new supplier to pay and depend on.</p></div>
+    <div class="paper scroll"><svg data-scene="big" role="img" aria-label="AskOne is one website, one notebook and three helpers"></svg></div>
+  </div>
+</section>
+<section class="band alt">
+  <div class="wrap simple">
+    <div class="stxt"><p class="small" style="margin:0 0 6px">2 of 6</p><h2>A question passes two checks before anyone sees it</h2><p>The app first checks the basics, then, in rooms that use AI moderation, the AI looks for abuse and spam. Only a confident AI acts alone. Everything else waits for a person.</p><p class="pm"><b>For you as a PM:</b> “Why didn’t my question show up?” almost always means it is waiting for a moderator, not that it was lost.</p></div>
+    <div class="paper scroll"><svg data-scene="question" role="img" aria-label="A question passes two checks before anyone sees it"></svg></div>
+  </div>
+</section>
+<section class="band">
+  <div class="wrap simple">
+    <div class="stxt"><p class="small" style="margin:0 0 6px">3 of 6</p><h2>Screens ask for news; nobody pushes it to them</h2><p>Every open screen asks the app for the latest list every 5 seconds. It is simple and hard to break, but never instant, and every extra phone adds more asking.</p><p class="pm"><b>For you as a PM:</b> Features that need instant updates, like a live reaction count or a timer, would need a different design. A bigger room means more load, which is one reason plans cap participants.</p></div>
+    <div class="paper scroll"><svg data-scene="poll" role="img" aria-label="Screens ask for news; nobody pushes it to them"></svg></div>
+  </div>
+</section>
+<section class="band alt">
+  <div class="wrap simple">
+    <div class="stxt"><p class="small" style="margin:0 0 6px">4 of 6</p><h2>Every request is checked at one door</h2><p>The app holds the only key to the database. Before it does anything, it checks the room belongs to the caller’s organization and that their role allows the action.</p><p class="pm"><b>For you as a PM:</b> Admins and Moderators are the only two roles. A new permission, such as “viewer”, means changing this one check, and deciding what each role may do.</p></div>
+    <div class="paper scroll"><svg data-scene="roles" role="img" aria-label="Every request is checked at one door"></svg></div>
+  </div>
+</section>
+<section class="band">
+  <div class="wrap simple">
+    <div class="stxt"><p class="small" style="margin:0 0 6px">5 of 6</p><h2>Rooms started in a meeting clean up after themselves</h2><p>Rooms opened from Zoom, Meet, Slides or ChatGPT have no account behind them. A cleaner runs every 15 minutes: it closes them after 48 hours and deletes them 7 days later.</p><p class="pm"><b>For you as a PM:</b> The way to keep that data is to sign up. That is the bridge from a free meeting user to a customer, and worth watching as a funnel.</p></div>
+    <div class="paper scroll"><svg data-scene="tidy" role="img" aria-label="Rooms started in a meeting clean up after themselves"></svg></div>
+  </div>
+</section>
+<section class="band alt">
+  <div class="wrap simple">
+    <div class="stxt"><p class="small" style="margin:0 0 6px">6 of 6</p><h2>If a helper goes down, most of the product keeps going</h2><p>The AI failing makes rooms slower, not unsafe: questions simply wait for a person. Only the database is a single point that stops everything.</p><p class="pm"><b>For you as a PM:</b> When you hear “the AI is down”, the room still works. When you hear “the database is down”, nothing does.</p></div>
+    <div class="paper scroll"><svg data-scene="down" role="img" aria-label="If a helper goes down, most of the product keeps going"></svg></div>
+  </div>
+</section>
+<section class="band"><div class="wrap"><p class="small">Drawn first in Excalidraw, then redrawn here with rough.js, the drawing library Excalidraw uses. The “Clerk down” outcome is inferred; everything else is read from the code (see the System design tab for sources).</p></div></section>
+</main>
+<main class="view" id="v-system" hidden>
+<section class="band hero">
+  <div class="wrap">
+    <h1>One Next.js app, one database, and every screen re-reads it every five seconds</h1>
+    <p class="lede">The key servers and components, and how data moves between them. Pick a flow to trace it through the system.</p>
+    <div class="seg" id="flows" style="margin-top:22px" aria-label="Data flow"></div>
+    <div class="arch" id="arch">
+      <svg id="wires" aria-hidden="true"></svg>
+      <div class="lane"><h4>Clients</h4><div class="nodes" id="n-clients"></div></div>
+      <div class="lane"><h4>Netlify edge</h4><div class="nodes" id="n-edge"></div></div>
+      <div class="lane"><h4>Next.js app on Netlify</h4><div class="nodes" id="n-app"></div></div>
+      <div class="lane"><h4>Supabase</h4><div class="nodes" id="n-data"></div></div>
+      <div class="lane ext"><h4>Outside services</h4><div class="nodes" id="n-ext"></div></div>
+    </div>
+    <ol class="fsteps" id="fsteps"></ol>
+  </div>
+</section>
+<section class="band">
+  <div class="wrap">
+    <h2>Five design decisions a PM should know</h2>
+    <div class="uniq" id="sysfacts"></div>
+  </div>
+</section>
+<section class="band alt">
+  <div class="wrap">
+    <h2>How AI moderation decides</h2>
+    <p class="lede" style="margin-top:0">From src/lib/moderation-ai.ts and src/app/actions.ts:718-785. Every path that is not a confident decision ends with a person.</p>
+    <div class="pipe" id="pipe"></div>
+    <p class="small">Model: typesafe/jev-1.13 through OpenRouter, with a 2.5-second timeout. Display names use the same path with a stricter 0.9 bar, in every room.</p>
+  </div>
+</section>
+<section class="band">
+  <div class="wrap">
+    <div class="read">
+      <div>
+        <h2>Outside services</h2>
+        <div class="scroll"><table class="stack"><thead><tr><th>Service</th><th>What AskOne uses it for</th></tr></thead><tbody id="ext"></tbody></table></div>
+      </div>
+      <div>
+        <h2>Rate limits</h2>
+        <div class="scroll"><table><thead><tr><th>Where</th><th>Limit per minute</th></tr></thead><tbody id="rl"></tbody></table></div>
+        <p class="small">Edge limits are per IP; app limits are per person or token, keyed by a hash, so no IP is stored. Window lengths live in SQL consume_action_limit.</p>
+      </div>
+    </div>
+    <h3 style="margin-top:34px">Main tables</h3>
+    <div class="mini" id="tables"></div>
+    <p class="small">Read from the code by a research subagent; the model name, its endpoint, the 5-second refresh and the email provider were checked again directly.</p>
+  </div>
+</section>
+</main>
+
+
+<script src="https://cdn.jsdelivr.net/npm/roughjs@4.6.6/bundled/rough.js"></script>
+<script>
+{
+const R='read',I='inf',G='gap';
+const SRC={agents:'AGENTS.md',land:'Landing.tsx',plan:'plan.ts',mcp:'mcp-server.ts',spec:'landing.spec.ts',meta:'metadata.ts'};
+const PARTS=[['who','Who','The segment'],['why','Why','The job to be done'],['before','What before','Today, without AskOne'],['how','How','What AskOne does'],['after','What after','The outcome'],['alt','Alternatives','And why choose AskOne']];
+
+const SEG={
+solo:{name:'Solo educators and creators',tag:'The first customer · pays nothing to start',
+stmt:'For educators who run cohorts and webinars alone, AskOne turns a scrolling chat into one list the room ranks with their votes, and keeps abuse off the screen with no one watching it.',
+pos:'For solo hosts who must answer the questions that matter while they present, AskOne is live Q&A that the audience joins from a phone with no account. Unlike the meeting chat, it ranks questions by votes and moderates itself, on every plan.',
+who:[['Runs cohorts, webinars and workshops with no producer beside them',R,'land'],['Gets an organization of one and never has to know the word',R,'agents'],['The product’s first customer',R,'agents'],['Size of the segment, and how many are active today',G]],
+why:[['When presenting, collect and rank questions without watching a chat, and answer the ones that matter in the time available',R,'agents'],['Stop off-topic or hostile questions from reaching the screen',R,'agents'],['After the session, turn the questions into a FAQ draft without writing it',R,'agents']],
+before:[['Questions scroll past mid-sentence; the good one from minute four is gone by minute nine',R,'land'],['Cannot tell what ten people want from what one person typed twice',R,'land'],['Anything anyone types is on screen at once',R,'land'],['When the call ends, the questions end with it',R,'land'],['A separate polling app alongside the chat',I,'agents']],
+how:[['A room with a six-character code and a QR; the audience needs no account',R,'agents'],['Upvotes rank the list; the top question is the next question',R,'land'],['AI moderation is the default because it protects a room with nobody watching it',R,'agents'],['Surveys: choice polls, ratings, word clouds and quizzes',R,'agents'],['Starts inside Zoom, Google Meet or ChatGPT with no AskOne account',R,'land'],['FAQ draft: written by the host’s own agent from get_room_qa, not by AskOne',R,'mcp']],
+after:[['Finishes the session having answered the questions that mattered',R,'land'],['Nothing reaches the wall the host would not show',R,'agents'],['The Q&A stays readable and exportable after closing, with a counts report',R,'agents'],['Measured time saved, satisfaction or retention',G]],
+alt:[['The meeting’s own chat, read out loud: the comparison the landing page draws',R,'land'],['Dedicated Q&A and polling tools; six are named only in a test that checks the landing page never mentions them',R,'spec'],['Why AskOne: moderation, including AI, on the Free plan',R,'plan'],['How the tools compare on price and features, and what switching costs',G]]},
+
+teams:{name:'Small teams',tag:'All-hands, community calls, conference tracks · the paid plan',
+stmt:'For teams running all-hands and conference tracks, AskOne lets a host and moderators run several rooms together and decide what reaches the wall, with their own logo in front of the audience.',
+pos:'For small teams who run sessions together, AskOne is live Q&A with Admin and Moderator roles and per-room moderation. Unlike tools that charge for moderation, its paid plan buys capacity and branding only.',
+who:[['Teams running all-hands, community calls and conference tracks',R,'agents'],['An administrator opens rooms, holds the plan and invites; a moderator handles questions and surveys but never opens or closes rooms',R,'land'],['Team size, budget owner and buying process',G]],
+why:[['Run one session together, with someone between the room and the screen',R,'land'],['Several rooms open at once, each with its own code and projector, seen from one place',R,'land'],['Put the organization’s brand in front of the audience',I,'agents']],
+before:[['A moderator reading a chat out loud',R,'land'],['Anything typed is on screen the moment it is typed',R,'land'],['Spreadsheets or a form to collect questions before an all-hands',I],['Which tool these teams use today',G]],
+how:[['Organizations with Admin and Moderator roles',R,'agents'],['Per room: no moderation, AI, or human; approve, hide, pin, mark answered, comment, ban',R,'agents'],['Premium: 10 open rooms, 1,000 participants each, the organization’s logo',R,'plan'],['A REST API and an MCP server so the team’s own agent can run rooms',R,'agents'],['10,000 AI classifications a day, shown on no screen',R,'plan']],
+after:[['Several tracks run in parallel without a producer per room',R,'land'],['The team’s brand, not AskOne’s line, at the foot of the audience page',R,'agents'],['Exports and reports per room after closing',R,'agents']],
+alt:[['Same as the solo host: meeting chat, or a dedicated Q&A and polling tool',R,'land'],['Why AskOne: “Moderation is free”; the plan changes capacity and branding only',R,'meta'],['Premium price, and how it compares',G]]},
+
+aud:{name:'The audience',tag:'Never signs up, never pays, never chooses the product',
+stmt:'For anyone handed a code, AskOne lets them ask from their phone in five seconds, with no account or app, and see whether the room wants the same answer.',
+pos:'The audience does not buy: they are handed a code. Their part of the proposition is the reason a host’s session works at all, so it belongs on the host’s value proposition as a promise.',
+who:[['Anyone with a phone and a code',R,'agents'],['They never choose AskOne; they are handed a code',R,'land'],['Identified only by an anonymous cookie',R,'agents']],
+why:[['Ask in five seconds from a phone and see whether others want it too',R,'agents'],['Be heard without speaking up in front of the room',R,'land']],
+before:[['Unmuting in front of everyone; the quiet half of the room never does',R,'land'],['A question typed into a chat that scrolls away',R,'land']],
+how:[['Open the link or scan the QR; nothing to install, no account',R,'land'],['Upvote, and take the vote back',R,'land'],['The AI sees no name, cookie or IP with a question',R,'land'],['Essential cookies only',R,'land']],
+after:[['Asked in seconds; the question rises if the room wants it',R,'land'],['An off-topic question is never hidden by the AI; it sinks by votes instead of vanishing',R,'agents'],['Evidence of how long asking really takes',G]],
+alt:[['Raise a hand, type in the chat, or stay quiet',I],['The audience has no switching cost, so the bar is only speed and no account',I]]}
+};
+
+const UNIQ=[
+['Moderation is free on every plan','Premium buys rooms, participants and a logo; it never decides who may moderate. The headline is “Moderation is free, and it does not have to be you.”','plan.ts, metadata.ts, Landing.tsx'],
+['An AI that never judges topic','It hides abuse, spam and noise only. A wrongly hidden question makes its asker think the host silenced them; an off-topic one just sinks by votes.','AGENTS.md (owner, 2026-09-21)'],
+['The protection never silently disappears','When the AI is unsure or the model is unreachable, the question waits for a person. Display names are screened in every room, whatever the mode.','AGENTS.md (owner, 2026-09-21)'],
+['Starts where the meeting already is','Zoom, Google Meet, Google Slides and ChatGPT open a room with no AskOne account; the room is kept if the host signs up later.','AGENTS.md, Landing.tsx'],
+['The host’s own agent can run it','An MCP server and REST API let an agent such as Claude open rooms, moderate and draft the FAQ from the session.','AGENTS.md, mcp-server.ts'],
+['No account, ever, for the audience','The link or QR opens the room in a browser; nothing to install on either side.','Landing.tsx']];
+
+const FEAT=[
+['Rooms open at once','One session or several tracks','1','10'],
+['Participants per room','Room size','100','1,000'],
+['Moderation: none, AI or human','Nothing unwanted on the wall','✓','✓'],
+['AI classifications a day','Fair-use allowance, shown on no screen','1,000','10,000'],
+['Upvotes, ranked list, projector view','The room picks the next question','✓','✓'],
+['Surveys: polls, ratings, word clouds, quizzes','One tool for the whole session','✓','✓'],
+['Close, export and counts report','Nothing lost when the session ends','✓','✓'],
+['Admin and Moderator roles','A team runs a session together','✓','✓'],
+['REST API and MCP server','An agent runs rooms and drafts the FAQ','✓','✓'],
+['Organization logo instead of AskOne’s line','The team’s brand in front of the room','—','✓'],
+['Price','—','Free','Not in the code']];
+
+const GAPS=[
+['Prices','The landing page says prices, payment and cancellation are handled by Clerk. The Premium price is configured there, not in this repository.','Ask whoever owns billing, or read the pricing page on askone.org.'],
+['Competitor evidence','tests/e2e/landing.spec.ts names Slido, Mentimeter, Pigeonhole, Vevox, Wooclap and Poll Everywhere, only to check the landing page never mentions them. Nothing in the code compares features or prices. The value curve above fills this from public pricing and review pages, which disagree with each other.','Check each vendor’s own pricing page, and ask hosts which tools they really use.'],
+['Customer research','No interviews, surveys or support tickets. The jobs to be done in AGENTS.md read like the owner’s hypotheses, and the skill says to test them with real customers.','Interview three to five solo hosts and two teams.'],
+['Usage and revenue','No figures for active hosts, rooms, questions per session, conversion from Free to Premium, or which segment pays.','Ask for analytics access; none of the product-analytics connectors is signed in here.'],
+['Market size','Nothing on how many educators or teams there are, or what they spend on live Q&A today.','Desk research, kept separate from the evidence in the code.'],
+['Switching costs','Nothing on what moving from another tool costs a host: data, habits, integrations.','Ask in the customer interviews.'],
+['The FAQ job','The job “turn the questions into a FAQ draft” is done by the host’s own agent through the get_room_qa tool. AskOne has no FAQ writer of its own, so a host with no agent gets an export, not a draft.','Confirm with the owner whether that is the intended answer to the job.']];
+
+const $=id=>document.getElementById(id);
+let seg='solo',filt='all';
+const chip=(t,s)=>t===G?'<span class="src gap">missing</span>':t===I?'<span class="src inf">inferred'+(s?' from '+SRC[s]:'')+'</span>':'<span class="src">'+SRC[s]+'</span>';
+const li=c=>'<li class="c'+(filt!=='all'&&filt!==c[1]?' dim':'')+'">'+c[0]+chip(c[1],c[2])+'</li>';
+
+function render(){
+  const s=SEG[seg];
+  for(const b of $('tabs').children)b.setAttribute('aria-selected',b.dataset.s===seg);
+  $('whoTag').textContent=s.tag;$('stmt').textContent=s.stmt;$('pos').textContent=s.pos;
+  const col=(k,cls)=>{const p=PARTS.find(x=>x[0]===k);return '<div class="col '+cls+'"><h3><span>'+p[1]+'</span>'+p[2]+'</h3><ul>'+s[k].map(li).join('')+'</ul></div>'};
+  $('flow').innerHTML=col('before','')+'<div class="arrow" aria-hidden="true">→</div>'+col('how','how')+'<div class="arrow" aria-hidden="true">→</div>'+col('after','');
+  $('six').innerHTML=PARTS.map(p=>'<div class="col'+(p[0]==='how'?' how':'')+'"><h3><span>'+p[1]+'</span>'+p[2]+'</h3><ul>'+s[p[0]].map(li).join('')+'</ul></div>').join('');
+  const all=PARTS.flatMap(p=>s[p[0]]),n=t=>all.filter(c=>c[1]===t).length,tot=all.length;
+  $('ev').innerHTML=[[R,'var(--text)'],[I,'var(--faint)'],[G,'var(--rose)']].map(([t,c])=>'<i style="width:'+(n(t)/tot*100)+'%;background:'+c+'"></i>').join('');
+  $('evText').textContent=s.name+': '+n(R)+' claims read from the repo, '+n(I)+' inferred, '+n(G)+' missing.';
+  for(const b of $('filter').children)b.setAttribute('aria-pressed',b.dataset.f===filt);
+}
+$('tabs').innerHTML=Object.entries(SEG).map(([k,v])=>'<button role="tab" data-s="'+k+'" id="tab-'+k+'">'+v.name+'</button>').join('');
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){location.hash=b.dataset.s}});
+$('filter').addEventListener('click',e=>{const b=e.target.closest('button');if(b){filt=b.dataset.f;render()}});
+const VIEWS=['value','journeys','surfaces','simple','system'];
+const fromHash=()=>{const h=location.hash.slice(1);const v=VIEWS.includes(h)?h:'value';
+  for(const m of document.querySelectorAll('main.view'))m.hidden=m.id!=='v-'+v;
+  for(const a of $('vtabs').children){if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
+  if(SEG[h])seg=h;render();if(v==='value')draw();if(v==='system')requestAnimationFrame(wire);if(v==='simple')drawAllSimple();
+  if(VIEWS.includes(h))scrollTo(0,0)};
+window.addEventListener('hashchange',fromHash);
+
+$('uniq').innerHTML=UNIQ.map((u,i)=>'<div class="u"><b>'+(i+1)+'</b><h3>'+u[0]+'</h3><p>'+u[1]+'</p><span class="vs">'+u[2]+'</span></div>').join('');
+$('feat').innerHTML=FEAT.map(f=>'<tr><td>'+f[0]+'</td><td>'+f[1]+'</td><td'+(f[2]==='✓'?' class="y"':'')+'>'+f[2]+'</td><td'+(f[3]==='✓'?' class="y"':'')+'>'+f[3]+'</td></tr>').join('');
+$('gaps').innerHTML=GAPS.map(g=>'<div class="g"><h3><em>missing</em>'+g[0]+'</h3><p>'+g[1]+'</p><p class="next">Next: '+g[2]+'</p></div>').join('');
+
+/* Value curve: solo educators and creators. Every score is an assumption. */
+const OFF=[['AskOne','var(--amber)',4,''],['Slido','var(--text)',2.5,''],['Mentimeter','var(--mute)',2.5,'7 5'],['Wooclap','var(--faint)',2.5,'2 5'],['Meeting chat','var(--rose)',2,'10 4 2 4']];
+const VF=[
+ // need, importance, satisfaction, [scores...], [notes...]
+ ['Audience asks within seconds, no account or app',.9,.8,[95,90,90,85,70],['Link or QR, no account (Landing.tsx)','Join by code, no account','Join by code, no account','Join by code; free plan limits questions','In the call already, but must type into a stream']],
+ ['The questions the room wants rise to the top',.9,.5,[90,90,75,70,10],['Upvotes rank the list (Landing.tsx)','Upvoted Q&A on Basic','Q&A on free plan; ranking assumed weaker','Q&A format; ranking assumed weaker','No ranking at all']],
+ ['Nothing offensive reaches the screen with nobody watching',.8,.3,[90,35,40,25,5],['AI screens by default, holds when unsure (AGENTS.md)','Approval needs Professional','Free profanity filter; moderation on Pro','Moderation on paid plans','Anything typed is shown']],
+ ['Runs inside the meeting tool I already use',.7,.7,[80,90,80,70,100],['Zoom, Meet, Slides, ChatGPT (AGENTS.md)','Zoom, Webex, Teams, PowerPoint, Slides (assumed from public listings)','PowerPoint, Zoom, Teams (assumed)','PowerPoint, Zoom, Teams, LMS (assumed)','It is the meeting']],
+ ['Low price for one host running a moderated Q&A',.7,.4,[95,20,55,50,100],['Moderation on Free (plan.ts)','Professional, ~$75/month per sources','Pro, ~$25–28/month','Paid tier; prices vary by source','Free, but no moderation to buy']],
+ ['The questions become something usable afterwards',.6,.3,[55,60,50,50,20],['Export and report; FAQ only via an agent (mcp-server.ts)','Export and analytics; plan limits assumed','Export on paid plans (assumed)','Export (assumed)','Save the chat log']],
+ ['Polls and quizzes in the same tool',.6,.8,[70,65,95,95,30],['Polls, ratings, word clouds, quizzes (AGENTS.md)','3 polls and 1 quiz per event on Basic','Polls are the core product','21 question formats','Zoom polls, separate from chat']]];
+const opp=f=>f[1]*(1-f[2]);
+const maxOpp=Math.max(...VF.map(opp));
+const vis=OFF.map(()=>true);
+const $l=$('lines'),svg=$('vc');
+$l.innerHTML=OFF.map((o,i)=>'<button data-i="'+i+'" aria-pressed="true"><i style="border-color:'+o[1]+';border-top-style:'+(o[3]?'dashed':'solid')+'"></i>'+o[0]+'</button>').join('');
+$l.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;vis[i]=!vis[i];b.setAttribute('aria-pressed',vis[i]);draw()});
+const short=['Ask in seconds','Best rise to top','Safe screen, nobody watching','Inside my meeting tool','Low price, moderated','Usable afterwards','Polls and quizzes'];
+function wrap(t,w){const ws=t.split(' '),out=[];let l='';for(const x of ws){if((l+' '+x).trim().length>w&&l){out.push(l);l=x}else l=(l+' '+x).trim()}out.push(l);return out}
+function draw(){
+  const W=svg.clientWidth,H=400,L=36,Rm=W<560?12:96,T=16,B=74,pw=W-L-Rm,ph=H-T-B,n=VF.length;
+  const x=i=>L+pw*(i+.5)/n,y=v=>T+ph*(1-v/100);
+  let s='';
+  for(const v of [0,25,50,75,100])s+='<line class="ax" x1="'+L+'" x2="'+(L+pw)+'" y1="'+y(v)+'" y2="'+y(v)+'"/><text x="'+(L-6)+'" y="'+(y(v)+4)+'" text-anchor="end">'+v+'</text>';
+  VF.forEach((f,i)=>{const lines=wrap(short[i],W<560?9:14);s+='<text x="'+x(i)+'" y="'+(T+ph+20)+'" text-anchor="middle"'+(opp(f)===maxOpp?' style="fill:var(--amtext);font-weight:700"':'')+'>'+lines.map((t,k)=>'<tspan x="'+x(i)+'" dy="'+(k?16:0)+'">'+t+'</tspan>').join('')+'</text>'});
+  OFF.forEach((o,j)=>{if(!vis[j])return;const pts=VF.map((f,i)=>x(i)+','+y(f[3][j])).join(' ');
+    s+='<polyline points="'+pts+'" fill="none" stroke="'+o[1]+'" stroke-width="'+o[2]+'" stroke-dasharray="'+o[3]+'" stroke-linejoin="round"/>';
+    s+=VF.map((f,i)=>'<circle cx="'+x(i)+'" cy="'+y(f[3][j])+'" r="'+(j?3.5:5.5)+'" fill="'+o[1]+'"><title>'+o[0]+': '+f[3][j]+'/100 on '+short[i]+'</title></circle>').join('');
+    if(Rm>20){const lv=VF[n-1][3][j];s+='<text x="'+(x(n-1)+10)+'" y="'+(y(lv)+4+[0,-8,8,-4,0][j])+'" style="fill:'+o[1]+';font-weight:'+(j?500:700)+'">'+o[0]+'</text>'}});
+  svg.innerHTML=s;
+}
+const vro=new ResizeObserver(draw);vro.observe(svg);
+$('vtb').innerHTML=VF.map(f=>'<tr><td>'+f[0]+'</td><td'+(opp(f)===maxOpp?' class="top"':'')+'>'+opp(f).toFixed(2)+'<span class="s">I '+f[1]+' · S '+f[2]+'</span></td>'+f[3].map((v,j)=>'<td'+(j?'':' class="us"')+'>'+v+'<span class="s">'+f[4][j]+'</span></td>').join('')+'</tr>').join('');
+const RD=[
+ ['Must be far ahead: ','a safe screen with nobody watching is the top opportunity (0.56), and AskOne is the only line well above 50 there. Together with low price for a moderated room, this is the whole reason to switch.'],
+ ['Parity is enough: ','asking in seconds and running inside the meeting tool are must-haves that every tool already meets. AskOne sits at par, which is right.'],
+ ['Deliberately not competing: ','polls and quizzes. Mentimeter and Wooclap are built around them; AskOne sits below them, and this segment came to run Q&A.'],
+ ['Lines that look the same: ','AskOne and Slido share a shape on four of seven needs. Without free moderation, AskOne would be competing on degree, not difference.'],
+ ['A weak spot: ','“usable afterwards” is a high-opportunity need (0.42) where AskOne is only at par. The FAQ draft needs the host’s own agent.']];
+$('reading').innerHTML=RD.map(r=>'<li><b>'+r[0]+'</b>'+r[1]+'</li>').join('');
+const AC=[['Eliminate: ','the audience sign-up, already gone: nobody makes an account to ask.'],['Reduce: ','the breadth of survey formats, to the four a session needs.'],['Raise: ','one host pays nothing to keep the screen safe; and the room protects itself with nobody watching.'],['Create: ','a FAQ draft from the session for hosts with no agent of their own (to create; scored 55 today).']];
+$('actions').innerHTML=AC.map(r=>'<li><b>'+r[0]+'</b>'+r[1]+'</li>').join('');
+const TS=[
+ ['Importance of an unwatched, safe screen. ','The whole curve hinges on solo hosts fearing abuse on the wall more than they value polls. Ask 10–15 solo hosts to rank the seven needs.'],
+ ['Satisfaction with free profanity filters. ','If Mentimeter’s and Slido’s filters already feel safe enough, the top opportunity shrinks. Ask hosts what went wrong last time.'],
+ ['Which tools solo hosts really use. ','The four offerings are a guess from the names in the code’s tests. Ask before scoring again.'],
+ ['Willingness to pay. ','Moderation is free on AskOne, so what would hosts pay for capacity and a logo? A Van Westendorp survey would answer it.'],
+ ['Competitor facts. ','Prices and free limits conflict across sources; check each vendor’s own pricing page.']];
+$('tests').innerHTML=TS.map(r=>'<li><b>'+r[0]+'</b>'+r[1]+'</li>').join('');
+
+/* Surfaces */
+const GRP=[['host','Hosts and moderators','Run the session; signed in with Clerk inside an organization'],['aud','The audience','Ask, vote and answer surveys; never signs up'],['meet','Hosts with no account yet','Start a room from a meeting, a deck or a chat'],['agent','Software and agents','Scripts and the organization’s own AI agent'],['pub','Nobody in particular','Public screens anyone can open']];
+const SURF=[
+ {id:'console',g:'host',n:'Host console',r:'/rooms, /rooms/<code>',who:'Hosts (Admins) and Moderators',auth:'Clerk sign-in, inside an organization',can:'Open, close and reopen rooms (Admin only; reopening counts against the plan). Moderate: approve, hide, pin, mark answered, comment, ban. Run surveys. Export Q&A and survey results. Mint API tokens, upload the logo, see invoices (Admin).',rules:'Free: 1 open room, Premium: 10. Prepared rooms do not count, up to 20.',code:'src/app/rooms/, src/app/actions.ts'},
+ {id:'room',g:'aud',n:'Room page',r:'/r/<code>',who:'The audience',auth:'An anonymous visitor cookie; no account',can:'Ask (300 characters), set a display name (24), upvote and take it back, answer surveys.',rules:'Participant cap from the plan (100 or 1,000). Bans apply across the organization. Names screened by AI in every room. Edge flood guard: 600 posts a minute per IP.',code:'src/app/r/[code]/, netlify/edge-functions/audience-post-limit.ts'},
+ {id:'proj',g:'pub',n:'Projector',r:'/r/<code>/projector',who:'The wall behind the speaker',auth:'None: it is public',can:'Shows the top questions, survey results and a QR to join, updating live.',rules:'Shows only what moderation let through.',code:'src/app/r/[code]/projector/'},
+ {id:'zoom',g:'meet',n:'Zoom app',r:'/embed/zoom',who:'A host inside a Zoom meeting, before any AskOne account',auth:'A keyed hash of the Zoom user id, in a 6-hour cookie',can:'Start an anonymous room, moderate it, run surveys, put the stage view on the shared screen, get host-control and keep links.',rules:'Anonymous-room rules (below).',code:'src/app/embed/[vendor]/, src/lib/zoom-host.ts'},
+ {id:'gmeet',g:'meet',n:'Google Meet add-on',r:'/embed/meet',who:'The same host, in Google Meet',auth:'Sign in with Google (ID token and nonce), a 30-day cookie',can:'The same as the Zoom app.',rules:'Anonymous-room rules (below).',code:'src/app/embed/[vendor]/, src/app/embed/meet/sign-in/'},
+ {id:'slides',g:'meet',n:'Google Slides add-on',r:'/api/slides/events',who:'A presenter, from the deck',auth:'Google’s signed user token on every call',can:'Start a room, insert a join slide, refresh slides already in the deck, close, get host-control and keep links.',rules:'Writing to the deck needs Drive file permission; starting a room does not.',code:'src/app/api/slides/, src/lib/google-slides.ts'},
+ {id:'gpt',g:'meet',n:'ChatGPT plugin',r:'/api/chatgpt/mcp',who:'Anyone in ChatGPT; no sign-in',auth:'OpenAI’s anonymized user id, accepted only from OpenAI’s IP ranges (fails closed)',can:'',tools:['create_qa_room','create_survey','get_results','close_qa_room','get_host_link'],rules:'Closing cannot be undone; the tool tells ChatGPT to confirm with the user first. Host links last 10 minutes.',code:'src/lib/chatgpt-plugin.ts, chatgpt-plugin/'},
+ {id:'mcp',g:'agent',n:'Host MCP server',r:'/api/mcp',who:'An organization’s own agent, such as Claude',auth:'Clerk OAuth as an Admin of the organization, or an API token',can:'',tools:['list_rooms','get_room_qa','get_survey_results','create_room','open_room','close_room','create_survey','close_survey','moderate_question','answer_question'],rules:'Writes need rooms:write. It can hide only pending questions and never restores one a person hid. close_room sends no email. Every call is logged.',code:'src/lib/mcp-server.ts, src/lib/mcp-auth.ts'},
+ {id:'rest',g:'agent',n:'REST API',r:'/api/v1',who:'Scripts and integrations',auth:'An organization API token',can:'Rooms: list, create, read, open, close. Surveys: list, create, close. Questions: moderate, answer.',rules:'Every call needs rooms:read; writes need rooms:write.',code:'src/app/api/v1/, src/lib/host-api.ts'}];
+let sf='all';
+const cnt=g=>SURF.filter(x=>x.g===g).length;
+$('sfilter').innerHTML=[['all','Everyone']].concat(GRP.map(g=>[g[0],g[1]])).map(([k,v])=>'<button data-g="'+k+'" aria-pressed="'+(k==='all')+'">'+v+'</button>').join('');
+$('whomap').innerHTML=GRP.map(g=>'<div class="grp"><h3>'+g[1]+'<small>'+cnt(g[0])+'</small></h3><p>'+g[2]+'</p>'+SURF.filter(x=>x.g===g[0]).map(x=>'<a class="chipb'+(x.g==='meet'?' acc':'')+'" href="#surfaces" data-s="'+x.id+'">'+x.n+'</a>').join('')+'</div>').join('');
+function sRender(){
+  for(const b of $('sfilter').children)b.setAttribute('aria-pressed',b.dataset.g===sf);
+  $('scards').innerHTML=SURF.filter(x=>sf==='all'||x.g===sf).map(x=>'<article class="sc" id="s-'+x.id+'"><h3>'+x.n+'</h3><div class="rt">'+x.r+'</div><dl><dt>Who</dt><dd>'+x.who+'</dd><dt>Identified by</dt><dd>'+x.auth+'</dd><dt>'+(x.tools?'Tools':'Can do')+'</dt><dd>'+(x.tools?'<div class="tools">'+x.tools.map(t=>'<code>'+t+'</code>').join('')+'</div>':x.can)+'</dd><dt>Rules</dt><dd>'+x.rules+'</dd></dl><div class="code">'+x.code+'</div></article>').join('');
+}
+$('sfilter').addEventListener('click',e=>{const b=e.target.closest('button');if(b){sf=b.dataset.g;sRender()}});
+$('whomap').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();sf='all';sRender();const c=$('s-'+a.dataset.s);c.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});c.classList.add('hl');setTimeout(()=>c.classList.remove('hl'),1600)});
+sRender();
+const ROLES=[['room:manage','Open, close and reopen rooms',1,0],['room:read','See rooms and their questions',1,1],['question:moderate','Approve, hide, pin, answer, comment',1,1],['participant:ban','Ban a participant',1,1],['survey:manage','Draft, publish and close surveys',1,1],['token:manage','Mint and revoke API tokens; use the MCP server',1,0],['billing:manage','Plan and invoices',1,0]];
+$('roles').innerHTML=ROLES.map(r=>'<tr><td><code>'+r[0]+'</code></td><td>'+r[1]+'</td><td class="y">'+(r[2]?'✓':'—')+'</td><td'+(r[3]?' class="y"':'')+'>'+(r[3]?'✓':'—')+'</td></tr>').join('');
+const ANON=[['Always on Free limits and AI moderation: ','100 participants, 1,000 AI checks a day, no logo (migration 20261001120000_anonymous_zoom_rooms.sql).'],['Short-lived: ','closed 48 hours after opening, deleted 7 days after closing by a database job every 15 minutes (src/lib/zoom-policy.ts).'],['One at a time: ','starting a new room closes the host’s previous one.'],['Capped: ','10 starts per user, 30 per IP, 500 in total, probably per day (inferred from the usage table).'],['Kept by signing up: ','a keep link (/k/<code>) moves the room into an organization once the host signs in with Clerk.'],['Handed over safely: ','a host-control link (/h/<code>) lasts 10 minutes and is used up only when the person confirms.']];
+$('anon').innerHTML=ANON.map(r=>'<li><b>'+r[0]+'</b>'+r[1]+'</li>').join('');
+const MINI=[['Landing and pricing','/, /pricing','Signed-in visitors go straight to /rooms. Shows a live demo room when one is configured.'],['Demo room','/r/<code>','An ordinary room with a banner that resets itself about every 6 hours.'],['Public docs','/docs','How-to pages: open a room, moderation, surveys, Zoom, Meet, Slides, ChatGPT, MCP.'],['Close email','sent by the app','Goes to the host who closed the room from the console. Not sent for MCP, REST or anonymous closes.'],['Sign-in and sign-up','/sign-in, /sign-up','Clerk’s pages.'],['Health and status','/health, /health/jobs','Config and database check; the jobs check fails if room deletion has not run for an hour. The status page is hosted elsewhere.'],['Support, privacy, terms','/support, /privacy, /terms','The support page the marketplace listings require; it promises no response time.'],['Organization logos','/logos/<key>','Serves the Premium logo to the room page.']];
+$('mini').innerHTML=MINI.map(m=>'<div><b>'+m[0]+' <code>'+m[1]+'</code></b><span>'+m[2]+'</span></div>').join('');
+/* Journeys */
+const J=[
+ {n:'Host opens a first room',a:'A new host, alone, with no account yet',st:[
+  {t:'Sign up',r:'/sign-up',d:'desk',ui:[['h','Open your first room.'],['in','Email address'],['in','Password'],['btn','Continue'],['t','Free plan: one room at a time, up to 100 people']],x:'Clerk’s sign-up form, under a heading that already names the goal.',rules:['The fine print is built from FREE in plan.ts, so it changes when the plan does.'],c:'src/app/sign-up/[[...sign-up]]/page.tsx'},
+  {t:'Choose an organization',r:'Clerk organization step',d:'desk',ui:[['h','Choose an organization'],['ghost','Create organization'],['t','Personal workspace: hidden']],x:'There is no personal workspace: every host works inside an organization, even an organization of one.',rules:['A session with no organization counts as signed out (Clerk “Membership required”).','The workspace row is created the first time the host reaches /rooms.','Clerk’s exact screen after sign-up is inferred, not read.'],c:'WorkspaceOrganizationSwitcher.tsx:26, src/lib/rooms.ts:218-261'},
+  {t:'The rooms dashboard',r:'/rooms',d:'desk',ui:[['row',[['h','Rooms'],['btn','New room']]],['seg',['Open','Upcoming','Closed'],0],['t','No rooms yet']],x:'Open, upcoming (prepared) and closed rooms in one list.',rules:['Re-reads itself every 5 seconds while the tab is visible.'],c:'HostRooms.tsx, AutoRefresh.tsx'},
+  {t:'New room dialog',r:'/rooms → New room',d:'desk',ui:[['h','New room'],['in','Name'],['in','Starts (optional)'],['t','Who reads questions first'],['seg',['No moderation','AI · Recommended','Human'],1],['row',[['btn','Open now'],['ghost','Save as upcoming']]]],x:'Name, an optional start time and the moderation mode, which defaults to AI.',rules:['Needs room:manage (Admin).','Free allows 1 open room, Premium 10. Over the limit: “You already have a room open — close it first.”','Up to 20 upcoming rooms; names up to 80 characters.','The room records its participant cap, logo flag and daily AI allowance when it opens.'],c:'OpenRoomForm.tsx:62, actions.ts:128-201'},
+  {t:'Share the code',r:'/rooms/<code>',d:'desk',ui:[['t','Join code'],['code','7KQ2MX'],['row',[['ghost','Copy link'],['ghost','Show QR']]],['qr'],['t','0 participants · AI moderation']],x:'The room console, with the join link to copy and a QR shown on request.',rules:['The six-character code is random; a collision is retried up to 5 times.'],c:'HostRoom.tsx, CopyLink.tsx, JoinQr.tsx'}]},
+ {n:'Audience member asks',a:'Anyone with a phone and the code; never signs up',st:[
+  {t:'Open the room',r:'/r/<code>',d:'phone',ui:[['code','7KQ2MX'],['h','Product all-hands'],['in','Ask a question…'],['seg',['Top','Recent','Answered (2)'],0],['q','How will the new pricing affect current customers?',14],['q','Is the roadmap public?',9]],x:'Scan the QR or type the link. No account and no app: the first visit only sets a cookie.',rules:['Joining happens on the first ask, vote or name. It is refused if cookies are blocked, or the person is banned, or the room is full or not open.','The page re-reads every 5 seconds and pauses while the person types or votes.'],c:'src/app/r/[code]/page.tsx, RoomPage.tsx, actions.ts:905'},
+  {t:'Give a name, or not',r:'/r/<code> · name',d:'phone',ui:[['h','Your name'],['in','Sam'],['btn','Save'],['err','That name wasn’t accepted. Try another.']],x:'Optional. A name reaches the wall even when a person approved the question under it, so it is screened in every room.',rules:['Up to 24 characters; 10 changes a minute.','Word blocklist first, then the AI at a stricter 0.9 bar.','The AI can refuse a name, or block naming for 24 hours.'],c:'actions.ts:822, moderation-copy.ts:4-5'},
+  {t:'Ask',r:'/r/<code> · ask',d:'phone',ui:[['in','Will the recording be shared afterwards?'],['btn','Ask'],['t','Sent. It appears once it’s approved.'],['q','Will the recording be shared afterwards?',1,'p']],x:'Up to 300 characters, with the asker’s own upvote added automatically.',rules:['No moderation: appears at once. Human: waits for a person.','AI: approved or hidden when confident; held for a person when unsure, when a blocklisted word matches, or when the model can’t be reached.','12 questions a minute per person.','The confirmation text in the sketch is illustrative.'],c:'actions.ts:718-787'},
+  {t:'Upvote',r:'/r/<code> · vote',d:'phone',ui:[['seg',['Top','Recent','Answered (2)'],0],['q','How will the new pricing affect current customers?',15,'',1],['q','Is the roadmap public?',9],['q','Will the recording be shared afterwards?',4,'',1]],x:'Tap to vote, tap again to take it back. The list re-ranks on the next refresh.',rules:['120 votes a minute.','Held questions and questions from other rooms can’t be voted on.'],c:'actions.ts:789, RoomPage.tsx:408-423'}]},
+ {n:'Moderating live, on the wall',a:'The host or a moderator, during the session',st:[
+  {t:'The queue',r:'/rooms/<code> · Questions',d:'desk',ui:[['seg',['Questions · 3 waiting','Surveys','Settings'],0],['q','Can you share the slides?',1,'p'],['q','Why did churn rise in Q3?',1,'p'],['t','Rejected by AI (1)']],x:'Waiting questions come first, with a count on the section switcher.',rules:['Questions the AI rejected sit in their own list, where a person can still approve them.'],c:'ModeratedQuestions.tsx:181, ConsoleSections.tsx'},
+  {t:'Approve or reject',r:'/rooms/<code> · moderate',d:'desk',ui:[['q','Why did churn rise in Q3?',1,'p'],['row',[['btn','Approve'],['ghost','Reject'],['ghost','Back to queue']]],['err','That question has already moved on.']],x:'One tap each. If another moderator got there first, the console says so.',rules:['Needs question:moderate; 120 a minute.','A person’s rejection hides the question everywhere.'],c:'actions.ts:563-612'},
+  {t:'Pin, answer, comment',r:'/rooms/<code> · question',d:'desk',ui:[['q','How will the new pricing affect current customers?',15,'a'],['row',[['ghost','Pin'],['ghost','Mark answered']]],['in','Comment: Existing plans keep their price until renewal.']],x:'Steer what the wall shows and record an answer.',rules:['Only approved questions can be pinned.','A comment is up to 1,000 characters and can mark the question answered.'],c:'actions.ts:932-984, QuestionAnswer.tsx'},
+  {t:'Ban if needed',r:'/rooms/<code> · ban',d:'desk',ui:[['q','(question taken down)',0],['btn','Ban participant'],['t','For 24 hours, in every room of this organization']],x:'For the rare person who keeps going after a rejection.',rules:['Needs participant:ban; 20 a minute.','Covers every room the organization owns, for 24 hours, and takes their questions down in the same step.'],c:'actions.ts:614-645, migration 20260921120002'},
+  {t:'The wall',r:'/r/<code>/projector',d:'wall',ui:[['row',[['code','7KQ2MX'],['t','Scan the code to ask']]],['q','How will the new pricing affect current customers?',15,'a'],['q','Is the roadmap public?',9],['q','Why did churn rise in Q3?',6]],x:'Public and inert: up to 8 questions, pinned first, then by votes, with answered ones dropping to the bottom.',rules:['Re-reads every 5 seconds; each moderation action also refreshes it on the server.','Shows 5 questions when a survey is live.'],c:'ProjectorScreen.tsx:28-60'}]},
+ {n:'Running a survey',a:'The host or a moderator',st:[
+  {t:'Pick a type',r:'/rooms/<code> · Surveys',d:'desk',ui:[['h','New survey'],['seg',['Choice','Rating','Quiz','Word cloud'],0],['t','Up to 50 surveys per room']],x:'Choice, rating (1 to 10), quiz (a choice with a correct answer) or word cloud.',rules:['At 50: “Delete a draft to make room.”'],c:'SurveyEditor.tsx:58-60, src/lib/surveys.ts'},
+  {t:'Draft and preview',r:'/rooms/<code> · Surveys',d:'desk',ui:[['in','Which topic should we cover next?'],['in','Pricing'],['in','Roadmap'],['ghost','Preview on a phone']],x:'Write it ahead of time; the preview shows the phone card with inert controls.',rules:['A draft can’t launch until the room is open.'],c:'SurveyPreview.tsx, SurveysPanel.tsx:119'},
+  {t:'Launch',r:'/r/<code> · survey',d:'phone',ui:[['h','Which topic should we cover next?'],['ghost','Pricing'],['ghost','Roadmap'],['btn','Send']],x:'It appears on every phone in the room.',rules:['One answer per person: “You already answered this one.”','Word-cloud entries are 1 to 40 characters, and moderators can hide one.','Several surveys can be live at once (inferred from a migration).'],c:'AudienceSurvey.tsx, actions.ts:649-716'},
+  {t:'Reveal results',r:'/rooms/<code> · reveal',d:'wall',ui:[['h','Which topic should we cover next?'],['bar','Pricing',72],['bar','Roadmap',28]],x:'The host decides when the room sees the numbers.',rules:['While hidden, a person who hasn’t answered sees no counts.'],c:'SurveysPanel.tsx:80, actions.ts:60-75'},
+  {t:'Close and take down',r:'/rooms/<code> · close survey',d:'desk',ui:[['t','Closed'],['ghost','Take down'],['ghost','Export results']],x:'A closed survey stays on phones and the wall until the host takes it down.',rules:['A closed quiz shows its correct answer.','Results export as CSV.'],c:'ClosedSurveyScreens.tsx (decision 2026-10-03), export/surveys/route.ts'}]},
+ {n:'Closing, and keeping a meeting room',a:'The host, at the end of the session',st:[
+  {t:'Close the room',r:'/rooms/<code> · Close',d:'desk',ui:[['h','Close this room?'],['t','A live survey with revealed results will publish its results.'],['row',[['btn','Close room'],['ghost','Cancel']]]],x:'Always asks to confirm.',rules:['Needs room:manage; 30 room actions a minute.'],c:'CloseRoomButton.tsx, actions.ts:463-489'},
+  {t:'What closing does',r:'/r/<code>',d:'phone',ui:[['h','Product all-hands'],['t','This room is closed. Questions stay readable.'],['seg',['Top','Answered (9)'],1],['q','How will the new pricing affect current customers?',15,'a']],x:'Participation stops and nothing else: questions and the link stay, read-only.',rules:['A room can be reopened; that counts against the open-room limit (decision 2026-08-27).'],c:'actions.ts:491'},
+  {t:'The close email',r:'Email to the host',d:'desk light',ui:[['t','To: the host who closed it'],['h','Q&A: Product all-hands'],['t','Attached: questions.csv'],['ghost','Open the room'],['ghost','Public answered view']],x:'Sent only when an Admin closes from the console, to their verified email.',rules:['Sent through Resend with the CSV attached; a retry is allowed for 23 hours.','Not sent for closes through MCP, REST or the meeting apps.'],c:'src/lib/close-email.ts, CloseEmailStatus.tsx'},
+  {t:'Report and export',r:'/rooms/<code> (closed)',d:'desk',ui:[['h','Report'],['bar','Participants',100],['bar','Engaged',46],['bar','Answered',38],['ghost','Export CSV']],x:'Counts: participants, engaged share, approved, answered, waiting, hidden, upvotes, askers.',rules:['CSV export needs room:manage; 10 a minute.'],c:'RoomReport.tsx, src/lib/room-report.ts, export/route.ts'},
+  {t:'Keep a meeting room',r:'/k/<code> → /keep',d:'desk',ui:[['h','Keep your rooms'],['t','Choose the organization to keep them in'],['seg',['Acme Learning'],0],['btn','Keep rooms']],x:'Rooms started in Zoom or Meet close after 48 hours and are deleted 7 days later, unless the host signs up and keeps them.',rules:['The keep link from the meeting panel lasts 1 hour and works once.','Keeping may close the live room if the organization is at its open-room limit.','That Meet uses the same path is inferred.'],c:'ZoomKeep.tsx, src/app/keep/actions.ts, zoom-keep.ts:56'}]}];
+const SCREENS=[['Hosts and moderators','HostRooms, HostRoom, OpenRoomForm, PreparedRoomEditor, RoomModeration, ModeratedQuestions, QuestionAnswer, ConsoleSections, SurveysPanel, SurveyEditor, WordCloudSubmissions, CloseRoomButton, CloseEmailStatus, RoomReport, ApiTokens, Invoices'],['The audience','RoomPage, AudienceSurvey'],['The wall','ProjectorScreen'],['Meetings with no account','ZoomHostPanel, MeetStartPanel, EmbedSession, ZoomLinkOut, ZoomKeep, MeetingLegal'],['Visitors with no session','Landing, PlanSummary, SiteNav, PublicLayout'],['Shared plumbing','AutoRefresh (the 5-second re-read), CopyLink, JoinQr, SurveyPreview, FeedPages, WorkspaceOrganizationSwitcher, WorkspaceLogo']];
+function ui(e){const[k,a,b,c,d]=e;
+  if(k==='h')return '<div class="ui-h">'+a+'</div>';if(k==='t')return '<div class="ui-t">'+a+'</div>';if(k==='in')return '<div class="ui-in">'+a+'</div>';
+  if(k==='btn')return '<span class="ui-btn">'+a+'</span>';if(k==='ghost')return '<span class="ui-ghost">'+a+'</span>';if(k==='err')return '<div class="ui-err">'+a+'</div>';
+  if(k==='code')return '<div class="ui-code">'+a+'</div>';if(k==='qr')return '<div class="ui-qr"></div>';
+  if(k==='seg')return '<div class="ui-seg">'+a.map((x,i)=>'<span'+(i===b?' class="on"':'')+'>'+x+'</span>').join('')+'</div>';
+  if(k==='row')return '<div class="ui-row">'+a.map(ui).join('')+'</div>';
+  if(k==='bar')return '<div class="ui-bar"><span style="width:6.5em;flex:none">'+a+'</span><i style="width:'+(b*0.55)+'%"></i>'+b+'%</div>';
+  if(k==='q')return '<div class="ui-q"><span class="v'+(d?' on':'')+'">▲ '+b+'</span><span>'+a+'</span>'+(c==='a'?'<span class="tg a">Answered</span>':c==='p'?'<span class="tg p">Waiting</span>':'')+'</div>';
+  return ''}
+let jx=0,sx=0;
+$('jtabs').innerHTML=J.map((j,i)=>'<button role="tab" data-j="'+i+'">'+j.n+'</button>').join('');
+function jRender(){const j=J[jx],st=j.st[sx];
+  for(const b of $('jtabs').children)b.setAttribute('aria-selected',+b.dataset.j===jx);
+  $('jactor').textContent='Actor: '+j.a;
+  $('jsteps').innerHTML=j.st.map((x,i)=>'<button role="tab" data-i="'+i+'" aria-selected="'+(i===sx)+'"><b>Step '+(i+1)+'</b>'+x.t+'</button>').join('');
+  const dv=$('jdev');dv.className='device '+st.d;
+  dv.innerHTML=(st.d==='phone'?'<div class="bar"><span>9:41</span><span>askone.org</span></div>':st.d==='wall'?'':'<div class="bar"><span>'+st.r+'</span><span>AskOne</span></div>')+st.ui.map(ui).join('');
+  $('jnum').textContent='Step '+(sx+1)+' of '+j.st.length;$('jtitle').textContent=st.t;$('jroute').textContent=st.r;$('jtext').textContent=st.x;
+  $('jrules').innerHTML=st.rules.map(r=>'<li>'+r+'</li>').join('');$('jcode').textContent=st.c;
+  $('jprev').disabled=sx===0;$('jnext').disabled=sx===j.st.length-1}
+$('jtabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){jx=+b.dataset.j;sx=0;jRender()}});
+$('jsteps').addEventListener('click',e=>{const b=e.target.closest('button');if(b){sx=+b.dataset.i;jRender()}});
+$('jprev').addEventListener('click',()=>{if(sx>0){sx--;jRender()}});
+$('jnext').addEventListener('click',()=>{if(sx<J[jx].st.length-1){sx++;jRender()}});
+jRender();
+$('screens').innerHTML=SCREENS.map(m=>'<div><b>'+m[0]+'</b><span>'+m[1]+'</span></div>').join('');
+
+/* System design */
+const NODES={clients:[['phone','Audience phones','/r/<code>'],['console','Host console','/rooms'],['wall','Projector','/r/<code>/projector'],['meetapps','Zoom, Meet, Slides','embeds and add-on'],['agents','Agents and scripts','MCP, REST, ChatGPT']],
+ edge:[['elimit','Per-IP POST limits','600/min audience, 60/min host pages; /api skips them'],['cdn','Pages and assets','served through Netlify (details inferred)']],
+ app:[['proxy','proxy.ts','Clerk session and CSP; guards nothing itself'],['actions','Server Actions','ask, vote, moderate, open, close'],['pages','Server-rendered pages','re-read every 5 s by AutoRefresh'],['api','API routes','/api/v1, /api/mcp, /api/chatgpt/mcp, /api/slides'],['authz','authz.ts and rate limits','roles, workspace check, per-person limits'],['mod','AI moderation','blocklist, then the model']],
+ data:[['db','Postgres','secret key only; RLS on, no policies'],['rpc','SQL functions','open_room, ask_question, question_feed…'],['cron','pg_cron job','every 15 min: expire and delete meeting rooms']],
+ ext:[['clerk','Clerk','users, organizations, roles, billing, OAuth'],['openrouter','OpenRouter','moderation model'],['resend','Resend','close email'],['idp','Zoom, Google, OpenAI','who the meeting host or caller is'],['invoice','Invoice service','billing documents for Admins'],['clarity','Microsoft Clarity','cookieless analytics']]};
+for(const[k,v]of Object.entries(NODES))$('n-'+k).innerHTML=v.map(n=>'<div class="node" id="nd-'+n[0]+'"><span class="n"></span>'+n[1]+'<small>'+n[2]+'</small></div>').join('');
+const FLOWS=[
+ ['Question to the wall',[['phone','The phone posts the question from /r/<code> with its visitor cookie.'],['elimit','The edge lets it through: under 600 posts a minute from this IP.'],['actions','askQuestion checks the room is open, validates the text and applies 12 a minute per person.'],['rpc','join_room checks the cap and bans; ask_question stores the question with its upvote and counts the AI allowance.'],['mod','In an AI room: blocklist, then the model. Unsure or unreachable: it waits.'],['openrouter','OpenRouter answers within 2.5 s with a verdict and a confidence.'],['console','If it waits, a moderator sees it on the next 5-second refresh and approves it.'],['wall','The projector re-reads question_feed and shows it within about 5 seconds.']]],
+ ['An agent opens a room',[['agents','The agent sends POST /api/mcp with open_room, carrying an API token or Clerk OAuth.'],['api','/api skips the edge limit and the proxy; the route checks the caller itself.'],['clerk','For OAuth, a live Clerk lookup confirms the user is an Admin of the organization, on every request.'],['authz','60 calls a minute per token; the call is logged to mcp_calls.'],['rpc','api_open_room locks the workspace, enforces the plan’s open-room limit and opens the room.'],['db','The room row now says open.']]],
+ ['Live updates',[['pages','Every live screen mounts AutoRefresh.'],['phone','Phones re-read every 5 s, pausing while the person types or votes.'],['console','The console re-reads every 5 s.'],['wall','The projector re-reads every 5 s.'],['db','Each re-read is a fresh server render, uncached, straight from Postgres.']]],
+ ['Meeting rooms expire',[['meetapps','A host starts an anonymous room from Zoom, Meet, Slides or ChatGPT.'],['cron','Every 15 minutes pg_cron runs run_zoom_expiry.'],['db','Rooms open for 48 hours are closed; rooms closed for 7 days are deleted.'],['pages','/health/jobs returns 503 if the job hasn’t run for an hour, for an outside monitor.']]]];
+let fx=-1;
+$('flows').innerHTML='<button data-f="-1" aria-pressed="true">All components</button>'+FLOWS.map((f,i)=>'<button data-f="'+i+'" aria-pressed="false">'+f[0]+'</button>').join('');
+const arch=$('arch'),wires=$('wires');
+function wire(){
+  if(fx<0||!arch.offsetWidth){wires.innerHTML='';return}
+  const st=FLOWS[fx][1],R=arch.getBoundingClientRect();let d='';
+  const c=id=>{const r=$('nd-'+id).getBoundingClientRect();return[r.left-R.left+r.width/2,r.top-R.top+r.height/2]};
+  for(let i=1;i<st.length;i++){const a=c(st[i-1][0]),b=c(st[i][0]);d+='M'+a[0]+' '+a[1]+' L'+b[0]+' '+b[1]+' '}
+  wires.innerHTML='<path d="'+d+'" fill="none" stroke="#FFB338" stroke-width="2.5" stroke-dasharray="6 5" opacity=".85"/>'}
+function fRender(){
+  for(const b of $('flows').children)b.setAttribute('aria-pressed',+b.dataset.f===fx);
+  for(const n of arch.querySelectorAll('.node')){n.classList.remove('on');n.querySelector('.n').textContent=''}
+  arch.classList.toggle('focus',fx>=0);
+  if(fx<0){$('fsteps').innerHTML='<li style="list-style:none;margin-left:-1.4em;color:var(--mute)">Choose a flow above to number its steps on the diagram.</li>';wire();return}
+  const st=FLOWS[fx][1];
+  st.forEach((s,i)=>{const n=$('nd-'+s[0]);n.classList.add('on');const b=n.querySelector('.n');b.textContent=b.textContent?b.textContent+', '+(i+1):String(i+1)});
+  $('fsteps').innerHTML=st.map(s=>'<li>'+s[1]+'</li>').join('');
+  wire()}
+$('flows').addEventListener('click',e=>{const b=e.target.closest('button');if(b){fx=+b.dataset.f;fRender()}});
+const aro=new ResizeObserver(wire);aro.observe(arch);
+fRender();
+const SF=[['No realtime push','Every live screen re-reads the server every 5 seconds. Simple and robust, but a question can take about 5 seconds to appear, and load grows with every open screen.','AutoRefresh.tsx'],['The server is the only database client','One Supabase client holds the secret key; no browser gets a key. Row-level security is on with no policies, so access control lives entirely in app code and SQL functions.','src/lib/db.ts, src/lib/authz.ts'],['Tenant isolation is one comparison','After a room is looked up from the URL, its organization must equal the caller’s organization. Everything else hangs off that check.','authz.ts:296'],['Plans are features, not names','Limits come from Clerk subscription features (rooms_10, participants_1000, branding, ai_questions_10000). A missing feature can only lower what someone may do.','src/lib/plan.ts'],['Protection never silently disappears','If the model times out or errors, the allowance unit is given back and the question waits for a person.','src/lib/moderation-ai.ts']];
+$('sysfacts').innerHTML=SF.map((u,i)=>'<div class="u"><b>'+(i+1)+'</b><h3>'+u[0]+'</h3><p>'+u[1]+'</p><span class="vs">'+u[2]+'</span></div>').join('');
+const PIPE=[['Allowance','The organization’s daily AI allowance is counted: 1,000 on Free, 10,000 on Premium.',['used up: waits for a person']],['Blocklist','A blocklisted word skips the model.',['held, never hidden']],['Model','OpenRouter, with the room’s name and description as context; 2.5-second timeout.',['error: waits, unit given back']],['Confidence ≥ 0.8','Accepts or rejects only when sure, and never judges topic.',['approved','hidden']],['Below 0.8','Not sure enough to act alone.',['waits for a person']]];
+$('pipe').innerHTML=PIPE.map(p=>'<div><b>'+p[0]+'</b>'+p[1]+'<div class="end">'+p[2].map(e=>'<span>'+e+'</span>').join('')+'</div></div>').join('');
+const EXT=[['Clerk','Users, organizations, Admin and Moderator roles, billing and plan features, OAuth for the MCP server'],['Supabase','Postgres, SQL functions and the pg_cron job'],['OpenRouter','The moderation model for questions and names'],['Resend','The close email with its CSV'],['Netlify','Hosting, functions, edge rate limits'],['Zoom, Google, OpenAI','Identify meeting hosts, Slides presenters and ChatGPT callers'],['Invoice service','A first-party billing-documents API; its contract is in docs/contracts/'],['Microsoft Clarity','Analytics with no cookies']];
+$('ext').innerHTML=EXT.map(e=>'<tr><td>'+e[0]+'</td><td>'+e[1]+'</td></tr>').join('');
+const RL=[['Edge, audience (/r, /embed)','600 per IP'],['Edge, host pages','60 per IP'],['Ask','12'],['Vote','120'],['Name','10'],['Survey answer','30'],['Moderate','120'],['Ban','20'],['Room actions','30'],['Surveys','60'],['API and MCP','60 per token']];
+$('rl').innerHTML=RL.map(r=>'<tr><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>').join('');
+const TB=[['Core','workspaces, rooms, participants, questions, votes, participant_bans'],['Surveys','surveys, survey_options, survey_answers, survey_text_answers'],['Moderation','ai_moderation_usage, participant_name_blocks'],['API','api_tokens, mcp_calls'],['Meetings','zoom_start_usage, zoom_keep_tickets, zoom_host_handoffs, meet_sign_ins'],['Operations','action_limits, close_emails, workspace_logos, job_runs, demo_room_resets']];
+$('tables').innerHTML=TB.map(t=>'<div><b>'+t[0]+'</b><span>'+t[1]+'</span></div>').join('');
+
+
+/* Simplified system design: hand-drawn diagrams (rough.js, as Excalidraw uses) */
+const BL=['#a5d8ff','#4a9eed'],PU=['#d0bfff','#8b5cf6'],TE=['#c3fae8','#0f9d76'],OR=['#ffd8a8','#f59e0b'],GR=['#b2f2bb','#22c55e'],RE=['#ffc9c9','#ef4444'],YE=['#fff3bf','#f59e0b'],PK=['#eebefa','#ec4899'];
+const B=(x,y,w,h,c,l,fs)=>({t:'box',x,y,w,h,c,l,fs:fs||17});
+const D=(x,y,w,h,c,l)=>({t:'dia',x,y,w,h,c,l,fs:16});
+const A=(pts,o)=>Object.assign({t:'arr',pts},o||{});
+const T=(x,y,s,o)=>Object.assign({t:'txt',x,y,s},o||{});
+const SC={
+ big:{vb:[800,515],el:[
+  T(100,28,'Who uses it',{c:'#2563eb',fs:19}),
+  B(10,45,180,60,BL,'Audience phones'),B(10,120,180,60,BL,'Hosts and moderators'),B(10,195,180,60,BL,'The projector wall'),B(10,270,180,60,BL,'Zoom, Meet, Slides'),B(10,345,180,60,BL,'AI agents, ChatGPT'),
+  A([[190,75],[290,175]],{c:'#4a9eed'}),A([[190,150],[290,205]],{c:'#4a9eed'}),A([[190,225],[290,230]],{c:'#4a9eed'}),A([[190,300],[290,255]],{c:'#4a9eed'}),A([[190,375],[290,285]],{c:'#4a9eed'}),
+  B(290,135,220,190,PU,'The AskOne app\n\none website that\ndoes all the work',20),
+  B(600,160,190,140,TE,'The database\n\nthe notebook with\nevery room, question\nand vote'),
+  A([[510,230],[600,230]],{c:'#0f9d76',both:1,l:'reads, writes'}),
+  T(400,368,'Helpers it calls',{c:'#b45309',fs:19}),
+  A([[400,325],[400,382]],{c:'#f59e0b',dash:1}),
+  B(215,388,175,80,OR,'Clerk\nsign-in, teams, billing',16),B(405,388,175,80,OR,'AI model\nreads each question',16),B(595,388,175,80,OR,'Resend\nsends the emails',16),
+  T(400,500,'All of it is hosted on Netlify.',{c:'#757575',fs:16})]},
+ question:{vb:[810,480],el:[
+  B(10,100,150,80,BL,'1. A phone sends\nthe question',16),A([[160,140],[195,140]]),
+  B(195,90,185,100,PU,'2. The app checks:\nroom open? not banned?\nnot too fast?',15),A([[380,140],[410,140]]),
+  D(410,65,180,150,YE,'3. AI: abuse\nor spam?'),
+  B(630,40,170,60,GR,'Sure it’s fine:\nshown',16),B(630,115,170,60,RE,'Sure it’s abuse:\nhidden',16),B(630,190,170,70,OR,'Not sure, or AI down:\nwaits for a person',15),
+  A([[590,140],[630,72]],{c:'#22c55e'}),A([[590,140],[630,145]],{c:'#ef4444'}),A([[590,140],[630,222]],{c:'#f59e0b'}),
+  B(300,340,200,80,TE,'4. Saved in the\ndatabase',16),A([[715,260],[500,360]],{dash:1}),
+  B(20,340,190,80,BL,'A moderator approves\nthe waiting ones',15),A([[210,380],[300,380]],{c:'#4a9eed'}),
+  B(590,340,200,80,PK,'5. The wall asks\n“anything new?”\nevery 5 seconds',15),A([[590,380],[500,380]],{c:'#ec4899'}),
+  T(405,462,'So a new question shows up within about 5 seconds.',{c:'#757575',fs:17})]},
+ poll:{vb:[800,290],el:[
+  T(400,40,'every 5 seconds, for every open screen',{c:'#757575',fs:17}),
+  B(40,80,210,110,PK,'The wall\n(and every phone\nand console)',17),B(550,80,210,110,PU,'The AskOne app',19),
+  A([[250,110],[550,110]],{l:'anything new?'}),A([[550,160],[250,160]],{dash:1,l:'here’s the latest list'}),
+  T(400,250,'Nobody is told about a change; every screen asks for it.',{fs:18})]},
+ roles:{vb:[800,290],el:[
+  B(10,30,200,70,BL,'Admin: open and close\nrooms, plan, API keys',16),B(10,115,200,70,BL,'Moderator: approve,\nhide, ban, surveys',16),B(10,200,200,70,BL,'Audience: ask, vote,\nanswer; no account',16),
+  D(260,75,190,150,YE,'Your team’s\nroom? Your\nrole allows it?'),
+  A([[210,65],[272,135]]),A([[210,150],[260,150]]),A([[210,235],[272,165]]),
+  B(490,100,130,100,PU,'The app\nholds the\nonly key',16),A([[450,150],[490,150]],{l:'yes'}),
+  B(660,100,130,100,TE,'Database\nno other\nway in',16),A([[620,150],[660,150]],{c:'#0f9d76'})]},
+ tidy:{vb:[760,150],el:[
+  B(10,20,170,70,GR,'Room opens',18),A([[180,55],[290,55]],{l:'48 hours'}),
+  B(290,20,170,70,OR,'Closed\n(still readable)',16),A([[460,55],[570,55]],{l:'7 days'}),
+  B(570,20,170,70,RE,'Deleted',18),
+  T(375,130,'A cleaner job checks every 15 minutes. Keeping the room stops it.',{c:'#757575',fs:16})]},
+ down:{vb:[800,345],el:[
+  B(300,15,200,75,PU,'The AskOne app',19),
+  A([[360,90],[97,170]],{dash:1}),A([[385,90],[297,170]],{dash:1}),A([[415,90],[497,170]],{dash:1}),A([[440,90],[697,170]],{dash:1}),
+  B(10,170,175,65,OR,'AI model',18),B(210,170,175,65,OR,'Clerk',18),B(410,170,175,65,OR,'Resend',18),B(610,170,175,65,TE,'Database',18),
+  B(10,260,175,75,GR,'Questions wait for a\nperson. Safe, slower.',15),B(210,260,175,75,YE,'Hosts can’t sign in\n(inferred)',15),B(410,260,175,75,YE,'Close email fails;\nretry for 23 hours',15),B(610,260,175,75,RE,'Everything stops',16)]}};
+function drawScene(svg,sc){
+  const NS='http://www.w3.org/2000/svg',[W,H]=sc.vb;
+  svg.setAttribute('viewBox','0 0 '+W+' '+H);svg.innerHTML='';
+  const rc=window.rough?rough.svg(svg):null,seed=7;
+  const add=n=>svg.appendChild(n);
+  const el=(t,a)=>{const n=document.createElementNS(NS,t);for(const k in a)n.setAttribute(k,a[k]);return n};
+  const text=(x,y,s,fs,c,lines)=>{const ls=lines||s.split('\n'),lh=fs*1.25,t=el('text',{x,y:y-(ls.length-1)*lh/2,'font-size':fs,fill:c||'#1e1e1e','text-anchor':'middle','dominant-baseline':'middle'});
+    ls.forEach((l,i)=>{const sp=el('tspan',{x,dy:i?lh:0});sp.textContent=l;t.appendChild(sp)});return t};
+  /* Shrink a label until it fits its shape: the handwriting font runs wide. */
+  const fit=(e,maxW)=>{let fs=e.fs,t;for(;;){t=add(text(e.x+e.w/2,e.y+e.h/2,e.l,fs));let w=0;try{w=t.getBBox().width}catch(_){}if(w<=maxW||fs<=12)return;svg.removeChild(t);fs-=1}};
+  for(const e of sc.el){
+    if(e.t==='box'){add(rc?rc.rectangle(e.x,e.y,e.w,e.h,{fill:e.c[0],fillStyle:'solid',stroke:e.c[1],strokeWidth:2,roughness:1.1,seed}):el('rect',{x:e.x,y:e.y,width:e.w,height:e.h,rx:10,fill:e.c[0],stroke:e.c[1],'stroke-width':2}));fit(e,e.w-14)}
+    else if(e.t==='dia'){const p=[[e.x+e.w/2,e.y],[e.x+e.w,e.y+e.h/2],[e.x+e.w/2,e.y+e.h],[e.x,e.y+e.h/2]];add(rc?rc.polygon(p,{fill:e.c[0],fillStyle:'solid',stroke:e.c[1],strokeWidth:2,roughness:1.1,seed}):el('polygon',{points:p.join(' '),fill:e.c[0],stroke:e.c[1],'stroke-width':2}));fit(e,e.w*0.62)}
+    else if(e.t==='arr'){const c=e.c||'#1e1e1e',o={stroke:c,strokeWidth:2,roughness:0.8,seed,strokeLineDash:e.dash?[7,6]:undefined},p=e.pts;
+      add(rc?rc.linearPath(p,o):el('polyline',{points:p.join(' '),fill:'none',stroke:c,'stroke-width':2,'stroke-dasharray':e.dash?'7 6':''}));
+      const head=(a,b)=>{const ang=Math.atan2(b[1]-a[1],b[0]-a[0]),L=13;for(const s of[-0.45,0.45]){const q=[b[0]-L*Math.cos(ang+s),b[1]-L*Math.sin(ang+s)];add(rc?rc.line(b[0],b[1],q[0],q[1],{stroke:c,strokeWidth:2,roughness:0.6,seed}):el('line',{x1:b[0],y1:b[1],x2:q[0],y2:q[1],stroke:c,'stroke-width':2}))}};
+      head(p[p.length-2],p[p.length-1]);if(e.both)head(p[1],p[0]);
+      if(e.l){const m=[(p[0][0]+p[1][0])/2,(p[0][1]+p[1][1])/2],w=e.l.length*8.2+14;add(el('rect',{x:m[0]-w/2,y:m[1]-13,width:w,height:26,fill:'#fff'}));add(text(m[0],m[1],e.l,15,'#1e1e1e'))}}
+    else if(e.t==='txt')add(text(e.x,e.y,e.s,e.fs||17,e.c))}}
+function drawAllSimple(){for(const s of document.querySelectorAll('svg[data-scene]'))drawScene(s,SC[s.dataset.scene])}
+drawAllSimple();
+if(document.fonts&&document.fonts.load)document.fonts.load('17px Virgil').then(drawAllSimple).catch(()=>{});
+
+$('stoc').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();document.querySelector('svg[data-scene='+a.dataset.k+']').closest('section').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
+fromHash();
+}
+</script>
+</body>
+</html>
