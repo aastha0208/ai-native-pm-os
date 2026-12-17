@@ -1,6 +1,6 @@
 # AskOne Product Primer: the artifact template
 
-`index.html` is the source of the **AskOne Product Primer** (called the product guide before 16 Dec 2026), an interactive page published as a private claude.ai artifact. This folder is the template for refreshing it: change the facts here, check them, and republish over the same artifact so its link keeps working.
+`index.html` is the source of the **AskOne Product Primer** (called the product guide before 16 Dec 2026), an interactive page published as a claude.ai artifact. This folder is the template for refreshing it: change the facts here, check them, and republish over the same artifact so its link keeps working.
 
 To refresh it, ask Claude Code to *"refresh the product primer"*: the project skill [`.claude/skills/refresh-product-guide`](../../.claude/skills/refresh-product-guide/SKILL.md) runs the steps below.
 
@@ -8,7 +8,8 @@ To refresh it, ask Claude Code to *"refresh the product primer"*: the project sk
 |---|---|
 | Artifact title | AskOne Product Primer |
 | Artifact slug | `5040cd21-6e81-4d95-8d77-7756d79d11e4` |
-| Link | https://claude.ai/artifact/AunEevBTQk9vMoULWdJfw9 (private to its owner; sharing is done in claude.ai) |
+| Link | https://claude.ai/artifact/AunEevBTQk9vMoULWdJfw9 |
+| Who can open it | Set in claude.ai, not here. It was public (anyone with the link) on 17 Dec 2026; `get_artifact` reports the current setting as `read` |
 | Published from | this folder's `index.html`, as the artifact's `index.html` |
 | Facts come from | the docs in [`docs/`](../../docs/README.md), which cite the code; the code wins where they disagree |
 
@@ -32,7 +33,7 @@ Tab names and order follow the course's reference primer. The `<meta name="claud
 
 ## Refreshing
 
-1. **Find what changed.** Compare the code with the docs (the `document-app` skill's check mode: "check our docs against the code"), or start from the change you were asked to reflect. Update the doc first, then the page.
+1. **Find what changed.** Start from the change you were asked to reflect. Otherwise list what moved in the code since the page was last changed (`git log --stat <last commit touching this folder>..HEAD -- src supabase`), re-read the code lines the matching docs cite, and correct the docs. Update the doc first, then the page.
 2. **Edit `index.html`.** Change the data blocks or the static markup listed above. Keep facts, source chips and the "what I don't know" sections in step with the docs.
 3. **Redraw only if a drawing's facts changed.** Edit the scene in [diagrams/scenes.js](diagrams/scenes.js) (Excalidraw) or the source in [diagrams/mm.html](diagrams/mm.html) (Mermaid), keeping the six keys `big, ask, live, keys, plan, tidy`, then:
 
@@ -49,5 +50,5 @@ Tab names and order follow the course's reference primer. The `<meta name="claud
 
    `splice.py` replaces the twelve figures and the copy buttons' data, keeping each figure's label. Run on unchanged renders it reproduces the page byte for byte. Stop the server afterwards.
 4. **Check it in a browser** at about 375 px and 1280 px wide: every tab opens on its own, nothing spills sideways (wide diagrams and tables scroll inside their frame), no script errors, and every picker responds (click buttons one at a time: they redraw themselves).
-5. **Republish over the same artifact.** With the claude-artifacts tools: `get_artifact` for the live version and its read mode, then `publish_files` with the slug above, `base_version` set to that version, `shared_live` if it is shared, and `files: [{as: "index.html", path: <absolute path to this index.html>}]`. Never create a new artifact for a refresh: the link would change.
+5. **Check the links, then republish over the same artifact.** `npx vitest run tests/unit/docs-links.test.ts` fails on any doc link or code citation that no longer resolves. Then, with the claude-artifacts tools: `get_artifact` for the live version and its read mode, then `publish_files` with the slug above, `base_version` set to that version, `shared_live` set to the read mode when it isn't `owner` (and `artifact_title` too when it is `public`), and `files: [{as: "index.html", path: <absolute path to this index.html>}]`. Never create a new artifact for a refresh: the link would change. Afterwards `list_files` should show the same sha256 as this `index.html`.
 6. **Commit** `index.html`, any changed tool and the docs together, so the page and its sources move as one.

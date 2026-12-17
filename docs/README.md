@@ -32,7 +32,7 @@ Start with [architecture.md](architecture.md) for how the parts fit, or with [pr
 
 ## The product primer
 
-The interactive [AskOne Product Primer](https://claude.ai/artifact/AunEevBTQk9vMoULWdJfw9) (a private claude.ai artifact) shows these docs as seven tabs: Value proposition, User journeys, Surfaces, System, simply, System, in depth, Usage data, and Agents and API. Its source and refresh steps are in [`artifacts/product-primer/`](../artifacts/product-primer/README.md). To refresh it, ask Claude Code to *refresh the product primer*.
+The interactive [AskOne Product Primer](https://claude.ai/artifact/AunEevBTQk9vMoULWdJfw9) (a claude.ai artifact) shows these docs as seven tabs: Value proposition, User journeys, Surfaces, System, simply, System, in depth, Usage data, and Agents and API. Its source and refresh steps are in [`artifacts/product-primer/`](../artifacts/product-primer/README.md). To refresh it, ask Claude Code to *refresh the product primer*.
 
 ## Keeping the docs true
 
@@ -40,3 +40,4 @@ The interactive [AskOne Product Primer](https://claude.ai/artifact/AunEevBTQk9vM
 - Cite file and line; quote dated owner decisions (for example *owner, `2026-09-21`*); mark inferences.
 - Don't add an "updated on" line: git history records it.
 - A new doc gets a row in [AGENTS.md § Documentation](../AGENTS.md#documentation) and in the table above.
+- `npx vitest run tests/unit/docs-links.test.ts` checks that every link between docs and every code citation still resolves, and that no doc is unreachable from this index. It can't tell whether a cited line still says what the doc claims: re-read it when you touch that code.
