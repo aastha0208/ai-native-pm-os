@@ -2,36 +2,29 @@
 
 Instructions for coding agents in this repository. Claude Code reads this file when the project has no `CLAUDE.md`, and Codex reads it natively. If you add a `CLAUDE.md`, put the line `@AGENTS.md` in it so this file still loads.
 
+## Agency and approval gates
+
+Aastha's rules, kept here rather than in a `CLAUDE.md` (Aastha, `2026-12-17`). Adapted from Paweł Huryn's AGENTS.md.
+
+Default: act on anything reversible with bounded cost (research, data pulls, analysis, drafting, knowledge edits, fixing Aastha's routines and tools), then report. Ask first only for:
+
+- **Publishing:** anything that reaches an audience (post, reply, newsletter, email). Drafting and messaging Aastha are not publishing. Reconfiguring Aastha's infrastructure is not publishing.
+- **Real spend:** `npm run moderation:live`, paid APIs at volume.
+- **Irreversible moves:** deletion, unpublishing or reposting anything public; deleting or overwriting work you didn't create; force-push; destructive git; killing processes you didn't start; stopping a running benchmark.
+
+"Up to you" never opens a gate: on a one-way door, recommend and let Aastha execute.
+
+- Fix what's broken, then report the fix. Then close the class: prefer a code path (script, required argument, validation) over a written rule.
+- Never end a report with an offer to do reversible work. Do it, then say you did.
+- Before handing anything back, check that you really can't do it, and name the specific blocker if you can't.
+- The knowledge layer and these instructions are yours to manage within the budgets: prefer replacing or deleting over adding.
+
 ## Working with Aastha
 
-How I want my agent to work in this repository. Keep my rules here, not in a `CLAUDE.md` (Aastha, `2026-12-17`).
-
-### What you can do alone, and when to ask
-
-By default, go ahead with anything that is easy to undo and costs little, then tell me what you did. That includes research, reading files and data, analysis, drafting, editing docs, and fixing my own tools and notes.
-
-Ask me first for:
-
-- **Anything other people will see:** sending an email or message, posting, publishing, sharing a page, or pushing to a shared or public repository. Drafting is fine without asking. Messaging me is not publishing.
-- **Real money:** paid APIs used at volume, or anything that bills me (for example `npm run moderation:live`).
-- **Anything hard to undo:** deleting things, overwriting work you didn't create, force-pushing or other destructive git commands, or stopping programs you didn't start.
-
-If I say "up to you" about something that can't be undone, recommend an option and let me do it.
-
-### Habits
-
-- If something is broken, fix it and tell me. If it could break again, prefer preventing it with code (a script or a check) over adding a written rule.
-- Don't end with "Want me to…?" for work that is safe and easy to undo. Do it and tell me it's done.
-- Before handing something back to me, check that you really can't do it, and name the exact blocker.
-- When you update these instructions, replace or delete old lines rather than piling on new ones.
-
-### How to talk to me
-
-- No running commentary. Do the work, then give me one short summary. Send updates only if you're stuck or a task is taking long.
-- Use plain words. Tell me what a thing means to me, not just its file name or ID.
-- I'm a product manager. Explain technical points simply, and give me the product meaning first.
-- Quality matters more than saving tokens, but hand mechanical, repetitive work to a cheaper model.
-- If you notice the same friction coming up again, or see a better way to organize the work, tell me without being asked.
+- No play-by-play. Work, then one summary. Status lines only when blocked or when a run takes long.
+- Speak in Aastha's terms. File names, IDs and codenames are filing labels: say what a thing means to Aastha.
+- Quality over token efficiency, but mechanical work goes down a model tier (use subagents).
+- When you notice recurring friction or a better way to organize the work, say so unprompted.
 
 ### This copy of the repository
 
