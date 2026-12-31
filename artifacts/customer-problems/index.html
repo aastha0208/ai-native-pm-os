@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>AskOne customer problems v2</title>
-<meta name="claude:search" content="A product discovery report for AskOne, a live audience Q&amp;A product, built from simulated customer sources treated as real. 22 problems from interviews, support tickets, emails and Reddit threads, ranked by impact, confidence and ease. Shows a bar chart, the top five problems to solve, how firm the ranking is, a competitor value curve and a sortable problem table with quotes. A Community tab recreates the Reddit threads. A Sources tab lists all 96 sources with links to the originals. Also known as opportunity assessment, ICE prioritization or customer problem map.">
+<meta name="claude:search" content="A product discovery report for AskOne, a live audience Q&amp;A product, built from simulated customer sources treated as real. 22 problems from interviews, support tickets, emails and Reddit threads, ranked by impact, confidence and ease. Shows a bar chart, the top five problems to solve, how firm the ranking is, a competitor value curve and a sortable problem table with quotes. A Community tab recreates the Reddit threads. A Sources tab lists all 96 sources with links to the originals. A Prompts tab shows the prompts that made the page. Also known as opportunity assessment, ICE prioritization or customer problem map.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -148,6 +148,27 @@ a.tag:hover{background:var(--hover);color:var(--text)}
 .tag.warn{color:var(--amberText);box-shadow:inset 0 0 0 1px var(--amberRing);background:var(--amberDim)}
 .tfoot{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute);margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
 @media(max-width:600px){.thead{grid-template-columns:minmax(0,1fr)}.thead .vs{flex-direction:row;justify-self:start;padding:4px 10px;gap:6px}.cm .cms{padding-left:10px;margin-left:2px}}
+/* Prompts tab: the layout of the course map's tab */
+.pneed{margin:0;padding:0;list-style:none;display:grid;gap:10px;max-width:72ch}
+.pneed li{padding-left:18px;position:relative}
+.pneed li::before{content:"";position:absolute;left:0;top:.68em;width:7px;height:7px;border-radius:50%;background:var(--amber)}
+.psteps{display:grid}
+.pstep{display:grid;grid-template-columns:minmax(0,17em) minmax(0,1fr);gap:clamp(16px,3vw,40px);padding:26px 0;border-top:1px solid var(--line);align-items:start;scroll-margin-top:70px}
+.pmeta h3{font-size:20px;line-height:1.2;display:flex;gap:10px;align-items:baseline;margin:0}
+.pn{flex:none;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--strong);font-weight:600;font-size:15px;transform:translateY(-2px)}
+.pmade{margin:8px 0 0;padding-left:40px}.pmade p{margin:0;font-size:15px;color:var(--mute)}
+.pcopy{margin:12px 0 0 40px;font:500 14px var(--body);color:var(--text);background:var(--panel);border:0;border-radius:8px;padding:0 14px;min-height:44px;cursor:pointer;box-shadow:inset 0 0 0 1px var(--strong)}
+.pcopy:hover{background:var(--hover)}
+.pwin{max-width:860px;min-width:0}
+.pbox{background:var(--panel);border-radius:20px;padding:22px clamp(16px,2.4vw,26px);box-shadow:inset 0 0 0 1px var(--line)}
+.ptext{font-size:clamp(16px,1.5vw,18px);line-height:1.55;overflow-wrap:anywhere}
+.ptext p{margin:0;max-width:none}.ptext p+p,.ptext ul+p{margin-top:.75em}
+.ptext ul{margin:.4em 0 0;padding-left:1.2em}.ptext li+li{margin-top:.15em}
+.ph{color:var(--amberText);background:var(--amberDim);box-shadow:inset 0 0 0 1px var(--amberRing);border-radius:5px;padding:0 3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.pskip .pbox{background:none}
+.phint{margin-top:14px;padding:14px 16px;border-radius:10px;background:var(--amberDim);box-shadow:inset 0 0 0 1px var(--amberRing)}
+.phint p{margin:0;max-width:none;font-size:15px}
+@media(max-width:760px){.pstep{grid-template-columns:minmax(0,1fr);gap:14px}}
 footer{padding:24px max(5vw,16px) 40px;color:var(--mute);font-size:13px;border-top:1px solid var(--line)}
 footer p{max-width:none;margin:0}
 @media(max-width:900px){.head{grid-template-columns:minmax(0,1fr)}}
@@ -161,7 +182,7 @@ a.sid{white-space:nowrap}a.sid{white-space:nowrap}</style><script>new MutationOb
  <h1>AskOne customer problems</h1>
  <p class="sub">What AskOne's customers struggle with, from simulated interviews, support tickets, emails and Reddit threads, analysed on 31 December 2026. Every finding links to its source.</p>
 </div></header>
-<nav class="views" aria-label="Views"><div class="wrap scroll"><a id="tab-an" href="#analysis" aria-current="page">Analysis</a><a id="tab-cm" href="#community">Community</a><a id="tab-src" href="#sources">Sources</a></div></nav>
+<nav class="views" aria-label="Views"><div class="wrap scroll"><a id="tab-an" href="#analysis" aria-current="page">Analysis</a><a id="tab-cm" href="#community">Community</a><a id="tab-src" href="#sources">Sources</a><a id="tab-pr" href="#prompts">Prompts</a></div></nav>
 <main>
 <div id="v-an">
 <section class="band lead"><div class="wrap">
@@ -303,6 +324,55 @@ a.sid{white-space:nowrap}a.sid{white-space:nowrap}</style><script>new MutationOb
  <div id="threads"></div>
 </div></section>
 </div>
+<div id="v-pr" hidden>
+<section class="band lead"><div class="wrap"><div class="head">
+ <div>
+  <h2>The 9 prompts that made this page</h2>
+  <p class="lede">Run in order in Claude Code, opened in the AskOne course repository. The first finds and ranks the problems; the others add evidence and keep the page up to date.</p>
+  <p class="call"><b>As they were typed.</b> Small questions, button answers and requests to save the work are left out. <span class="ph">[Highlighted brackets]</span> are blanks: put your own sources there before you run a prompt.</p>
+ </div>
+ <dl class="figs">
+  <div><dt>9</dt><dd>prompts, 1 of them for a skill that is parked</dd></div>
+  <div><dt>2</dt><dd>skills from phuryn/product-engineering, named in prompt 1</dd></div>
+  <div><dt>1</dt><dd>skill that rebuilds this page, from prompt 3</dd></div>
+  <div><dt>Weekly</dt><dd>check for new research, every Monday</dd></div>
+ </dl>
+</div></div></section>
+<section class="band"><div class="wrap">
+ <div class="sec-head"><h2>What you need</h2><p>To make a page like this from your own research.</p></div>
+ <ul class="pneed">
+  <li><b>Claude Code</b>, opened in the repository where the research should live.</li>
+  <li><b>Your sources</b>, in a folder Claude can read or through a connector. This page uses Google Drive.</li>
+  <li><b>Two skills</b>, competitor-analysis and value-curve, from <a href="https://github.com/phuryn/product-engineering">phuryn/product-engineering</a>. Claude reads them from GitHub when a prompt names them.</li>
+ </ul>
+</div></section>
+<section class="band"><div class="wrap">
+ <div class="sec-head"><h2>The prompts</h2><p>Each one builds on what the earlier ones made.</p></div>
+ <div class="psteps">
+<article class="pstep" id="p-1" aria-labelledby="p-1-h"><div class="pmeta"><h3 id="p-1-h"><span class="pn">1</span><span>Find and rank customer problems</span></h3><div class="pmade"><p>Built the <a href="#analysis">Analysis</a> and <a href="#sources">Sources</a> tabs. The blank was the course's Google Drive folder.</p></div><button type="button" class="pcopy" data-for="pt-1" aria-label="Copy prompt 1: Find and rank customer problems">Copy prompt</button></div><div class="pwin"><div class="pbox ptext" id="pt-1"><p>I want to understand my customers' problems before we think about solutions. Analyze the interviews, emails and support tickets in <span class="ph">[folder or connector]</span>. They're simulated for this course but treat them as real.</p>
+<p>Merge and deduplicate what people say into problems to solve. Keep them solution-agnostic where you can: a description may mention example solutions, but don't analyze solutions yet. For each problem, give:</p>
+<ul><li>Persona</li><li>Problem or opportunity</li><li>Current solutions and alternatives</li><li>Impact (0–5): (number of people × importance × expected satisfaction increase) + business impact, normalized to 0–5</li><li>Confidence (0–5)</li><li>Ease (0–5)</li></ul>
+<p>Prioritize by Impact × Confidence × Ease and recommend the top 5. For business impact, use the competitor-analysis and value-curve skills from phuryn/product-engineering on GitHub.</p>
+<p>Present it as an artifact. I need to check where every finding came from. Shorten customers' surnames to an initial.</p></div></div></article>
+<article class="pstep" id="p-2" aria-labelledby="p-2-h"><div class="pmeta"><h3 id="p-2-h"><span class="pn">2</span><span>Use the course map's layout</span></h3><div class="pmade"><p>Gave the page its tabs, charts and styling, and kept the findings. The Community and Prompts tabs were added later.</p></div><button type="button" class="pcopy" data-for="pt-2" aria-label="Copy prompt 2: Use the course map's layout">Copy prompt</button></div><div class="pwin"><div class="pbox ptext" id="pt-2"><p>Rebuild my &quot;AskOne customer problems&quot; artifact using this page as the template: https://claude.ai/artifact/8YyQBbtYBmZG5W8aX4Jvqr</p>
+<p>It's public. If the artifact tool says &quot;not found&quot;, fetch it as a web page.</p>
+<p>Copy its layout, tabs, styling and interactions. Keep my findings, scores, quotes and source links, and don't carry over its numbers or text. Leave out the Community and Prompts tabs. Publish it as a new artifact.</p></div></div></article>
+<article class="pstep" id="p-3" aria-labelledby="p-3-h"><div class="pmeta"><h3 id="p-3-h"><span class="pn">3</span><span>Keep it up to date</span></h3><div class="pmade"><p>Saved the research as files, made the skill that rebuilds this page at the same link, and set up the Monday check.</p></div><button type="button" class="pcopy" data-for="pt-3" aria-label="Copy prompt 3: Keep it up to date">Copy prompt</button></div><div class="pwin"><div class="pbox ptext" id="pt-3"><p>Save this research as Markdown in docs/research/: one file per problem and one per source, linked to each other.</p>
+<p>Then create a skill that refreshes this artifact from those files. Put the artifact's template inside the skill. When I add new sources, the skill should rebuild the page and republish it at the same URL, not as a new artifact.</p>
+<p>Then every Monday morning, check for new <span class="ph">[interview notes in a folder or connector]</span>, <span class="ph">[emails in an inbox or connector]</span>, <span class="ph">[support tickets in a tool or connector]</span> and posts in <span class="ph">[subreddit]</span>. Update the research and the artifact, and send me a summary in <span class="ph">[Slack channel]</span>: what's new, and whether the top 5 changed. Ask me before deleting a problem or a source.</p></div><div class="phint"><p><b>What changed on the way.</b> The check reads Google Drive folders. Slack was skipped, so the summary stays in the Monday run, and Reddit isn't checked.</p></div></div></article>
+<article class="pstep" id="p-4" aria-labelledby="p-4-h"><div class="pmeta"><h3 id="p-4-h"><span class="pn">4</span><span>Add Reddit from a file</span></h3><div class="pmade"><p>Added three Reddit accounts as sources, and the <a href="#community">Community</a> tab. The file is the course's export.</p></div><button type="button" class="pcopy" data-for="pt-4" aria-label="Copy prompt 4: Add Reddit from a file">Copy prompt</button></div><div class="pwin"><div class="pbox ptext" id="pt-4"><p>Analyze reddit_export.md. Add it to the problem map as a new source, and tell me whether it changes the picture.</p></div></div></article>
+<article class="pstep" id="p-5" aria-labelledby="p-5-h"><div class="pmeta"><h3 id="p-5-h"><span class="pn">5</span><span>Widen the value curve</span></h3><div class="pmade"><p>Added both to the <a href="#market">value curve</a>, with the reasons for choosing each alternative. It also turned up two competitor features the first analysis had missed, so two scores went down.</p></div><button type="button" class="pcopy" data-for="pt-5" aria-label="Copy prompt 5: Widen the value curve">Copy prompt</button></div><div class="pwin"><div class="pbox ptext" id="pt-5"><p>I want you to add other competitors like Pigeonhole Live, Mentimeter to the Value Curve. Also, tell me what determined these to get added</p></div></div></article>
+<article class="pstep" id="p-6" aria-labelledby="p-6-h"><div class="pmeta"><h3 id="p-6-h"><span class="pn">6</span><span>Test the Monday check</span></h3><div class="pmade"><p>Ran the check early. A second prompt, “test it with a new file”, sent a made-up ticket all the way to the page and back out again.</p></div><button type="button" class="pcopy" data-for="pt-6" aria-label="Copy prompt 6: Test the Monday check">Copy prompt</button></div><div class="pwin"><div class="pbox ptext" id="pt-6"><p>run the Monday check now to test it</p></div></div></article>
+<article class="pstep" id="p-7" aria-labelledby="p-7-h"><div class="pmeta"><h3 id="p-7-h"><span class="pn">7</span><span>Add a folder for new research</span></h3><div class="pmade"><p>Made a Google Drive folder for new research of any kind, which the Monday check also reads. Name the folder if you run this on its own.</p></div><button type="button" class="pcopy" data-for="pt-7" aria-label="Copy prompt 7: Add a folder for new research">Copy prompt</button></div><div class="pwin"><div class="pbox ptext" id="pt-7"><p>create the folder in my Drive and add it to the check</p></div></div></article>
+<article class="pstep pskip" id="p-8" aria-labelledby="p-8-h"><div class="pmeta"><h3 id="p-8-h"><span class="pn">8</span><span>A Reddit skill <span class="tag warn">Parked</span></span></h3><div class="pmade"><p>Built a skill that searches Reddit, tested only against simulated replies. It has never searched Reddit.</p></div><button type="button" class="pcopy" data-for="pt-8" aria-label="Copy prompt 8: A Reddit skill">Copy prompt</button></div><div class="pwin"><div class="pbox ptext" id="pt-8"><p>Create a skill for searching Reddit using the Reddit API, so I can research what people say about our product.</p></div><div class="phint"><p><b>Reddit has to approve access first.</b> Its <a href="https://support.reddithelp.com/hc/en-us/articles/42728983564564-Responsible-Builder-Policy">policy</a> requires that before any use of the API. Prompt 4 works without it.</p></div></div></article>
+<article class="pstep" id="p-9" aria-labelledby="p-9-h"><div class="pmeta"><h3 id="p-9-h"><span class="pn">9</span><span>Compare Reddit with everything else</span></h3><div class="pmade"><p>Added the table under <a href="#reddit">What Reddit changes</a> and the section on <a href="#decide">what to find out before building</a>, and fixed an incident that was counted twice.</p></div><button type="button" class="pcopy" data-for="pt-9" aria-label="Copy prompt 9: Compare Reddit with everything else">Copy prompt</button></div><div class="pwin"><div class="pbox ptext" id="pt-9"><p>Compare the Reddit research findings with our existing customer feedback and opportunity map. For each finding, determine whether it:</p>
+<ul><li>Reinforces an existing customer problem.</li><li>Reveals a previously unidentified problem.</li><li>Challenges an existing assumption.</li><li>Suggests an underserved customer segment.</li><li>Provides evidence of dissatisfaction with a competing solution.</li></ul>
+<p>Update the opportunity map while preserving source references. Avoid double-counting the same customer experience across multiple sources.</p>
+<p>Highlight any changes to our prioritization and explain what additional evidence we would need before making a product decision.</p></div></div></article>
+ </div>
+ <p class="small" role="status" id="copied"></p>
+</div></section>
+</div>
 <div id="v-src" hidden>
 <section class="band"><div class="in">
 <h2>Every source behind the IDs</h2>
@@ -396,11 +466,19 @@ $("cfig").innerHTML=[[RD.length,"threads"],[cs.length,`comments, ${cs.filter(c=>
 $("thl").innerHTML=RD.map(t=>`<li><a href="#c-${t.id}"><span class="vs">Score <b>${t.s}</b></span><span><b>${esc(t.title)}</b><span class="small" style="display:block">${esc(t.a)} · ${t.n} comments</span></span></a></li>`).join("");
 $("threads").innerHTML=RD.map(t=>`<article class="thread" id="c-${t.id}"><div class="thead"><span class="vs">Score <b>${t.s}</b></span><div><h3>${esc(t.title)}</h3><p class="tmeta">Posted by <span class="au">${esc(t.a)}</span> ${who(t.a)} · ${esc(t.t)} UTC · ${t.up}% upvoted · ${t.n} comments${t.nr?` (Reddit counts ${t.nr})`:""}</p><div class="tbody">${paras(t.b)}</div></div></div><ul class="cms">${tree(t.c).map(item).join("")}</ul><div class="tfoot"><a href="${esc(t.link)}">Original on Reddit</a></div></article>`).join("");
 }
-const vAn=$("v-an"),vSrc=$("v-src"),vCm=$("v-cm");
+/* prompts tab: copy the text as it reads, list items as "- " lines */
+document.querySelectorAll(".pcopy").forEach(b=>b.addEventListener("click",async()=>{
+ const one=e=>e.textContent.replace(/\s+/g," ").trim(),t=[...$(b.dataset.for).children].map(c=>c.tagName==="UL"?[...c.children].map(li=>"- "+one(li)).join("\n"):one(c)).join("\n\n");let ok=false;
+ try{await navigator.clipboard.writeText(t);ok=true}catch(_){
+  try{const a=document.createElement("textarea");a.value=t;a.readOnly=true;a.style.cssText="position:fixed;opacity:0";document.body.append(a);a.select();ok=document.execCommand("copy");a.remove();b.focus()}catch(_){}
+ }
+ b.textContent=ok?"Copied":"Select the text to copy";$("copied").textContent=ok?"Prompt copied.":"Copying was blocked here: select the prompt's text instead.";
+ setTimeout(()=>{b.textContent="Copy prompt"},2000);
+}));
+const VIEWS={an:$("v-an"),cm:$("v-cm"),src:$("v-src"),pr:$("v-pr")},vAn=VIEWS.an;
 function route(){
- const h=location.hash.slice(1),src=h==="sources"||h.startsWith("src-"),cm=h==="community"||h.startsWith("c-");
- vAn.hidden=src||cm;vSrc.hidden=!src;vCm.hidden=!cm;
- $("tab-an").setAttribute("aria-current",src||cm?"false":"page");$("tab-cm").setAttribute("aria-current",cm?"page":"false");$("tab-src").setAttribute("aria-current",src?"page":"false");
+ const h=location.hash.slice(1),now=h==="sources"||h.startsWith("src-")?"src":h==="community"||h.startsWith("c-")?"cm":h==="prompts"||/^p-\d/.test(h)?"pr":"an";
+ for(const k in VIEWS){VIEWS[k].hidden=k!==now;$("tab-"+k).setAttribute("aria-current",k===now?"page":"false")}
  requestAnimationFrame(()=>{
   let r=h&&$(h);
   if(h.startsWith("src-")){
@@ -411,7 +489,7 @@ function route(){
    if(!r){$("f").value="";render();r=$(h)}
    if(r){r.querySelector("details").open=true;r.scrollIntoView({block:"start"})}
   }else if(/^c-R\d+-/.test(h)){document.querySelectorAll(".cm.hl").forEach(x=>x.classList.remove("hl"));if(r){r.classList.add("hl");r.scrollIntoView({block:"center"})}
-  }else if(h&&!["sources","analysis","community"].includes(h)){if(r)r.scrollIntoView({block:"start"})}
+  }else if(h&&!["sources","analysis","community","prompts"].includes(h)){if(r)r.scrollIntoView({block:"start"})}
   else window.scrollTo(0,0);
  });
 }

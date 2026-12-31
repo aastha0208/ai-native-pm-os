@@ -5,7 +5,7 @@ description: Refresh the "AskOne customer problems" artifact from the research f
 
 # Refresh the customer problems page
 
-`docs/research/` is the source of truth: one file per problem, one per source, plus `analysis.md` (the words, the method) and `competitors.md` (the value curve). `build.mjs` in this folder turns them into the page with `template.html`. Never edit the built page, `artifacts/customer-problems/index.html`, by hand.
+`docs/research/` is the source of truth: one file per problem, one per source, plus `analysis.md` (the words, the method), `competitors.md` (the value curve) and `prompts.md` (the Prompts tab; add to it only when Aastha asks). `build.mjs` in this folder turns them into the page with `template.html`. Never edit the built page, `artifacts/customer-problems/index.html`, by hand.
 
 **The page:** slug `895cae9f-c9ff-4225-96e6-9e8f950f8ccb`, <https://claude.ai/artifact/HxoLYofDj4r9Jw9XGrTbmC>. Always republish this one. An older page titled "Ignore: AskOne customer problems v1" exists: never update, cite or share it.
 

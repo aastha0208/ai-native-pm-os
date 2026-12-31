@@ -4,6 +4,7 @@ What AskOne's customers struggle with: one file per [problem](#problems-by-prior
 
 - [analysis.md](analysis.md): what the ranking means, how scoring works and what was left out.
 - [competitors.md](competitors.md): the value curve and the alternatives customers use.
+- [prompts.md](prompts.md): the prompts that made the page, for its *Prompts* tab.
 - [community.json](community.json): the three Reddit threads, shown on the page's Community tab.
 - The [customer problems page](https://claude.ai/artifact/HxoLYofDj4r9Jw9XGrTbmC) shows all of it. To update it, ask Claude Code to *refresh the customer problems*; the steps are in the [skill](../../.claude/skills/refresh-customer-problems/SKILL.md).
 

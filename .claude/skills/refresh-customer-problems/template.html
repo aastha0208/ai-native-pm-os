@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>AskOne customer problems v2</title>
-<meta name="claude:search" content="A product discovery report for AskOne, a live audience Q&amp;A product, built from simulated customer sources treated as real. {{problems}} problems from interviews, support tickets, emails and Reddit threads, ranked by impact, confidence and ease. Shows a bar chart, the top five problems to solve, how firm the ranking is, a competitor value curve and a sortable problem table with quotes. A Community tab recreates the Reddit threads. A Sources tab lists all {{sources}} sources with links to the originals. Also known as opportunity assessment, ICE prioritization or customer problem map.">
+<meta name="claude:search" content="A product discovery report for AskOne, a live audience Q&amp;A product, built from simulated customer sources treated as real. {{problems}} problems from interviews, support tickets, emails and Reddit threads, ranked by impact, confidence and ease. Shows a bar chart, the top five problems to solve, how firm the ranking is, a competitor value curve and a sortable problem table with quotes. A Community tab recreates the Reddit threads. A Sources tab lists all {{sources}} sources with links to the originals. A Prompts tab shows the prompts that made the page. Also known as opportunity assessment, ICE prioritization or customer problem map.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -148,6 +148,27 @@ a.tag:hover{background:var(--hover);color:var(--text)}
 .tag.warn{color:var(--amberText);box-shadow:inset 0 0 0 1px var(--amberRing);background:var(--amberDim)}
 .tfoot{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute);margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
 @media(max-width:600px){.thead{grid-template-columns:minmax(0,1fr)}.thead .vs{flex-direction:row;justify-self:start;padding:4px 10px;gap:6px}.cm .cms{padding-left:10px;margin-left:2px}}
+/* Prompts tab: the layout of the course map's tab */
+.pneed{margin:0;padding:0;list-style:none;display:grid;gap:10px;max-width:72ch}
+.pneed li{padding-left:18px;position:relative}
+.pneed li::before{content:"";position:absolute;left:0;top:.68em;width:7px;height:7px;border-radius:50%;background:var(--amber)}
+.psteps{display:grid}
+.pstep{display:grid;grid-template-columns:minmax(0,17em) minmax(0,1fr);gap:clamp(16px,3vw,40px);padding:26px 0;border-top:1px solid var(--line);align-items:start;scroll-margin-top:70px}
+.pmeta h3{font-size:20px;line-height:1.2;display:flex;gap:10px;align-items:baseline;margin:0}
+.pn{flex:none;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--strong);font-weight:600;font-size:15px;transform:translateY(-2px)}
+.pmade{margin:8px 0 0;padding-left:40px}.pmade p{margin:0;font-size:15px;color:var(--mute)}
+.pcopy{margin:12px 0 0 40px;font:500 14px var(--body);color:var(--text);background:var(--panel);border:0;border-radius:8px;padding:0 14px;min-height:44px;cursor:pointer;box-shadow:inset 0 0 0 1px var(--strong)}
+.pcopy:hover{background:var(--hover)}
+.pwin{max-width:860px;min-width:0}
+.pbox{background:var(--panel);border-radius:20px;padding:22px clamp(16px,2.4vw,26px);box-shadow:inset 0 0 0 1px var(--line)}
+.ptext{font-size:clamp(16px,1.5vw,18px);line-height:1.55;overflow-wrap:anywhere}
+.ptext p{margin:0;max-width:none}.ptext p+p,.ptext ul+p{margin-top:.75em}
+.ptext ul{margin:.4em 0 0;padding-left:1.2em}.ptext li+li{margin-top:.15em}
+.ph{color:var(--amberText);background:var(--amberDim);box-shadow:inset 0 0 0 1px var(--amberRing);border-radius:5px;padding:0 3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.pskip .pbox{background:none}
+.phint{margin-top:14px;padding:14px 16px;border-radius:10px;background:var(--amberDim);box-shadow:inset 0 0 0 1px var(--amberRing)}
+.phint p{margin:0;max-width:none;font-size:15px}
+@media(max-width:760px){.pstep{grid-template-columns:minmax(0,1fr);gap:14px}}
 footer{padding:24px max(5vw,16px) 40px;color:var(--mute);font-size:13px;border-top:1px solid var(--line)}
 footer p{max-width:none;margin:0}
 @media(max-width:900px){.head{grid-template-columns:minmax(0,1fr)}}
@@ -161,7 +182,7 @@ a.sid{white-space:nowrap}a.sid{white-space:nowrap}</style><script>new MutationOb
  <h1>AskOne customer problems</h1>
  <p class="sub">What AskOne's customers struggle with, from simulated interviews, support tickets, emails and Reddit threads, analysed on {{analysed}}. Every finding links to its source.</p>
 </div></header>
-<nav class="views" aria-label="Views"><div class="wrap scroll"><a id="tab-an" href="#analysis" aria-current="page">Analysis</a><a id="tab-cm" href="#community">Community</a><a id="tab-src" href="#sources">Sources</a></div></nav>
+<nav class="views" aria-label="Views"><div class="wrap scroll"><a id="tab-an" href="#analysis" aria-current="page">Analysis</a><a id="tab-cm" href="#community">Community</a><a id="tab-src" href="#sources">Sources</a><a id="tab-pr" href="#prompts">Prompts</a></div></nav>
 <main>
 <div id="v-an">
 <section class="band lead"><div class="wrap">
@@ -265,6 +286,36 @@ a.sid{white-space:nowrap}a.sid{white-space:nowrap}</style><script>new MutationOb
  <div id="threads"></div>
 </div></section>
 </div>
+<div id="v-pr" hidden>
+<section class="band lead"><div class="wrap"><div class="head">
+ <div>
+  <h2>The {{prompts}} prompts that made this page</h2>
+  <p class="lede">Run in order in Claude Code, opened in the AskOne course repository. The first finds and ranks the problems; the others add evidence and keep the page up to date.</p>
+  <p class="call"><b>As they were typed.</b> Small questions, button answers and requests to save the work are left out. <span class="ph">[Highlighted brackets]</span> are blanks: put your own sources there before you run a prompt.</p>
+ </div>
+ <dl class="figs">
+  <div><dt>{{prompts}}</dt><dd>prompts, {{prompts_parked}} of them for a skill that is parked</dd></div>
+  <div><dt>2</dt><dd>skills from phuryn/product-engineering, named in prompt 1</dd></div>
+  <div><dt>1</dt><dd>skill that rebuilds this page, from prompt 3</dd></div>
+  <div><dt>Weekly</dt><dd>check for new research, every Monday</dd></div>
+ </dl>
+</div></div></section>
+<section class="band"><div class="wrap">
+ <div class="sec-head"><h2>What you need</h2><p>To make a page like this from your own research.</p></div>
+ <ul class="pneed">
+  <li><b>Claude Code</b>, opened in the repository where the research should live.</li>
+  <li><b>Your sources</b>, in a folder Claude can read or through a connector. This page uses Google Drive.</li>
+  <li><b>Two skills</b>, competitor-analysis and value-curve, from <a href="https://github.com/phuryn/product-engineering">phuryn/product-engineering</a>. Claude reads them from GitHub when a prompt names them.</li>
+ </ul>
+</div></section>
+<section class="band"><div class="wrap">
+ <div class="sec-head"><h2>The prompts</h2><p>Each one builds on what the earlier ones made.</p></div>
+ <div class="psteps">
+{{prompt_steps}}
+ </div>
+ <p class="small" role="status" id="copied"></p>
+</div></section>
+</div>
 <div id="v-src" hidden>
 <section class="band"><div class="in">
 <h2>Every source behind the IDs</h2>
@@ -358,11 +409,19 @@ $("cfig").innerHTML=[[RD.length,"threads"],[cs.length,`comments, ${cs.filter(c=>
 $("thl").innerHTML=RD.map(t=>`<li><a href="#c-${t.id}"><span class="vs">Score <b>${t.s}</b></span><span><b>${esc(t.title)}</b><span class="small" style="display:block">${esc(t.a)} · ${t.n} comments</span></span></a></li>`).join("");
 $("threads").innerHTML=RD.map(t=>`<article class="thread" id="c-${t.id}"><div class="thead"><span class="vs">Score <b>${t.s}</b></span><div><h3>${esc(t.title)}</h3><p class="tmeta">Posted by <span class="au">${esc(t.a)}</span> ${who(t.a)} · ${esc(t.t)} UTC · ${t.up}% upvoted · ${t.n} comments${t.nr?` (Reddit counts ${t.nr})`:""}</p><div class="tbody">${paras(t.b)}</div></div></div><ul class="cms">${tree(t.c).map(item).join("")}</ul><div class="tfoot"><a href="${esc(t.link)}">Original on Reddit</a></div></article>`).join("");
 }
-const vAn=$("v-an"),vSrc=$("v-src"),vCm=$("v-cm");
+/* prompts tab: copy the text as it reads, list items as "- " lines */
+document.querySelectorAll(".pcopy").forEach(b=>b.addEventListener("click",async()=>{
+ const one=e=>e.textContent.replace(/\s+/g," ").trim(),t=[...$(b.dataset.for).children].map(c=>c.tagName==="UL"?[...c.children].map(li=>"- "+one(li)).join("\n"):one(c)).join("\n\n");let ok=false;
+ try{await navigator.clipboard.writeText(t);ok=true}catch(_){
+  try{const a=document.createElement("textarea");a.value=t;a.readOnly=true;a.style.cssText="position:fixed;opacity:0";document.body.append(a);a.select();ok=document.execCommand("copy");a.remove();b.focus()}catch(_){}
+ }
+ b.textContent=ok?"Copied":"Select the text to copy";$("copied").textContent=ok?"Prompt copied.":"Copying was blocked here: select the prompt's text instead.";
+ setTimeout(()=>{b.textContent="Copy prompt"},2000);
+}));
+const VIEWS={an:$("v-an"),cm:$("v-cm"),src:$("v-src"),pr:$("v-pr")},vAn=VIEWS.an;
 function route(){
- const h=location.hash.slice(1),src=h==="sources"||h.startsWith("src-"),cm=h==="community"||h.startsWith("c-");
- vAn.hidden=src||cm;vSrc.hidden=!src;vCm.hidden=!cm;
- $("tab-an").setAttribute("aria-current",src||cm?"false":"page");$("tab-cm").setAttribute("aria-current",cm?"page":"false");$("tab-src").setAttribute("aria-current",src?"page":"false");
+ const h=location.hash.slice(1),now=h==="sources"||h.startsWith("src-")?"src":h==="community"||h.startsWith("c-")?"cm":h==="prompts"||/^p-\d/.test(h)?"pr":"an";
+ for(const k in VIEWS){VIEWS[k].hidden=k!==now;$("tab-"+k).setAttribute("aria-current",k===now?"page":"false")}
  requestAnimationFrame(()=>{
   let r=h&&$(h);
   if(h.startsWith("src-")){
@@ -373,7 +432,7 @@ function route(){
    if(!r){$("f").value="";render();r=$(h)}
    if(r){r.querySelector("details").open=true;r.scrollIntoView({block:"start"})}
   }else if(/^c-R\d+-/.test(h)){document.querySelectorAll(".cm.hl").forEach(x=>x.classList.remove("hl"));if(r){r.classList.add("hl");r.scrollIntoView({block:"center"})}
-  }else if(h&&!["sources","analysis","community"].includes(h)){if(r)r.scrollIntoView({block:"start"})}
+  }else if(h&&!["sources","analysis","community","prompts"].includes(h)){if(r)r.scrollIntoView({block:"start"})}
   else window.scrollTo(0,0);
  });
 }

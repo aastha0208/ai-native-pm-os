@@ -169,6 +169,14 @@ const RD = JSON.parse(read("community.json"));
 const OPPS = P.map(({ raw, ...p }) => p);
 const SRC = all.map((s) => ({ id: s.id, ty: s.type, who: s.who, role: s.role, when: s.date, u: s.original, file: s.file || "Original", subj: s.subject, info: s.info ?? "", ...(s.not_scored ? { log: s.not_scored } : {}) }));
 let page = readFileSync(join(HERE, "template.html"), "utf8").replace(/\r\n/g, "\n");
+// The Prompts tab: each step in prompts.md is what it made, the prompt, and an optional note. [Blanks] are highlighted.
+const steps = Object.entries(parse("prompts.md").sections).map(([key, { title, body }], i) => {
+  const n = i + 1, [made, ...parts] = body.split(/^### /m), part = (h) => parts.find((p) => p.startsWith(h + "\n"))?.slice(h.length + 1) ?? "";
+  if (key !== `step-${n}` || !made.trim() || !part("Prompt").trim()) errors.push(`prompts.md: "${key}" must be step-${n}, with what it made and a "### Prompt"`);
+  const [, name, tag] = title.match(/^(.*?)(?: \((\w+)\))?$/);
+  const text = html(part("Prompt")).replace(/\[([^\]]+)\]/g, '<span class="ph">[$1]</span>'), note = part("Note").trim();
+  return { tag, html: `<article class="pstep${tag ? " pskip" : ""}" id="p-${n}" aria-labelledby="p-${n}-h"><div class="pmeta"><h3 id="p-${n}-h"><span class="pn">${n}</span><span>${esc(name)}${tag ? ` <span class="tag warn">${tag}</span>` : ""}</span></h3><div class="pmade">${html(made)}</div><button type="button" class="pcopy" data-for="pt-${n}" aria-label="Copy prompt ${n}: ${esc(name)}">Copy prompt</button></div><div class="pwin"><div class="pbox ptext" id="pt-${n}">${text}</div>${note ? `<div class="phint">${html(note)}</div>` : ""}</div></article>` };
+});
 const grid = (name) => { const [head, ...rows] = table(name).map((r) => r.map((c) => inline(fill(c)))); return `<table class="stack"><thead><tr>${head.map((c) => `<th>${c}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table>`; };
 page = page.replace(/\{\{(title|html|parts|columns|table):([\w-]+)\}\}/g, (m, k, n) => {
   if (k === "title") return inline(fill(TEXT[n]?.title ?? ""));
@@ -176,6 +184,7 @@ page = page.replace(/\{\{(title|html|parts|columns|table):([\w-]+)\}\}/g, (m, k,
   const s = split(n);
   return k === "html" ? html(s.intro).replace(/^<p>/, n === "headline" ? '<p class="lede">' : "<p>") : k === "parts" ? s.parts.join("\n") : s.parts.map((p) => `<div>${p}</div>`).join("\n");
 }).replace("{{figures}}", () => bullets(fill(TEXT.figures.body)).map((l) => { const m = l.match(/^\*\*(.+?)\*\* (.*)$/); return `<div><dt>${m[1]}</dt><dd>${esc(m[2])}</dd></div>`; }).join("\n   "));
+page = page.replace("{{prompt_steps}}", () => steps.map((s) => s.html).join("\n")).replaceAll("{{prompts}}", steps.length).replaceAll("{{prompts_parked}}", steps.filter((s) => s.tag).length);
 page = fill(page).replace("/*DATA*/", () => JSON.stringify({ OPPS, SRC, VC, K, TYPES, RD }).replace(/<\//g, "<\\/"));
 
 // ---------- what changed since the page that is live
