@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AskOne customer problems v2</title>
+<meta name="claude:search" content="A product discovery report for AskOne, a live audience Q&amp;A product, built from simulated customer sources treated as real. {{problems}} problems from interviews, support tickets, emails and Reddit threads, ranked by impact, confidence and ease. Shows a bar chart, the top five problems to solve, how firm the ranking is, a competitor value curve and a sortable problem table with quotes. A Community tab recreates the Reddit threads. A Sources tab lists all {{sources}} sources with links to the originals. Also known as opportunity assessment, ICE prioritization or customer problem map.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600&family=Figtree:wght@400;500;600&display=swap">
+<style>
+/* Layout and styles follow the "AskOne problem map" template. Amber marks the top 5 and the active tab. */
+:root{color-scheme:light dark;
+--house:light-dark(#F6F3F9,#121016);--panel:light-dark(#FFFFFF,#1A1722);--panel2:light-dark(#EFEAF4,#221E2C);--raise:light-dark(#E4DEEC,#2B2537);
+--text:light-dark(#1C1626,#F1EEF6);--mute:light-dark(#655D74,#948EA6);--faint:light-dark(#8A8399,#635D74);
+--line:light-dark(rgba(28,22,38,.10),rgba(241,238,246,.10));--strong:light-dark(rgba(28,22,38,.5),rgba(241,238,246,.4));--hover:light-dark(rgba(28,22,38,.06),rgba(241,238,246,.11));
+--amber:#FFB338;--amberText:light-dark(#8A5A00,#FFB338);--amberDim:rgba(255,179,56,.14);--amberRing:rgba(255,179,56,.4);--amberInk:#1A1200;
+--wash:light-dark(oklch(95.8% 0.012 74.4),oklch(22.4% 0.018 74.4));
+--c1:light-dark(#6E56B5,#A08FE0);--c2:light-dark(#B87300,#D18A1A);--c0:light-dark(#8E84A3,#6F6782);
+--s1:light-dark(#13836F,#3CC4A8);--s3:light-dark(#2F6DB3,#6EA8EC);--s4:light-dark(#B0457A,#E07BB0);
+--disp:"Bricolage Grotesque","Figtree",system-ui,sans-serif;--body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--house);color:var(--text);font:16px/1.55 var(--body);overflow-x:clip}
+h1,h2,h3{font-family:var(--disp);font-weight:600;letter-spacing:-.02em;line-height:1.08;margin:0 0 .45em;text-wrap:balance}
+h1{font-size:clamp(34px,4.6vw,50px);margin:0}
+h2{font-size:clamp(26px,3vw,34px)}
+h3{font-size:19px;line-height:1.2}
+p{margin:.4em 0 .8em;max-width:70ch}
+a{color:inherit}
+code{font:13px/1.4 ui-monospace,Consolas,monospace;color:var(--mute);overflow-wrap:anywhere}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px);border-top:1px solid var(--line)}
+.in,.wrap{max-width:1240px;margin:0 auto}
+.top{border:0;background:var(--panel);padding-bottom:18px}
+.sub{color:var(--mute);margin-top:10px;max-width:70ch}
+.views{background:var(--panel);border-bottom:1px solid var(--line);padding-left:max(5vw,16px);padding-right:max(5vw,16px);z-index:10}
+.views .wrap{display:flex;gap:4px;scrollbar-width:none}
+.views a{flex:none;text-decoration:none;font-weight:500;font-size:16px;color:var(--mute);min-height:48px;display:flex;align-items:center;padding:0 14px;box-shadow:inset 0 -2px 0 transparent}
+.views a:hover{color:var(--text);background:var(--hover)}
+.views a[aria-current=page]{color:var(--text);box-shadow:inset 0 -3px 0 var(--amber)}
+@media(min-width:900px){.views{position:sticky;top:0}html{scroll-padding-top:72px}}
+@media(max-width:600px){.views a{padding:0 10px;font-size:15px}}
+.scroll{overflow-x:auto}
+.lead{border:0}
+.head{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:end}
+.lede{font-size:19px;line-height:1.5;margin-top:14px;max-width:62ch}
+.figs{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line)}
+.figs div{padding:14px 12px 14px 0;border-bottom:1px solid var(--line)}
+.figs dt{font-family:var(--disp);font-weight:600;font-size:clamp(26px,3vw,32px);line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.figs dd{margin:4px 0 0;font-size:14px;color:var(--mute);line-height:1.4}
+.toc{display:flex;gap:6px;margin-top:28px;padding-bottom:2px;scrollbar-width:thin}
+.toc a{flex:none;text-decoration:none;font-size:14px;font-weight:500;padding:9px 14px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--strong)}
+.toc a:hover{background:var(--hover)}
+.call,.why{margin-top:18px;padding:14px 16px;border-radius:10px;background:var(--wash);box-shadow:inset 0 0 0 1px var(--amberRing);font-size:15px;max-width:none}
+.call b,.why b{color:var(--amberText)}
+.why{margin-top:22px;padding:18px 20px}
+.why h3{margin-bottom:.3em}
+.sec-head{margin-bottom:18px}
+.sec-head p{color:var(--mute);max-width:66ch}
+/* ICE chart: bars at most 24px thick with a 4px rounded data end and a square baseline; values and labels in text tokens */
+.chart{margin:0;background:var(--panel);border-radius:10px;box-shadow:inset 0 0 0 1px var(--line);padding:16px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute);margin-bottom:10px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:12px;height:12px;border-radius:3px;flex:none}
+.ice{display:grid;gap:2px}
+.row{display:grid;grid-template-columns:minmax(0,24em) minmax(0,1fr);gap:2px 12px;align-items:center;padding:4px;margin:0 -4px;border-radius:6px;font:inherit;font-size:14px;color:inherit;background:none;border:0;text-align:left;cursor:pointer;width:calc(100% + 8px)}
+.row:hover,.row:focus-visible{background:var(--hover)}
+.row:focus-visible{outline:2px solid var(--amber);outline-offset:0}
+.row .lab{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.3}
+.row .trk{display:flex;align-items:center;gap:8px;min-width:0}
+.row .bar{height:18px;border-radius:0 4px 4px 0;background:var(--c1);flex:none;min-width:2px}
+.row.top .bar{background:var(--c2)}
+.row.top .lab{font-weight:600}
+.row b{font-weight:400;font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(prefers-reduced-motion:no-preference){.row .bar{transition:width .4s}}
+/* top 5 */
+.top5{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:14px;margin-top:20px}
+.card{background:var(--panel);border-radius:10px;padding:18px;box-shadow:inset 0 0 0 1px var(--line);display:flex;flex-direction:column}
+.card .n{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:600 16px var(--disp);box-shadow:inset 0 0 0 2px var(--amber);color:var(--amberText);margin-bottom:12px;font-variant-numeric:tabular-nums}
+.card .sc{display:flex;gap:14px;font-size:14px;color:var(--mute);margin:6px 0 10px;flex-wrap:wrap}
+.card .sc b{color:var(--text);font-weight:600}
+.q{font-style:italic}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px 40px}
+.why ul,#firm ul,#reddit ul,#method ul{padding-left:1.1em}#firm li,#reddit li{margin:.35em 0}
+.small{font-size:14px;color:var(--mute)}
+.small b{color:var(--text)}
+/* tables */
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{padding:10px 12px 10px 0;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+thead th{border-top:0;color:var(--mute);font-size:13.5px;font-weight:600;white-space:nowrap}
+th button{all:unset;cursor:pointer;padding:4px 2px}
+th button:hover{color:var(--text)}
+th button:focus-visible{outline:2px solid var(--amber)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+#tbl td:first-child,#tbl th:first-child{padding-left:12px}
+tr.t5 td:first-child{box-shadow:inset 3px 0 0 var(--amber)}
+@media(min-width:601px){table.wide{min-width:940px}}
+#vtab td:first-child{min-width:18em}
+#stbl{table-layout:fixed}#stbl td,#stbl th{overflow-wrap:anywhere}#stbl th:first-child{width:9.5em}#stbl th:nth-child(2){width:11em}#stbl th:last-child{width:5em}
+tr.hl td{background:var(--amberDim)}
+.pill{display:inline-block;font-size:12.5px;font-weight:500;padding:2px 9px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--strong);color:var(--mute);margin:2px 3px 2px 0}
+details{margin:.3em 0}
+summary{cursor:pointer;color:var(--mute);font-size:14px;font-weight:500;min-height:24px}
+summary:hover{color:var(--text)}
+.ev{font-size:14px;color:var(--mute)}
+.ev p{max-width:none}
+.ev b{color:var(--text)}
+a.sid{color:var(--c1);text-decoration:underline dotted;text-underline-offset:2px}
+.leg{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;margin:8px 0}
+.leg span{display:inline-flex;align-items:center;gap:6px}
+.leg i{width:22px;height:4px;border-radius:2px;display:inline-block}
+svg text{font-family:var(--body)}
+/* filters */
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.filters input{font:16px var(--body);padding:10px 12px;border:0;box-shadow:inset 0 0 0 1px var(--strong);border-radius:8px;background:var(--panel);color:var(--text);min-height:44px;width:min(100%,340px)}
+.seg{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;border-radius:10px;background:var(--panel2);margin:12px 0 4px}
+.seg button{font:500 15px var(--body);color:var(--text);background:none;border:0;min-height:44px;padding:0 14px;border-radius:8px;cursor:pointer}
+.seg button span{color:var(--mute);font-weight:400;margin-left:4px}
+.seg button[aria-pressed=true]{background:var(--amber);color:var(--amberInk)}
+.seg button[aria-pressed=true] span{color:var(--amberInk)}
+.seg button:hover:not([aria-pressed=true]){background:var(--hover)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+/* Community tab: the simulated threads, recreated in AskOne's look, not Reddit's */
+.thl{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.thl a{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:start;text-decoration:none;background:var(--panel);border-radius:10px;padding:14px 16px;box-shadow:inset 0 0 0 1px var(--line)}
+.thl a:hover{background:var(--hover)}
+.thl a>span:last-child>b{font-weight:600}
+.vs{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:46px;padding:6px 0;border-radius:6px;box-shadow:inset 0 0 0 1px var(--strong);color:var(--mute);font-size:14px;font-variant-numeric:tabular-nums}
+.vs b{color:var(--text);font-weight:600}
+.thread{background:var(--panel);border-radius:12px;box-shadow:inset 0 0 0 1px var(--line);padding:clamp(16px,2.4vw,24px);margin-top:22px;scroll-margin-top:80px}
+.thead{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start}
+.thead h3{font-size:clamp(19px,2vw,22px)}
+.tmeta{font-size:14px;color:var(--mute);margin:2px 0 10px;max-width:none}
+.tmeta .au,.cmh .au{color:var(--text);font-weight:600}
+.tbody p{font-size:16px}
+.cms{list-style:none;margin:14px 0 0;padding:0}
+.cm{padding:12px 6px 4px;border-top:1px solid var(--line);border-radius:6px;scroll-margin-top:80px}
+.cm .cms{margin:6px 0 0 4px;padding-left:16px;border-left:2px solid var(--line)}
+.cm .cms .cm{border-top:0;padding-top:8px}
+.cm.hl{background:var(--amberDim)}
+.cmh{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;font-size:14px;color:var(--mute)}
+.cmh .sc{display:inline-flex;align-items:center;gap:3px;font-variant-numeric:tabular-nums}
+.cm p{margin:.35em 0 .5em;max-width:72ch;font-size:15.5px}
+.cm p.rm{font-style:italic;color:var(--mute)}
+.tag{display:inline-block;font-size:12.5px;font-weight:500;padding:1px 8px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--strong);color:var(--mute);text-decoration:none;white-space:nowrap}
+a.tag:hover{background:var(--hover);color:var(--text)}
+.tag.warn{color:var(--amberText);box-shadow:inset 0 0 0 1px var(--amberRing);background:var(--amberDim)}
+.tfoot{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute);margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+@media(max-width:600px){.thead{grid-template-columns:minmax(0,1fr)}.thead .vs{flex-direction:row;justify-self:start;padding:4px 10px;gap:6px}.cm .cms{padding-left:10px;margin-left:2px}}
+footer{padding:24px max(5vw,16px) 40px;color:var(--mute);font-size:13px;border-top:1px solid var(--line)}
+footer p{max-width:none;margin:0}
+@media(max-width:900px){.head{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-top:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}#tbl.stack td:first-child{padding-left:8em}.stack tr.t5 td:first-child{box-shadow:none}.stack tr.t5{box-shadow:inset 3px 0 0 var(--amber);padding-left:8px}
+ .row{grid-template-columns:minmax(0,1fr)}.row .lab{white-space:normal}.chart{padding:14px 12px}}
+.ql{list-style:none;margin:0 0 10px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px 24px}.ql li{border-top:1px solid var(--line);padding-top:6px}.ql .q{color:var(--text)}.ql .small{display:block}
+a.sid{white-space:nowrap}a.sid{white-space:nowrap}</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band top"><div class="wrap">
+ <h1>AskOne customer problems</h1>
+ <p class="sub">What AskOne's customers struggle with, from simulated interviews, support tickets, emails and Reddit threads, analysed on {{analysed}}. Every finding links to its source.</p>
+</div></header>
+<nav class="views" aria-label="Views"><div class="wrap scroll"><a id="tab-an" href="#analysis" aria-current="page">Analysis</a><a id="tab-cm" href="#community">Community</a><a id="tab-src" href="#sources">Sources</a></div></nav>
+<main>
+<div id="v-an">
+<section class="band lead"><div class="wrap">
+ <div class="head">
+  <div>
+   <h2>{{title:headline}}</h2>
+   {{html:headline}}
+  </div>
+  <dl class="figs">
+   {{figures}}
+  </dl>
+ </div>
+ <nav class="toc scroll" aria-label="Sections"><a href="#ranking">Ranking</a><a href="#top5">Top 5</a><a href="#firm">How firm it is</a><a href="#reddit">What Reddit changes</a><a href="#market">Competitors and value curve</a><a href="#all">All problems</a><a href="#method">Method and caveats</a></nav>
+</div></section>
+
+<section class="band" id="ranking"><div class="wrap">
+ <div class="sec-head"><h2>{{problems}} problems by priority</h2><p>Impact × confidence × ease, maximum 125. Click a bar for the problem's evidence.</p></div>
+ <figure class="chart">
+  <div class="legend"><span><i style="background:var(--c2)"></i>Top 5</span><span><i style="background:var(--c1)"></i>The rest</span></div>
+  <div class="ice" id="ice"></div>
+ </figure>
+</div></section>
+
+<section class="band" id="top5"><div class="in">
+<h2>{{title:top-five}}</h2>
+{{html:top-five}}
+<div class="top5" id="cards"></div>
+<div class="why">
+{{parts:top-five}}
+</div>
+</div></section>
+
+<section class="band" id="firm"><div class="in">
+<h2>{{title:firmness}}</h2>
+{{html:firmness}}
+<div class="grid2">{{columns:firmness}}</div>
+</div></section>
+
+<section class="band" id="reddit"><div class="in">
+<h2>{{title:reddit}}</h2>
+{{html:reddit}}
+<div class="grid2">{{columns:reddit}}</div>
+</div></section>
+
+<section class="band" id="market"><div class="in">
+<h2>{{title:curve}}</h2>
+{{html:curve}}
+<div class="leg" id="vleg"></div>
+<svg id="vc" width="100%" role="img" aria-label="Value curve comparing AskOne with its alternatives across seven customer needs. The scores are in the table below."></svg>
+<div class="grid2" style="margin-top:18px">{{columns:curve}}</div>
+<h3 style="margin-top:26px">Scores and their sources</h3>
+<div class="scroll" tabindex="0" role="region" aria-label="Value curve scores"><table id="vtab"></table></div>
+<div class="small">{{html:scores}}</div>
+<h3 style="margin-top:26px">{{title:alternatives}}</h3>
+<div class="scroll"><table class="stack" id="comp"></table></div>
+{{html:alternatives}}
+</div></section>
+
+<section class="band" id="all"><div class="in">
+<h2>All {{problems}} problems, merged and scored</h2>
+<p>Click a column heading to sort. Open a row for its description, current workarounds, scoring reasons and every quote.</p>
+<div class="filters"><input id="f" type="search" placeholder="Filter, for example: moderator, T-1006" aria-label="Filter problems"></div>
+<div class="scroll"><table class="stack" id="tbl"><thead><tr>
+<th><button data-k="rank">#</button></th><th><button data-k="t">Problem and persona</button></th><th class="num"><button data-k="n">People</button></th><th class="num"><button data-k="I">Impact</button></th><th class="num"><button data-k="c">Conf.</button></th><th class="num"><button data-k="e">Ease</button></th><th class="num"><button data-k="ice">Priority</button></th>
+</tr></thead><tbody></tbody></table></div>
+</div></section>
+
+<section class="band" id="method"><div class="in grid2">
+<div>
+<h2>{{title:method}}</h2>
+{{html:method}}
+</div>
+<div>
+<h2>{{title:notes}}</h2>
+{{html:notes}}
+<p><b>Sources.</b> {{types}}. The <a href="#sources">Sources</a> tab lists all {{sources}} and links to each original: the course's Google Drive folder, which shows full names, or Reddit.</p>
+</div>
+</div></section>
+</div>
+<div id="v-cm" hidden>
+<section class="band lead"><div class="wrap"><div class="head">
+ <div>
+  <h2>What people said on Reddit</h2>
+  <p class="lede">The three threads from r/TestProductFeedback, with every post, comment and score, oldest first.</p>
+  <p class="call"><b>Simulated community.</b> The threads were written for the AskOne course, where AskOne is called AskMe. They are recreated from the course's export of 14 December 2026 and may no longer be on Reddit.</p>
+ </div>
+ <dl class="figs" id="cfig"></dl>
+</div></div></section>
+<section class="band"><div class="wrap">
+ <div class="sec-head"><h2>Threads</h2><p>The tag next to an author opens the source the analysis cites. Removed comments keep their place so the replies still make sense.</p></div>
+ <ul class="thl" id="thl"></ul>
+ <div id="threads"></div>
+</div></section>
+</div>
+<div id="v-src" hidden>
+<section class="band"><div class="in">
+<h2>Every source behind the IDs</h2>
+<p>Every ID in the analysis links here. “#n” in the last column jumps back to the problem that cites the source, and the file name opens the original in Google Drive or on Reddit.</p>
+<p class="call"><b>Simulated sources, treated as real.</b> Customer surnames are shortened to an initial here. The original files show full names.</p>
+<div class="seg" id="chips" role="group" aria-label="Source type"></div>
+<div class="filters"><input id="sq" type="search" placeholder="Search sources, for example: sponsor, Teams" aria-label="Search sources"></div>
+<div class="scroll"><table class="stack" id="stbl"><thead><tr><th>Source and date</th><th>Who</th><th>Subject and quote</th><th>Cited in</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+</div>
+</main>
+<footer><p>Sources: simulated interviews, support tickets, emails and Reddit threads written for the AskOne course. Competitor facts come from the linked pages, read by {{competitors_read}}. Product facts are read from the AskOne repository.</p></footer>
+<script>
+const {OPPS,SRC,VC,K,TYPES,RD}=/*DATA*/;
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const SMAP=Object.fromEntries(SRC.map(s=>[s.id,s]));
+const qt=q=>"“"+esc(q.replace(/"([^"]*)"/g,"‘$1’"))+"”";
+const TOP=OPPS.slice(0,5).map(o=>o.id);
+$("ice").innerHTML=OPPS.map(o=>`<button class="row${TOP.includes(o.id)?" top":""}" data-id="${o.id}" title="${esc(o.t)}" aria-label="${esc(o.t)}, priority ${o.ice.toFixed(1)}"><span class="lab">${o.rank}. ${esc(o.t)}</span><span class="trk"><span class="bar" style="width:calc((100% - 3.5em) * ${(o.ice/125).toFixed(4)})"></span><b>${o.ice.toFixed(1)}</b></span></button>`).join("");
+$("cards").innerHTML=OPPS.slice(0,5).map((o,i)=>`<article class="card"><div class="n">${i+1}</div><h3><a href="#o-${o.id}" style="text-decoration:none">${esc(o.t)}</a></h3><div class="small" style="margin-bottom:4px">${esc(o.p)}</div><div class="sc"><span>Priority <b>${o.ice.toFixed(1)}</b></span><span>Impact <b>${o.I.toFixed(2)}</b></span><span>Confidence <b>${o.c}</b></span><span>Ease <b>${o.e}</b></span><span><b>${o.n}</b> people</span></div><p class="q" style="font-size:15px">${qt(PICK(o)[1])} (${PICK(o)[0]})</p><p style="font-size:15px"><b>How people cope today:</b> ${o.alt.map(esc).join(". ")}.</p><p class="small" style="margin-top:auto;padding-top:6px"><b>Why it ranks here:</b> ${esc(o.wc)}</p></article>`).join("");
+function PICK(o){return o.ev.find(e=>e[0]===o.card)}
+
+const tb=document.querySelector("#tbl tbody");
+let sk="ice",dir=-1,linked=false;
+function render(){
+ const f=$("f").value.toLowerCase();
+ const open=new Set([...tb.querySelectorAll("details[open]")].map(d=>d.closest("tr").id));
+ const rows=OPPS.filter(o=>!f||[o.t,o.p,o.d,o.note,...o.alt,...o.ev.flat()].join(" ").toLowerCase().includes(f)).sort((a,b)=>{const x=a[sk],y=b[sk];return (typeof x==="string"?x.localeCompare(y):x-y)*dir});
+ tb.innerHTML=rows.map(o=>`<tr id="o-${o.id}" class="${TOP.includes(o.id)?"t5":""}"><td class="num">${o.rank}</td><td><b>${esc(o.t)}</b><div class="small">${esc(o.p)}</div><details${open.has("o-"+o.id)?" open":""}><summary>Evidence and scoring</summary><div class="ev"><p>${esc(o.d)}</p>${o.note?`<p>${esc(o.note)}</p>`:""}<p><b>Current solutions and alternatives:</b> ${o.alt.map(esc).join(". ")}.</p><p><b>Impact ${o.I.toFixed(2)}:</b> ${o.n} people × importance ${o.imp} × satisfaction increase ${o.gain} → customer value ${o.cv.toFixed(2)}. ${esc(o.wc)}</p><p><b>Business impact ${o.biz}:</b> ${esc(o.wb)}</p><p><b>Confidence ${o.c}:</b> ${esc(o.wconf)}</p><p><b>Ease ${o.e}:</b> ${esc(o.we)}</p><p><b>What people said (${o.n}):</b></p><ul class="ql">${o.ev.map(([k,q])=>`<li><span class="q">${qt(q)}</span><span class="small">${k} · ${esc(SMAP[k].who)}, ${esc(SMAP[k].role)} · <a href="${esc(SMAP[k].u)}">Original</a></span></li>`).join("")}</ul></div></details></td><td class="num">${o.n}</td><td class="num">${o.I.toFixed(2)}</td><td class="num">${o.c}</td><td class="num">${o.e}</td><td class="num"><b>${o.ice.toFixed(1)}</b></td></tr>`).join("")||'<tr><td colspan="7">No problems match.</td></tr>';
+ document.querySelectorAll("#tbl th").forEach(h=>{const k=h.firstElementChild.dataset.k;h.setAttribute("aria-sort",k===sk?(dir>0?"ascending":"descending"):"none")});
+ if(linked)linkIds(tb);
+}
+document.querySelectorAll("#tbl th button").forEach(b=>b.addEventListener("click",()=>{const k=b.dataset.k;if(sk===k)dir=-dir;else{sk=k;dir=(k==="rank"||k==="t")?1:-1}render()}));
+$("f").addEventListener("input",render);
+render();
+$("ice").addEventListener("click",e=>{const b=e.target.closest(".row");if(!b)return;$("f").value="";sk="ice";dir=-1;render();const tr=$("o-"+b.dataset.id);tr.querySelector("details").open=true;tr.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"})});
+
+/* value curve */
+const svg=$("vc");
+const draw=()=>{
+ const W=svg.clientWidth;if(!W)return;
+ const small=W<560,H=small?390:360,pl=34,pr=small?4:16,pt=16,pb=small?120:92,nF=VC.f.length,x=i=>pl+(W-pl-pr)*(i+.5)/nF,y=v=>pt+(H-pt-pb)*(1-v/100);
+ svg.setAttribute("viewBox",`0 0 ${W} ${H}`);svg.setAttribute("height",H);
+ let s="";
+ [0,25,50,75,100].forEach(v=>{s+=`<line x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${pl-6}" y="${y(v)+4}" font-size="12" text-anchor="end" fill="var(--mute)">${v}</text>`});
+ VC.sf.forEach((f,i)=>{if(small){s+=`<text transform="translate(${x(i)+4},${H-pb+14}) rotate(-52)" font-size="12" text-anchor="end" fill="var(--text)">${esc(VC.ph[i])}</text>`;return}const lim=Math.max(8,Math.floor((W-pl-pr)/nF/7)),lines=[];let cur="";f.split(" ").forEach(w=>{if(cur&&(cur+" "+w).length>lim){lines.push(cur);cur=w}else cur=(cur+" "+w).trim()});lines.push(cur);s+=`<text x="${x(i)}" y="${H-pb+18}" font-size="12" text-anchor="middle" fill="var(--text)">${lines.map((l,j)=>`<tspan x="${x(i)}" dy="${j?14:0}">${esc(l)}</tspan>`).join("")}</text>`});
+ [...VC.o].reverse().forEach(o=>{s+=`<polyline points="${o.s.map((v,i)=>`${x(i)},${y(v)}`).join(" ")}" fill="none" stroke="${o.col}" stroke-width="${o.w||2.5}" ${o.dash?`stroke-dasharray="5 4"`:""} stroke-linejoin="round"/>`+o.s.map((v,i)=>`<circle cx="${x(i)}" cy="${y(v)}" r="${o.w?5:3.5}" fill="${o.col}"/>`).join("")});
+ svg.innerHTML=s;
+};
+const ro=new ResizeObserver(draw);ro.observe(svg);
+$("vleg").innerHTML=VC.o.map(o=>`<span><i style="background:${o.dash?`repeating-linear-gradient(90deg,${o.col} 0 6px,transparent 6px 10px)`:o.col}${o.w?";height:5px":""}"></i>${esc(o.n)}</span>`).join("");
+$("vtab").innerHTML=`<thead><tr><th>Need and sources</th><th class="num">Opportunity</th>${VC.o.map(o=>`<th class="num">${esc(o.sn)}</th>`).join("")}</tr></thead><tbody>${VC.f.map((f,i)=>`<tr><td>${esc(f)}<div class="small">${esc(VC.src[i])}</div></td><td class="num">${VC.op[i].toFixed(2)}</td>${VC.o.map(o=>`<td class="num">${o.s[i]}${o.as&&o.as.includes(i)?"*":""}</td>`).join("")}</tr>`).join("")}</tbody>`;
+
+/* competitors */
+$("comp").innerHTML=`<thead><tr>${["Alternative","Positioning","Price","Strengths","Gaps","Sources"].map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${K.map(k=>`<tr><td><b>${esc(k[0])}</b></td>${k.slice(1,5).map(v=>`<td>${esc(v)}</td>`).join("")}<td>${k[5]}</td></tr>`).join("")}</tbody>`;
+
+/* sources tab, ID links and routing */
+const IDRE=/\b([ITER]-\d{2,4})\b/g,IDTEST=/\b([ITER]-\d{2,4})\b/,anc=id=>"src-"+id;
+function linkIds(root){
+ const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest("a,button,script,style,svg,input,#v-src")?NodeFilter.FILTER_REJECT:IDTEST.test(n.data)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_SKIP});
+ const nodes=[];while(w.nextNode())nodes.push(w.currentNode);
+ nodes.forEach(n=>{const f=document.createDocumentFragment();let last=0;const t=n.data;
+  t.replace(IDRE,(m,id,off)=>{f.append(t.slice(last,off));const s=SMAP[id];if(s){const a=document.createElement("a");a.href="#"+anc(id);a.className="sid";a.textContent=m;a.title=s.who+" · "+s.subj;f.append(a)}else f.append(m);last=off+m.length;return m});
+  f.append(t.slice(last));n.replaceWith(f)});
+}
+const CITE={};OPPS.forEach(o=>o.ev.forEach(([k,q])=>(CITE[k]=CITE[k]||[]).push([o,q])));
+let ty="all";
+const chips=$("chips"),sq=$("sq"),stb=document.querySelector("#stbl tbody");
+function drawChips(){chips.innerHTML=TYPES.map(([k,l])=>`<button type="button" aria-pressed="${k===ty}" data-k="${k}">${l} <span>${k==="all"?SRC.length:SRC.filter(s=>s.ty===k).length}</span></button>`).join("")}
+chips.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;ty=b.dataset.k;drawChips();drawSrc();chips.querySelector(`[data-k="${ty}"]`).focus()});
+sq.addEventListener("input",()=>drawSrc());
+function drawSrc(){
+ const q=sq.value.toLowerCase();
+ const rows=SRC.filter(s=>(ty==="all"||s.ty===ty)&&(!q||[...Object.values(s),...(CITE[s.id]||[]).map(c=>c[1])].join(" ").toLowerCase().includes(q)));
+ stb.innerHTML=rows.map(s=>{const c=CITE[s.id]||[];
+  return `<tr id="${anc(s.id)}"><td><b>${s.id}</b><div class="small">${s.ty}</div><div class="small">${s.when}${s.info?" · "+esc(s.info):""}</div></td><td>${esc(s.who)}<div class="small">${esc(s.role)}</div></td><td><b>${esc(s.subj)}</b>${c.length?`<div class="small q">${qt(c[0][1])}</div>`:`<div class="small">${esc(s.log)}</div>`}<div class="small">${s.ty==="Reddit"?`<a href="#c-${(RD.find(t=>t.a===s.who)||RD[0]).id}">Read in Community</a> · `:""}File: <a href="${esc(s.u)}">${esc(s.file)}</a></div></td><td>${c.length?c.map(([o])=>`<a href="#o-${o.id}" title="${esc(o.t)}">#${o.rank}</a>`).join(" "):'<span class="small">not scored</span>'}</td></tr>`}).join("")||'<tr><td colspan="4">No sources match.</td></tr>';
+}
+drawChips();drawSrc();
+/* community tab */
+{
+const BY=Object.fromEntries(SRC.filter(s=>s.ty==="Reddit").map(s=>[s.who,s.id])),GONE="[ Removed by Reddit ]",first={},dup={};
+RD.forEach(t=>{first[t.b.join(" ")]??="c-"+t.id;t.c.forEach((c,i)=>{c.k="c-"+t.id+"-"+(i+1);const x=c.b.join(" ");if(x===GONE)return;if(first[x])dup[c.k]=first[x];else first[x]=c.k})});
+const who=a=>BY[a]?`<a class="tag" href="#${anc(BY[a])}">${BY[a]}</a>`:'<span class="tag">Not counted</span>';
+const tree=cs=>{const root=[],st=[];cs.forEach(c=>{c.kids=[];while(st.length&&st.at(-1).d>=c.d)st.pop();(st.length?st.at(-1).kids:root).push(c);st.push(c)});return root};
+const paras=b=>b.map(p=>`<p>${esc(p)}</p>`).join("");
+const item=c=>`<li class="cm" id="${c.k}"><div class="cmh"><span class="au">${esc(c.a)}</span>${who(c.a)}<span>${esc(c.t.slice(11))} UTC</span><span class="sc">Score ${c.s}</span>${dup[c.k]?`<a class="tag warn" href="#${dup[c.k]}">Repeated text</a>`:""}</div>${c.b.join(" ")===GONE?'<p class="rm">Removed by Reddit. The text isn’t available.</p>':paras(c.b)}${c.kids.length?`<ul class="cms">${c.kids.map(item).join("")}</ul>`:""}</li>`;
+const cs=RD.flatMap(t=>t.c);
+$("cfig").innerHTML=[[RD.length,"threads"],[cs.length,`comments, ${cs.filter(c=>c.b.join(" ")===GONE).length} of them removed by Reddit`],[Object.keys(BY).length,"accounts counted, each as one person"],[Object.keys(dup).length,"repeated texts, counted once"]].map(([n,l])=>`<div><dt>${n}</dt><dd>${l}</dd></div>`).join("");
+$("thl").innerHTML=RD.map(t=>`<li><a href="#c-${t.id}"><span class="vs">Score <b>${t.s}</b></span><span><b>${esc(t.title)}</b><span class="small" style="display:block">${esc(t.a)} · ${t.n} comments</span></span></a></li>`).join("");
+$("threads").innerHTML=RD.map(t=>`<article class="thread" id="c-${t.id}"><div class="thead"><span class="vs">Score <b>${t.s}</b></span><div><h3>${esc(t.title)}</h3><p class="tmeta">Posted by <span class="au">${esc(t.a)}</span> ${who(t.a)} · ${esc(t.t)} UTC · ${t.up}% upvoted · ${t.n} comments${t.nr?` (Reddit counts ${t.nr})`:""}</p><div class="tbody">${paras(t.b)}</div></div></div><ul class="cms">${tree(t.c).map(item).join("")}</ul><div class="tfoot"><a href="${esc(t.link)}">Original on Reddit</a></div></article>`).join("");
+}
+const vAn=$("v-an"),vSrc=$("v-src"),vCm=$("v-cm");
+function route(){
+ const h=location.hash.slice(1),src=h==="sources"||h.startsWith("src-"),cm=h==="community"||h.startsWith("c-");
+ vAn.hidden=src||cm;vSrc.hidden=!src;vCm.hidden=!cm;
+ $("tab-an").setAttribute("aria-current",src||cm?"false":"page");$("tab-cm").setAttribute("aria-current",cm?"page":"false");$("tab-src").setAttribute("aria-current",src?"page":"false");
+ requestAnimationFrame(()=>{
+  let r=h&&$(h);
+  if(h.startsWith("src-")){
+   if(!r){ty="all";sq.value="";drawChips();drawSrc();r=$(h)}
+   document.querySelectorAll("#stbl tr.hl").forEach(x=>x.classList.remove("hl"));
+   if(r){r.classList.add("hl");r.scrollIntoView({block:"center"})}
+  }else if(h.startsWith("o-")){
+   if(!r){$("f").value="";render();r=$(h)}
+   if(r){r.querySelector("details").open=true;r.scrollIntoView({block:"start"})}
+  }else if(/^c-R\d+-/.test(h)){document.querySelectorAll(".cm.hl").forEach(x=>x.classList.remove("hl"));if(r){r.classList.add("hl");r.scrollIntoView({block:"center"})}
+  }else if(h&&!["sources","analysis","community"].includes(h)){if(r)r.scrollIntoView({block:"start"})}
+  else window.scrollTo(0,0);
+ });
+}
+window.addEventListener("hashchange",route);
+document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');if(a&&a.hash===location.hash)route()});
+linkIds(vAn);linked=true;route();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

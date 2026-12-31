@@ -1,0 +1,213 @@
+{
+ "published": "2026-12-31",
+ "sources": [
+  "I-01",
+  "I-02",
+  "I-03",
+  "I-04",
+  "I-05",
+  "I-06",
+  "I-07",
+  "I-08",
+  "I-09",
+  "I-10",
+  "I-11",
+  "I-12",
+  "I-13",
+  "I-14",
+  "I-15",
+  "I-16",
+  "I-17",
+  "I-18",
+  "I-19",
+  "I-20",
+  "I-21",
+  "I-22",
+  "I-23",
+  "I-24",
+  "I-25",
+  "I-26",
+  "I-27",
+  "T-1001",
+  "T-1002",
+  "T-1003",
+  "T-1004",
+  "T-1005",
+  "T-1006",
+  "T-1007",
+  "T-1008",
+  "T-1009",
+  "T-1010",
+  "T-1011",
+  "T-1012",
+  "T-1013",
+  "T-1014",
+  "T-1015",
+  "T-1016",
+  "T-1017",
+  "T-1018",
+  "T-1019",
+  "T-1020",
+  "T-1021",
+  "T-1022",
+  "T-1023",
+  "T-1024",
+  "T-1025",
+  "T-1026",
+  "T-1027",
+  "T-1028",
+  "T-1029",
+  "T-1030",
+  "E-01",
+  "E-02",
+  "E-03",
+  "E-04",
+  "E-05",
+  "E-06",
+  "E-07",
+  "E-08",
+  "E-09",
+  "E-10",
+  "E-11",
+  "E-12",
+  "E-13",
+  "E-14",
+  "E-15",
+  "E-16",
+  "E-17",
+  "E-18",
+  "E-19",
+  "E-20",
+  "E-21",
+  "E-22",
+  "E-23",
+  "E-24",
+  "E-25",
+  "E-26",
+  "E-27",
+  "E-28",
+  "E-29",
+  "E-30",
+  "E-31",
+  "E-32",
+  "E-33",
+  "E-34",
+  "E-35",
+  "E-36",
+  "R-01",
+  "R-02",
+  "R-03"
+ ],
+ "ranking": [
+  {
+   "id": "must-answer",
+   "people": 28,
+   "score": 90
+  },
+  {
+   "id": "waiting-time",
+   "people": 16,
+   "score": 56.6
+  },
+  {
+   "id": "answer-reaches-asker",
+   "people": 19,
+   "score": 34.5
+  },
+  {
+   "id": "right-person",
+   "people": 15,
+   "score": 32.6
+  },
+  {
+   "id": "repeat-questions",
+   "people": 16,
+   "score": 32.1
+  },
+  {
+   "id": "surprise-limits",
+   "people": 7,
+   "score": 26.4
+  },
+  {
+   "id": "back-row",
+   "people": 11,
+   "score": 24.1
+  },
+  {
+   "id": "hidden-questions",
+   "people": 9,
+   "score": 23.1
+  },
+  {
+   "id": "vote-trust",
+   "people": 14,
+   "score": 21.7
+  },
+  {
+   "id": "after-session",
+   "people": 8,
+   "score": 19.3
+  },
+  {
+   "id": "split-votes",
+   "people": 5,
+   "score": 18.5
+  },
+  {
+   "id": "inside-teams",
+   "people": 6,
+   "score": 18.1
+  },
+  {
+   "id": "invoices",
+   "people": 7,
+   "score": 16.4
+  },
+  {
+   "id": "agent-access",
+   "people": 4,
+   "score": 15.1
+  },
+  {
+   "id": "who-has-it",
+   "people": 4,
+   "score": 14.4
+  },
+  {
+   "id": "language",
+   "people": 8,
+   "score": 14.1
+  },
+  {
+   "id": "no-winner",
+   "people": 6,
+   "score": 11
+  },
+  {
+   "id": "real-names",
+   "people": 7,
+   "score": 10.8
+  },
+  {
+   "id": "start-time",
+   "people": 4,
+   "score": 10.7
+  },
+  {
+   "id": "procurement",
+   "people": 7,
+   "score": 9.7
+  },
+  {
+   "id": "who-changed-it",
+   "people": 4,
+   "score": 8.8
+  },
+  {
+   "id": "recurring",
+   "people": 2,
+   "score": 5.8
+  }
+ ]
+}

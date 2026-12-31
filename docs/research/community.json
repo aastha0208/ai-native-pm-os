@@ -1,0 +1,374 @@
+[
+ {
+  "id": "R1",
+  "title": "ran the live Q&A at our members' summit last week on AskMe",
+  "a": "u/Sure_Veterinarian890",
+  "t": "2026-12-14 16:51",
+  "s": 22,
+  "up": 100,
+  "n": 9,
+  "nr": null,
+  "link": "https://www.reddit.com/r/TestProductFeedback/comments/1ykrrxs/ran_the_live_qa_at_our_members_summit_last_week/",
+  "b": [
+   "ran the live Q&A at our members' summit last week on AskMe. about 800 people on their phones, me plus 3 other moderators working the console, AI moderation on. the AI did fine with the junk but the list itself just never stopped moving. the \"new questions\" counter kept jumping and by the time any of us scrolled, the thing we were looking for was gone.",
+   "two things went wrong. our CEO typed his own question from his seat and it sat low in the list for maybe 20 minutes, and a question from one of our sponsors never got seen at all. their rep found me afterwards. not a nice conversation.",
+   "i know Pin exists, but pinning shows it to the whole room as \"Up next\", and putting the sponsor's question in front of 800 people's questions looks exactly like what it is. i dont want a public signal, i just want my 4 mods to not lose track of the ones that matter to us.",
+   "is there a way to mark a question for the mods only that i'm missing? or what do you all do?"
+  ],
+  "c": [
+   {
+    "d": 1,
+    "a": "u/Better_Building_6182",
+    "t": "2026-12-14 16:57",
+    "s": 1,
+    "b": [
+     "[ Removed by Reddit ]"
+    ]
+   },
+   {
+    "d": 1,
+    "a": "u/Better_Building_6182",
+    "t": "2026-12-14 16:57",
+    "s": 2,
+    "b": [
+     "the names thing falls apart if they dont fill in the name box tho. our CEO was just \"Guest\", he didnt bother. i only found out it was him afterwards because he told me. so we were looking for a name that wasnt there"
+    ]
+   },
+   {
+    "d": 1,
+    "a": "u/ComprehensivePlan158",
+    "t": "2026-12-14 17:10",
+    "s": 2,
+    "b": [
+     "we do a few 600-1000 person events a year and the only thing that's ever worked for us is a human routine, not a setting. before doors open we write a short list of names we care about (ceo, board, sponsor reps, the speaker's boss) and one of the 4 mods is the \"vip chaser\". that's their only job. they dont approve anything else, they just watch the list for those names and message the host when one shows up. for us success is \"no vip question missed\", even if we skip a hundred others. low tech but it holds."
+    ]
+   },
+   {
+    "d": 1,
+    "a": "u/ComprehensivePlan158",
+    "t": "2026-12-14 17:10",
+    "s": 1,
+    "b": [
+     "we have a mod group chat called CEO WATCH which says a lot about my life. whoever spots something that smells important pastes the text in there and tags the host. also a second laptop next to the console showing the wall view so we see what the room sees. and its not only vips. last time someone asked if the overflow room stream was down, that needed an answer in a minute not at the end of the session and it was sitting at 2 votes. so for us important = how fast it has to be dealt with."
+    ]
+   },
+   {
+    "d": 1,
+    "a": "u/ComprehensivePlan158",
+    "t": "2026-12-14 17:10",
+    "s": 7,
+    "b": [
+     "not trying to be harsh but isnt this what the Top tab is for? questions people care about go up. if the ceo's question mattered, 800 people would have voted for it. and 4 mods for 800 is 200 people each, a 20 min gap isnt really the tool's fault. fast list is by design, its live q&a."
+    ]
+   },
+   {
+    "d": 1,
+    "a": "u/PawelHuryn",
+    "t": "2026-12-14 17:11",
+    "s": 1,
+    "b": [
+     "are you sure the ceo's one wasnt hidden by the AI? mine hid a totally normal question about parking once and the asker just sees \"Not accepted in this room.\" did you look at the rejected list? maybe it ended up there and thats why nobody saw it"
+    ]
+   },
+   {
+    "d": 1,
+    "a": "u/Better_Building_6182",
+    "t": "2026-12-14 17:11",
+    "s": 2,
+    "b": [
+     "[ Removed by Reddit ]"
+    ]
+   },
+   {
+    "d": 1,
+    "a": "u/Better_Building_6182",
+    "t": "2026-12-14 17:11",
+    "s": 1,
+    "b": [
+     "late to this but same here. 600 people, board dinner type event, our board chair's question got answered about 40 min after he asked and he brought it up at the dinner after. we pinned it in the end and the host said \"sorry, this one is from our board\" on the mic, awkward for everyone. what id love to be able to say is \"every board question answered before the end\" and right now i cant even tell if we hit it. also heard the votes can be gamed with a private window so i dont fully trust the top either"
+    ]
+   },
+   {
+    "d": 1,
+    "a": "u/Better_Building_6182",
+    "t": "2026-12-14 17:11",
+    "s": 2,
+    "b": [
+     "unrelated but how big can you get the QR on the projector view? in our hall nobody past row 10 could scan it, we ended up reading the code out loud like its 2009"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "R2",
+  "title": "70% of our live questions are \"where's the recording\", can AskMe answer those from our own docs?",
+  "a": "u/Better_Building_6182",
+  "t": "2026-12-14 16:52",
+  "s": 12,
+  "up": 100,
+  "n": 14,
+  "nr": null,
+  "link": "https://www.reddit.com/r/TestProductFeedback/comments/1ykrsv3/70_of_our_live_questions_are_wheres_the_recording/",
+  "b": [
+   "we run a 6 week cohort program, around 300 people per cohort, live Q&A every Thursday on AskMe (Premium, AI moderation on). the tool itself is fine. but honestly 70% of the questions are the same logistics ones: where's the recording, did the deadline move, which slide was that. every answer is in our handbook and slides. mentors burn the first 20 minutes of each call on them and the real questions sit further down.",
+   "two wishes. 1) answer the logistics ones automatically from the handbook and slide files we upload, so mentors only see the real questions. 2) when 100+ questions pile up we sort them by topic by hand in a spreadsheet so each mentor gets their own, and i honestly dont know which topics to use in the first place. would be great if topics were suggested automatically, or there was at least a standard set.",
+   "anyone solving this?"
+  ],
+  "c": [
+   {
+    "d": 1,
+    "a": "u/Sure_Veterinarian890",
+    "t": "2026-12-14 16:58",
+    "s": 2,
+    "b": [
+     "this. ive modded 6 of these and what i measure is minutes from question to answer for the people who matter to the room. notifying askers sounds nice but id rather first not lose the director's question. we screenshot the Waiting list and mark it up with a highlighter, im not joking"
+    ]
+   },
+   {
+    "d": 1,
+    "a": "u/Sure_Veterinarian890",
+    "t": "2026-12-14 16:59",
+    "s": 1,
+    "b": [
+     "are you sure yours wasnt hidden? the AI moderation hid a completely harmless question of mine (\"is the new policy retroactive?\") and all i saw was \"Not accepted in this room.\" under it. if you dont see that message maybe it was just sitting waiting for approval, who knows"
+    ]
+   },
+   {
+    "d": 1,
+    "a": "u/Sure_Veterinarian890",
+    "t": "2026-12-14 16:59",
+    "s": 2,
+    "b": [
+     "offtopic but they ran a quiz at the end of ours and there was no leaderboard?? people were shouting their scores at each other across the room. can we get a leaderboard pls"
+    ]
+   },
+   {
+    "d": 1,
+    "a": "u/ComprehensivePlan158",
+    "t": "2026-12-14 16:59",
+    "s": 1,
+    "b": [
+     "[ Removed by Reddit ]"
+    ]
+   },
+   {
+    "d": 1,
+    "a": "u/ComprehensivePlan158",
+    "t": "2026-12-14 16:59",
+    "s": 1,
+    "b": [
+     "our moderator keeps a post-it with CEO / HR / LEGAL on it and just stares at the screen like a hawk. peak technology. your question probably got answered the way all-hands questions get answered, with a four minute story about values"
+    ]
+   },
+   {
+    "d": 1,
+    "a": "u/Sure_Veterinarian890",
+    "t": "2026-12-14 17:01",
+    "s": 1,
+    "b": [
+     "we run a 6 week cohort program, around 300 people per cohort, live Q&A every Thursday on AskMe (Premium, AI moderation on). the tool itself is fine. but honestly 70% of the questions are the same logistics ones: where's the recording, did the deadline move, which slide was that. every answer is in our handbook and slides. mentors burn the first 20 minutes of each call on them and the real questions sit further down.",
+     "two wishes. 1) answer the logistics ones automatically from the handbook and slide files we upload, so mentors only see the real questions. 2) when 100+ questions pile up we sort them by topic by hand in a spreadsheet so each mentor gets their own, and i honestly dont know which topics to use in the first place. would be great if topics were suggested automatically, or there was at least a standard set.",
+     "anyone solving this?"
+    ]
+   },
+   {
+    "d": 1,
+    "a": "u/Sure_Veterinarian890",
+    "t": "2026-12-14 17:01",
+    "s": 1,
+    "b": [
+     "no auto answers here, but a pinned message in the call chat with the handbook link plus a \"top 10 logistics answers\" doc cut our repeats by about half. people still ask, but you can just paste the link."
+    ]
+   },
+   {
+    "d": 1,
+    "a": "u/Sure_Veterinarian890",
+    "t": "2026-12-14 17:02",
+    "s": 1,
+    "b": [
+     "70% logistics, 30% \"will this be on the exam\". the actual topics are two: when, and whether. and the one that actually matters is always at the bottom with 1 vote."
+    ]
+   },
+   {
+    "d": 1,
+    "a": "u/Sure_Veterinarian890",
+    "t": "2026-12-14 17:02",
+    "s": 1,
+    "b": [
+     "fwiw the AI hid a harmless question of ours once (\"how do we kill a feature without killing team morale\") and the asker just saw \"Not accepted in this room.\" found it in the Rejected list afterwards. so i would not trust it to answer for me either. for topics we put a hashtag in the question text and sort in a sheet, ugly but works."
+    ]
+   },
+   {
+    "d": 1,
+    "a": "u/Sure_Veterinarian890",
+    "t": "2026-12-14 17:03",
+    "s": 8,
+    "b": [
+     "hard no on a bot answering in a live room. one wrong deadline and you have 300 annoyed students quoting it back to you. as a draft that a mentor approves with one click? fine. posting by itself? no."
+    ]
+   },
+   {
+    "d": 2,
+    "a": "u/ComprehensivePlan158",
+    "t": "2026-12-14 17:03",
+    "s": 2,
+    "b": [
+     "drafts a mentor approves would honestly be enough for me. the typing is the waste, not the deciding."
+    ]
+   },
+   {
+    "d": 1,
+    "a": "u/ComprehensivePlan158",
+    "t": "2026-12-14 17:04",
+    "s": 2,
+    "b": [
+     "isnt that what the \"Waiting for you\" and \"Rejected by AI\" lists are for? i use those to sort our stuff."
+    ]
+   },
+   {
+    "d": 2,
+    "a": "u/PawelHuryn",
+    "t": "2026-12-14 17:04",
+    "s": 4,
+    "b": [
+     "those are about moderation, is it allowed or not. not about what the question is about. i mean pricing vs schedule vs content."
+    ]
+   },
+   {
+    "d": 3,
+    "a": "u/ComprehensivePlan158",
+    "t": "2026-12-14 17:04",
+    "s": 1,
+    "b": [
+     "ah ok my bad, i assumed that was the sorting. so nothing like tags then?"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "R3",
+  "title": "no time on any question, and no way to know if mine got answered (all-hands, ~400 people)",
+  "a": "u/ComprehensivePlan158",
+  "t": "2026-12-14 16:53",
+  "s": 8,
+  "up": 91,
+  "n": 12,
+  "nr": 13,
+  "link": "https://www.reddit.com/r/TestProductFeedback/comments/1ykrtr7/no_time_on_any_question_and_no_way_to_know_if/",
+  "b": [
+   "we had our company all-hands yesterday and they used AskMe for the questions. i scanned the QR, put in a question about the reorg right at the start. then i spent the next hour on my phone trying to work out whats going on. theres no time on any question, so i cant tell if the one at the top was asked 2 minutes ago or an hour ago, or before i even joined. and i cant find out if mine was answered unless i keep flipping to the Answered tab and reading everything. nobody tells you.",
+   "id be happy to sign in or leave an email so i get pinged when its answered, but the whole reason i use it is that the organizers (HR, basically) dont see who i am. if they could see my email that defeats the point.",
+   "is there something im missing? or is it just how it works?"
+  ],
+  "c": [
+   {
+    "d": 1,
+    "a": "u/Better_Building_6182",
+    "t": "2026-12-14 16:56",
+    "s": 1,
+    "b": [
+     "host / comms lead here (700-ish people usually). honestly i wish i could close the loop with askers too. all i can do is mark it answered and it jumps to the Answered tab, nobody gets pinged. ive thought about asking people to leave an email but then half of them would stop asking, which is exactly your point. so its the mirror of your question: i cant tell people \"this one is answered\" and cant reach them even if i wanted to. side note, i keep a doc where i paste the leadership team's questions as they come in so they never get missed, because the list moves too fast to spot them otherwise. thats me being nervous, not a feature."
+    ]
+   },
+   {
+    "d": 1,
+    "a": "u/Better_Building_6182",
+    "t": "2026-12-14 16:56",
+    "s": 1,
+    "b": [
+     "[ Removed by Reddit ]"
+    ]
+   },
+   {
+    "d": 1,
+    "a": "u/Sure_Veterinarian890",
+    "t": "2026-12-14 16:58",
+    "s": 1,
+    "b": [
+     "[ Removed by Reddit ]"
+    ]
+   },
+   {
+    "d": 1,
+    "a": "u/Sure_Veterinarian890",
+    "t": "2026-12-14 16:58",
+    "s": 1,
+    "b": [
+     "[ Removed by Reddit ]"
+    ]
+   },
+   {
+    "d": 1,
+    "a": "u/Better_Building_6182",
+    "t": "2026-12-14 17:06",
+    "s": 1,
+    "b": [
+     "[ Removed by Reddit ]"
+    ]
+   },
+   {
+    "d": 1,
+    "a": "u/Better_Building_6182",
+    "t": "2026-12-14 17:06",
+    "s": 1,
+    "b": [
+     "[ Removed by Reddit ]"
+    ]
+   },
+   {
+    "d": 2,
+    "a": "u/Sure_Veterinarian890",
+    "t": "2026-12-14 17:07",
+    "s": 1,
+    "b": [
+     "same here, asked at the start of a webinar and had no clue whether it got answered, so i asked again in the chat. so now the host has it twice. didnt even know which tab to check"
+    ]
+   },
+   {
+    "d": 1,
+    "a": "u/Better_Building_6182",
+    "t": "2026-12-14 17:19",
+    "s": 1,
+    "b": [
+     "[ Removed by Reddit ]"
+    ]
+   },
+   {
+    "d": 1,
+    "a": "u/Better_Building_6182",
+    "t": "2026-12-14 17:19",
+    "s": 1,
+    "b": [
+     "different angle from the host chair. i had 500 people and about 90 questions come in during an hour, and my trouble wasnt telling anyone anything, it was finding the 5 i HAD to answer (our regional director, a customer who was upset, a few people i know). we had a second person with a notes doc doing exactly that and still missed one. i also cant tell which questions are old without scrolling back. so yeah i get your side, but from where i sit the list is a firehose."
+    ]
+   },
+   {
+    "d": 1,
+    "a": "u/Sure_Veterinarian890",
+    "t": "2026-12-14 17:19",
+    "s": 9,
+    "b": [
+     "different angle from the host chair. i had 500 people and about 90 questions come in during an hour, and my trouble wasnt telling anyone anything, it was finding the 5 i HAD to answer (our regional director, a customer who was upset, a few people i know). we had a second person with a notes doc doing exactly that and still missed one. i also cant tell which questions are old without scrolling back. so yeah i get your side, but from where i sit the list is a firehose."
+    ]
+   },
+   {
+    "d": 1,
+    "a": "u/Sure_Veterinarian890",
+    "t": "2026-12-14 17:20",
+    "s": 1,
+    "b": [
+     "are you sure yours wasnt hidden? the AI moderation hid a completely harmless question of mine (\"is the new policy retroactive?\") and all i saw was \"Not accepted in this room.\" under it. if you dont see that message maybe it was just sitting waiting for approval, who knows"
+    ]
+   },
+   {
+    "d": 1,
+    "a": "u/Sure_Veterinarian890",
+    "t": "2026-12-14 17:20",
+    "s": 1,
+    "b": [
+     "our moderator keeps a post-it with CEO / HR / LEGAL on it and just stares at the screen like a hawk. peak technology. your question probably got answered the way all-hands questions get answered, with a four minute story about values"
+    ]
+   }
+  ]
+ }
+]

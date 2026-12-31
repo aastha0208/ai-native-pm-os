@@ -12,6 +12,7 @@ Start with [architecture.md](architecture.md) for how the parts fit, or with [pr
 | What does a host, a member of the audience or a moderator actually do, screen by screen? | [product/journeys.md](product/journeys.md) |
 | What are the ways in (console, room page, projector, Zoom, Meet, Slides, ChatGPT, MCP, API)? | [product/surfaces.md](product/surfaces.md) |
 | What does a word mean (room, workspace, kept, anonymous room, scope…)? | [product/glossary.md](product/glossary.md) |
+| What do customers struggle with, and what matters most? | [research/](research/README.md) (problems, sources, [analysis](research/analysis.md), [competitors](research/competitors.md)) |
 | How do users behave? | [product/analytics/](product/analytics/clarity-2026-12-15.md) (dated snapshots) |
 | How do the parts fit, what are the trust boundaries, and what are the known risks? | [architecture.md](architecture.md) |
 | Who may do what, and which line refuses them? | [permissions.md](permissions.md) |
@@ -28,6 +29,7 @@ Start with [architecture.md](architecture.md) for how the parts fit, or with [pr
 - **System docs** (this folder) follow the table in [AGENTS.md § Documentation](../AGENTS.md#documentation): one topic per file, written for engineers and PMs alike.
 - **Product docs** ([product/](product/)) describe the product from the user's side. They link down into the system docs and the code.
 - **Analytics snapshots** ([product/analytics/](product/analytics/)) are dated, because behaviour changes. Add a new file per snapshot; don't overwrite the old one.
+- **Customer research** ([research/](research/README.md)) has one file per problem and per source. The customer problems page is built from it with the `refresh-customer-problems` skill.
 - Every doc ends with **Open questions**: what the code doesn't answer. That's the place to start when talking to the owner.
 
 ## The product primer
