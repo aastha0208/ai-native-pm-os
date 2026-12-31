@@ -17,7 +17,7 @@ description: Refresh the "AskOne customer problems" artifact from the research f
 | Emails | Google Drive folder `1I7FUTTXOsn0_fioSMD2y6IvxC1nSSc19` ("Emails") | Aastha hasn't named an inbox. Don't read Gmail for this |
 | Support tickets | Google Drive folder `13LNqZifvpP8OVC3FornXtMLn_NTOQ-3l` ("Support") | |
 | Anything Aastha adds | Google Drive folder `1PBjR5fpLauuJ1eYlyrPCIKkR7z9ErHvN` ("AskOne customer research"), in Aastha's own Drive | Any kind of source, as a file or a Google Doc, subfolders included: tell the type from the content. One file can hold several sources; give each its own ID. If the ID in a file's name is taken, use the next free one. A Reddit export here counts as a file from Aastha |
-| Reddit | The course's `reddit_export.md`, already added (`2026-12-29`) as `R-01` to `R-03` | Skip it, and say so in the summary: Reddit reportedly takes no new API requests. New threads come only as a file or text from Aastha |
+| Reddit | The course's `reddit_export.md`, already added (`2026-12-29`) as `R-01` to `R-03` | Skip it, and say so in the summary: Reddit reportedly takes no new API requests. New threads come only as a file or text from Aastha; the `search-reddit` skill is parked (`2026-12-31`) |
 | Weekly summary goes to | The Monday run's last message | Aastha chose this over Slack (`2026-12-29`). Never post it anywhere else |
 
 When Aastha names an inbox or a subreddit, change this table: the Monday run reads it.
