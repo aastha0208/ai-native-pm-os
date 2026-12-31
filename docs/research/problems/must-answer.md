@@ -12,7 +12,7 @@ card_quote: "I-08"
 
 ## Persona
 
-Hosts and moderators of large live sessions, mostly 300+ people: all-hands, conferences, customer webinars, lectures
+Hosts and moderators of large live sessions, mostly 300+ people: all-hands, conferences, association meetings, customer webinars, lectures
 
 ## Problem or opportunity
 
@@ -22,10 +22,13 @@ Some questions matter because of who asked or what is at stake: a sponsor, a key
 
 Two audience members see the other side of it: moderators seem to read only from the top ([I-06](../sources/I-06.md), [I-26](../sources/I-26.md)). They are not counted here.
 
+Watching for names has a limit: people who matter often appear as “Guest” ([R-02](../sources/R-02.md), [T-1010](../sources/T-1010.md)).
+
 ## Current solutions and alternatives
 
 - Spreadsheet or Word list of must-answer questions
 - Screenshots and messages in WhatsApp, Slack or Teams
+- One moderator whose only job is to watch for important names
 - Paper notebook, sticky notes, calls and earpieces
 - Pinning, then apologising for the public “Up next”
 - Slido and Vevox: labels on questions; Slido’s stay private to hosts by default

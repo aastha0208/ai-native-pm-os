@@ -16,7 +16,7 @@ Educators, trainers, HR and webinar teams who run sessions repeatedly
 
 ## Problem or opportunity
 
-“Where is the recording?”, “When is the bonus paid?”, “What is the Wi-Fi password?” By several hosts’ own count these are 40–60% of what comes in. The answers exist, but someone types them again each time while real questions wait.
+“Where is the recording?”, “When is the bonus paid?”, “What is the Wi-Fi password?” By several hosts’ own count these are 40–70% of what comes in. The answers exist, but someone types them again each time while real questions wait.
 
 ## Note
 
@@ -26,6 +26,7 @@ Warnings to respect in any solution: a wrong answer about a bonus or deadline wo
 
 - Copying answers from a document or phone note as comments
 - Rejecting them one by one
+- A pinned handbook link and a “top 10” document, which cut repeats by about half for one moderator ([R-01](../sources/R-01.md))
 - Writing an FAQ by hand after the session
 
 ## Why these scores

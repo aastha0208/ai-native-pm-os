@@ -169,8 +169,10 @@ const RD = JSON.parse(read("community.json"));
 const OPPS = P.map(({ raw, ...p }) => p);
 const SRC = all.map((s) => ({ id: s.id, ty: s.type, who: s.who, role: s.role, when: s.date, u: s.original, file: s.file || "Original", subj: s.subject, info: s.info ?? "", ...(s.not_scored ? { log: s.not_scored } : {}) }));
 let page = readFileSync(join(HERE, "template.html"), "utf8").replace(/\r\n/g, "\n");
-page = page.replace(/\{\{(title|html|parts|columns):([\w-]+)\}\}/g, (m, k, n) => {
+const grid = (name) => { const [head, ...rows] = table(name).map((r) => r.map((c) => inline(fill(c)))); return `<table class="stack"><thead><tr>${head.map((c) => `<th>${c}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table>`; };
+page = page.replace(/\{\{(title|html|parts|columns|table):([\w-]+)\}\}/g, (m, k, n) => {
   if (k === "title") return inline(fill(TEXT[n]?.title ?? ""));
+  if (k === "table") return grid(n);
   const s = split(n);
   return k === "html" ? html(s.intro).replace(/^<p>/, n === "headline" ? '<p class="lede">' : "<p>") : k === "parts" ? s.parts.join("\n") : s.parts.map((p) => `<div>${p}</div>`).join("\n");
 }).replace("{{figures}}", () => bullets(fill(TEXT.figures.body)).map((l) => { const m = l.match(/^\*\*(.+?)\*\* (.*)$/); return `<div><dt>${m[1]}</dt><dd>${esc(m[2])}</dd></div>`; }).join("\n   "));

@@ -20,6 +20,8 @@ The AI filter sometimes hides an innocent question. The asker sees only “Not a
 
 ## Note
 
+The “kill a feature” question appears in both [E-35](../sources/E-35.md) and [R-01](../sources/R-01.md). It is one incident and counts once, for E-35. R-01 counts for a different hidden question.
+
 Counter-evidence: the filter is praised in [I-22](../sources/I-22.md), [E-21](../sources/E-21.md) and [E-27](../sources/E-27.md).
 
 ## Current solutions and alternatives
@@ -45,4 +47,4 @@ Counter-evidence: the filter is praised in [I-22](../sources/I-22.md), [E-21](..
 - [I-27](../sources/I-27.md): “The auntie was upset.”
 - [T-1003](../sources/T-1003.md): “nothing wrong with it”
 - [E-35](../sources/E-35.md): “by then the speaker had moved on”
-- [R-01](../sources/R-01.md): “the AI hid a harmless question of ours once”
+- [R-01](../sources/R-01.md): “the AI moderation hid a completely harmless question of mine”

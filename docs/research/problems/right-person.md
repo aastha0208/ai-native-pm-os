@@ -22,6 +22,7 @@ With several experts answering, someone has to work out who should take each que
 
 - Colour-coded spreadsheets by department or panelist
 - One chat per topic
+- A hashtag in the question text, then sorting in a sheet
 - Sorting an export by hand, about an hour each time
 - Slido and Vevox: labels the host has to create
 - Slido: can also cluster similar questions into topics

@@ -47,25 +47,67 @@ Each trial moved importance and satisfaction increase by up to 0.15 and every ot
 - **Two spam messages** ([T-1024](sources/T-1024.md), [E-22](sources/E-22.md)).
 - **Venue Wi-Fi, Zoom freezes and how to cancel.** These aren't AskOne problems, or they are simple questions.
 
-## Reddit: Reddit backs the top five and adds no new problems
+## Reddit: Reddit backs the top five and adds no new problem
 
-I added three Reddit threads after the first ranking. Read them on the [Community](#community) tab.
+I compared each finding from three Reddit threads with the interviews, tickets and emails. Reddit adds detail and some useful doubt, but it doesn't change the order. The threads are on the [Community](#community) tab.
 
-### What changes in the ranking
+### What it does to the priorities
 
-- **The top five keep their order.** Must-answer questions go from 25 to 28 people and stay far ahead.
-- **More people describe four of the others.** Waiting time goes from 14 to 16, answers reaching the asker from 16 to 19, the right person from 13 to 15 and repeated questions from 13 to 16.
-- **One low problem moves up.** Quizzes without a winner go from #21 to #{{rank:no-winner}}, because one comment lifts it over the six-person line for confidence. Don't read much into it.
+- **Same top five, same order.** Without Reddit, the five score 90.0, 56.1, 33.6, 32.2 and 31.1, and the sixth 27.2 (checked on 31 December 2026).
+- **More people behind each.** Reddit adds three people each to problems {{rank:must-answer}}, {{rank:answer-reaches-asker}} and {{rank:repeat-questions}}, and two each to {{rank:waiting-time}} and {{rank:right-person}}.
+- **One low problem leans on it.** Quizzes without a winner are #{{rank:no-winner}} with Reddit and #21 without, because of one comment.
 
-### What Reddit adds
+### What I counted once
 
-- **“Important” also means urgent.** It isn't only who asks: a question about a broken video stream needed an answer within a minute and had two votes ([R-03](sources/R-03.md)).
-- **A disagreement.** One comment, with a score of 7, says votes should decide and the tool isn't at fault ([R-03](sources/R-03.md)).
-- **Drafts, not automatic answers.** The top comment on repeated questions refuses a bot that answers by itself but accepts a draft a mentor approves ([R-01](sources/R-01.md)).
+- **One hidden question, two sources.** The “kill a feature” question is in [E-35](sources/E-35.md) and [R-01](sources/R-01.md). It now counts once. R-01 still counts for another hidden question; if both sources are the same person, that problem has 8 people instead of 9 and keeps its place.
+- **One account, one person.** The three accounts each speak as several different people, and four texts appear twice, word for word.
+- **Similar, but kept apart.** Two board chairs' stories ([R-02](sources/R-02.md), [T-1013](sources/T-1013.md)) and two six-week courses ([R-02](sources/R-02.md), [T-1016](sources/T-1016.md)) differ in audience size and in what happened. I can't rule out that they overlap.
 
 ### How far to trust it
 
-Three accounts wrote almost everything, and each speaks as several different people. Four texts appear twice, word for word, and Reddit removed 9 of the 35 comments. Each account counts as one person, so Reddit adds detail more than weight.
+Three accounts wrote almost everything within half an hour, and Reddit removed 9 of the 35 comments. Read it as three voices, not a community.
+
+## Findings: Each Reddit finding against the map
+
+| Finding | What it does | Compared with other feedback | Sources |
+|---|---|---|---|
+| A CEO's, a sponsor's and a board chair's questions were missed or answered late | Reinforces #{{rank:must-answer}} | 25 people say the same elsewhere. Pinning is again too public to help | [R-01](sources/R-01.md), [R-02](sources/R-02.md), [R-03](sources/R-03.md) |
+| A question about a broken video stream needed an answer within a minute and had two votes | Reinforces #{{rank:must-answer}} | “Important” also means urgent, as with a customer's outage in [I-13](sources/I-13.md) | [R-03](sources/R-03.md) |
+| Nobody can tell how old a question is | Reinforces #{{rank:waiting-time}} | 14 people elsewhere, from both sides of the room | [R-02](sources/R-02.md), [R-03](sources/R-03.md) |
+| Askers don't learn that they were answered, so one asked again in the chat | Reinforces #{{rank:answer-reaches-asker}} | 16 people elsewhere. New detail: silence creates duplicates | [R-01](sources/R-01.md), [R-02](sources/R-02.md), [R-03](sources/R-03.md) |
+| Teams sort by topic by hand and don't know which topics to use | Reinforces #{{rank:right-person}} | 13 people elsewhere, with the same spreadsheet | [R-01](sources/R-01.md), [R-02](sources/R-02.md) |
+| 70% of one course's questions are logistics | Reinforces #{{rank:repeat-questions}} | Others say 40–60% | [R-02](sources/R-02.md) |
+| Hidden harmless questions, doubtful votes, a code too small to scan, quizzes without a winner | Reinforces #{{rank:hidden-questions}}, #{{rank:vote-trust}}, #{{rank:back-row}} and #{{rank:no-winner}} | One Reddit voice each. The doubt about votes is partly hearsay | [R-01](sources/R-01.md), [R-02](sources/R-02.md) |
+| Votes should decide, and a fast list is by design | Challenges an assumption: some questions should beat the votes | It scored 7, but the same account has a moderator who only watches for VIPs | [R-03](sources/R-03.md) |
+| A person watching for names works better than any setting | Challenges an assumption: hosts need the product to solve this | Others did this and still missed some ([R-02](sources/R-02.md), [I-24](sources/I-24.md)) | [R-03](sources/R-03.md) |
+| The CEO was just “Guest”, so nobody spotted the question | Challenges an assumption: names show who matters | [T-1010](sources/T-1010.md) and [E-03](sources/E-03.md) also can't tell who asked | [R-02](sources/R-02.md) |
+| No bot should answer by itself; a draft someone approves is fine. A pinned document halved the repeats | Challenges an assumption: hosts want automatic answers | Some ask for them ([E-17](sources/E-17.md), [T-1016](sources/T-1016.md)); several fear a wrong one | [R-01](sources/R-01.md), [R-03](sources/R-03.md) |
+| Asking for an email would stop half the askers | Challenges an assumption: hosts can simply collect contacts | A host and an asker agree here; [E-30](sources/E-30.md) wants the emails | [R-02](sources/R-02.md), [R-03](sources/R-03.md) |
+| Member events with a board and sponsors, 600–800 people | Suggests an underserved segment: associations | [E-16](sources/E-16.md) and [T-1013](sources/T-1013.md) run the same kind of event and had the same miss. A lead, not proof | [R-01](sources/R-01.md), [R-02](sources/R-02.md) |
+| Someone took the moderation lists for topic sorting | Possible new problem, not added | One person, who accepted the correction. A problem needs two | [R-03](sources/R-03.md) |
+| No competing product is named | No evidence on competitors | The complaints are about workarounds: sheets are “ugly but works”. What the map says about Slido and Teams comes from other sources | [R-01](sources/R-01.md), [R-02](sources/R-02.md), [R-03](sources/R-03.md) |
+
+## Decide: What to find out before building anything
+
+The ranking says where to look next, not what to build. No customer has rated these problems, no engineer has checked the ease scores, and all the sources are simulated.
+
+| Problem | What we don't know | Evidence to get | It would change my mind if |
+|---|---|---|---|
+| #{{rank:must-answer}} Must-answer questions | How often it happens, and whether a person watching is enough | The last three large sessions of 6–8 moderators: which questions had to be answered and which were missed. From usage data, how many rooms have 300+ people and several moderators | Teams with a dedicated watcher miss almost nothing, or such rooms are rare |
+| #{{rank:waiting-time}} Waiting time | Whether seeing the age changes what gets answered | A test of the list with and without times, with moderators and with askers | Moderators choose the same questions, or hosts don't want the room to see long waits |
+| #{{rank:answer-reaches-asker}} Answers reaching the asker | How many anonymous askers want to hear back, and on what terms | Ask at the end of real sessions, stating exactly what the organizer can see | Most askers decline even when they stay anonymous |
+| #{{rank:right-person}} The right person | Whether topics are the real need, or only who should answer | Five real exports, each sorted by two people from the same team | The two people sort them differently, or nobody uses the groups afterwards |
+| #{{rank:repeat-questions}} Repeated questions | How big the share really is, and how much a pinned document already solves | Count the repeats in about ten sessions, half of them with a pinned document | The pinned document removes most of them |
+| Associations as a segment | Whether there are enough of them, and whether they pay | How many current customers are associations, plus five interviews | There are few, or they run one event a year and stay on Free |
+
+### Before choosing between them
+
+- **Ask customers to rate the top seven** for importance and for how well they manage today. Three to five are too close to separate on my scores.
+- **Get an engineer's estimate** for the top five. Ease is a third of the ranking.
+
+### How sure the first place is
+
+Must-answer questions stay first even if solving them helped half as much as I assumed. That makes it the safest one to investigate first, not yet a decision to build.
 
 ## Method: How the scores work
 
