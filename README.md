@@ -1,10 +1,12 @@
 # AI-native PM Operating System
 
-**An AI-native PM Operating System is about building layers of intelligence into your coding agent, one at a time.** It starts with Claude itself: the ground rules for how it works with you. Then you teach it your product, your customers, your market and how people behave, until it can help you decide what to build and learn whether it worked.
+**An AI-native PM Operating System is about building layers of intelligence into your coding agent, one at a time.** It starts with the agent itself: the ground rules for how it works with you. Then you teach it your product, your customers, your market and how people behave, until it can help you decide what to build and learn whether it worked.
 
-Each layer makes the next one smarter. Claude does the reading, sorting and scoring. The PM makes the decisions.
+Each layer makes the next one smarter. The agent does the reading, sorting and scoring. The PM makes the decisions.
 
-*[AskOne](https://askone.org), a live Q&A product, is the case study. The system is the point.
+You don't need to write code. A coding agent is used because it can read files, run checks and keep its work. I built this with [Claude Code](https://claude.com/claude-code). The approach is designed to work with any coding agent that can read files and run commands.
+
+*[AskOne](https://askone.org), a live Q&A product, is the case study. The system is the point.*
 
 ## The intelligence layers
 
@@ -21,7 +23,7 @@ Each layer makes the next one smarter. Claude does the reading, sorting and scor
 
 ```mermaid
 flowchart BT
-  A["1. Claude intelligence: the ground rules"] --> P["2. Product"]
+  A["1. Agent intelligence: the ground rules"] --> P["2. Product"]
   A --> C["3. Customer"]
   A --> M["4. Market"]
   A --> B["5. Behaviour"]
@@ -37,7 +39,7 @@ Solid lines work today. Dotted lines are still to be built.
 
 ### What the PM decides
 
-- **Claude:** what it may never do without asking.
+- **Agent:** what it may never do without asking.
 - **Product:** what the product is for, and what the code can't answer.
 - **Customer:** which sources count, and whether a problem may be merged or removed.
 - **Market:** which segment to compare for, and where to stand out.
@@ -56,12 +58,12 @@ On its own, an AI agent forgets between sessions, sounds sure when it is guessin
 
 ### How it has evolved
 
-On AskOne, product intelligence came first and the ground rules two days later. Start with the rules: everything after them depends on how Claude works with you.
+On AskOne, product intelligence came first and the ground rules two days later. Start with the rules: everything after them depends on how the agent works with you.
 
 | When | What was added |
 |---|---|
 | 15 December 2026 | Product intelligence, and the first usage snapshot |
-| 17 December 2026 | Claude intelligence: operating rules, and tests that check every link and code citation |
+| 17 December 2026 | Agent intelligence: operating rules, and tests that check every link and code citation |
 | 31 December 2026 | Customer, market and decision intelligence, and a skill that refreshes them |
 | 1 January 2027 | A wider competitor comparison |
 | Next | A spec for the top problem, then measuring the result |
@@ -107,6 +109,7 @@ The system is still tied to AskOne, so this takes some manual work today.
 ## Limits and next steps
 
 - **Proven on one product.** A second one is the real test.
+- **Only run with Claude so far.** The live pages, the weekly check and the Google Drive connection use Claude's own features and would need replacing in another agent.
 - **Product details are built into the skills.** They should move into one setup file.
 - **It stops at layer 6.** Nothing has gone from a ranked problem to a spec yet, and behaviour data doesn't feed the ranking.
 - **Reddit search is built but not connected.** It needs Reddit's approval, so threads come in as a file.
