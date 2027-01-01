@@ -14,7 +14,7 @@ You don't need to write code. A coding agent is used because it can read files, 
 |---|---|---|
 | **1. Agent intelligence** | Building PM workspace/memory(Agents.md), connecting apps(Connectors) and creating a playbook(skills). | [Operating rules](AGENTS.md#agency-and-approval-gates), [automatic checks](tests/unit/customer-research.test.ts) |
 | **2. Product intelligence** | Teach agent what the product really does, read from the code, with a source for every claim. Make the agent (Claude/Codex) remember it | [Product docs](docs/README.md), [Product Primer](https://claude.ai/artifact/AunEevBTQk9vMoULWdJfw9) |
-| **3. Customer intelligence** | Build on top of agent and product intelligence: What customers struggle with, in their own words | [22 problems from 96 sources](docs/research/README.md) |
+| **3. Customer intelligence** | Build on top of agent and product intelligence- What customers struggle with, via many voices (interviews, support tickets, emails etc) consolidated into one layer | [22 problems from 96 sources](docs/research/README.md) |
 | **4. Market intelligence** | What else customers could use, and where you can stand out | [Competitor comparison](docs/research/competitors.md) |
 | **5. Behaviour intelligence** | What people actually do in the product | [Usage snapshot](docs/product/analytics/clarity-2026-12-15.md), from simulated data |
 | **6. Decision intelligence** | What matters most, and how sure you can be | [Ranked problems, missing evidence](docs/research/analysis.md) |
