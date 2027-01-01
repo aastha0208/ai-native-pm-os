@@ -2,7 +2,7 @@
 
 A coding agent that knows your product, customers and market, and shows its evidence when it helps you decide what to build.
 
-**An AI-native PM Operating System is about building layers of intelligence into your coding agent, one at a time.** It starts with the agent itself: the ground rules for how it works with you. Then you teach it your product, your customers, your market and how people behave, until it can help you decide what to build and learn whether it worked. Each layer makes the next one smarter. The agent does the reading, sorting and scoring. The PM makes the decisions.
+**An AI-native PM Operating System is about building layers of intelligence into your coding agent, one at a time.** It starts with the agent itself: the ground rules for how it works with you. Then you teach it your product and your customers (what they say, what they do and what else they could use), until it can help you decide what to build and learn whether it worked. Each layer makes the next one smarter. The agent does the reading, sorting and scoring. The PM makes the decisions.
 
 You don't need to write code. A coding agent is used because it can read files, run checks and keep its work. I built this with [Claude Code](https://claude.com/claude-code). The approach is designed to work with any coding agent that can read files and run commands.
 
@@ -12,27 +12,29 @@ You don't need to write code. A coding agent is used because it can read files, 
 
 | Layer | What you build into the agent | On AskOne |
 |---|---|---|
-| **1. Agent intelligence** | Building PM workspace/memory(Agents.md), connecting apps(Connectors) and creating a playbook(skills). | [Operating rules](AGENTS.md#agency-and-approval-gates), [automatic checks](tests/unit/customer-research.test.ts) |
-| **2. Product intelligence** | Teach agent what the product really does, read from the code, with a source for every claim. Make the agent (Claude/Codex) remember it | [Product docs](docs/README.md), [Product Primer](https://claude.ai/artifact/AunEevBTQk9vMoULWdJfw9) |
-| **3. Customer intelligence** | Build on top of agent and product intelligence- What customers struggle with, via many voices (interviews, support tickets, emails etc) consolidated into one layer | [22 problems from 96 sources](docs/research/README.md), [Problem/Opportunity Map](https://claude.ai/artifact/HxoLYofDj4r9Jw9XGrTbmC) |
-| **4. Market intelligence** | What else customers could use, and where you can stand out | [Competitor comparison](docs/research/competitors.md) |
-| **5. Behaviour intelligence** | What people actually do in the product | [Usage snapshot](docs/product/analytics/clarity-2026-12-15.md), from simulated data |
-| **6. Decision intelligence** | What matters most, and how sure you can be | [Ranked problems, missing evidence](docs/research/analysis.md) |
-| **7. Solution intelligence** | What to build, and a spec that traces back to the evidence | Not built yet |
-| **8. Learning intelligence** | Whether it worked, and what to update in the layers below | Not built yet |
+| **1. Agent intelligence** | Building the PM workspace and memory (`AGENTS.md`), connecting apps (connectors) and creating a playbook (skills). | [Operating rules](AGENTS.md#agency-and-approval-gates), [automatic checks](tests/unit/customer-research.test.ts) |
+| **2. Product intelligence** | Teach the agent what the product really does, read from the code, with a source for every claim. Make the agent (Claude/Codex) remember it. | [Product docs](docs/README.md), [Product Primer](https://claude.ai/artifact/AunEevBTQk9vMoULWdJfw9) |
+| **3. Customer intelligence** | Build on agent and product intelligence, bringing three kinds of evidence into one layer:<br>• **What customers say:** their struggles, from interviews, support tickets, emails and Reddit<br>• **What they do:** how they actually use the product<br>• **What else they could use:** competitors and workarounds, and where you can stand out | **Say:** [22 problems from 96 sources](docs/research/README.md), [Problem/Opportunity Map](https://claude.ai/artifact/HxoLYofDj4r9Jw9XGrTbmC)<br>**Do:** [usage snapshot](docs/product/analytics/clarity-2026-12-15.md), from simulated data, not yet used in the ranking<br>**Could use:** [competitor comparison](docs/research/competitors.md) |
+| **4. Decision intelligence** | What matters most, and how sure you can be | [Ranked problems, missing evidence](docs/research/analysis.md) |
+| **5. Solution intelligence** | What to build, and a spec that traces back to the evidence | Not built yet |
+| **6. Learning intelligence** | Whether it worked, and what to update in the layers below | Not built yet |
 
 ```mermaid
 flowchart BT
   A["1. Agent intelligence: the ground rules"] --> P["2. Product"]
-  A --> C["3. Customer"]
-  A --> M["4. Market"]
-  A --> B["5. Behaviour"]
-  P --> D["6. Decision"]
-  C --> D
-  M --> D
-  B -.-> D
-  D -.-> S["7. Solution"]
-  S -.-> L["8. Learning"]
+  subgraph C["3. Customer"]
+    C1["What they say"]
+    C2["What they do"]
+    C3["What else they could use"]
+  end
+  A --> C
+  P --> C
+  P --> D["4. Decision"]
+  C1 --> D
+  C2 -.-> D
+  C3 --> D
+  D -.-> S["5. Solution"]
+  S -.-> L["6. Learning"]
 ```
 
 Solid lines work today. Dotted lines are still to be built.
@@ -41,9 +43,7 @@ Solid lines work today. Dotted lines are still to be built.
 
 - **Agent:** what it may never do without asking.
 - **Product:** what the product is for, and what the code can't answer.
-- **Customer:** which sources count, and whether a problem may be merged or removed.
-- **Market:** which segment to compare for, and where to stand out.
-- **Behaviour:** which findings deserve action.
+- **Customer:** which sources count, whether a problem may be merged or removed, which usage findings deserve action, which segment to compare alternatives for, and where to stand out.
 - **Decision:** whether the scores are right, and what to work on.
 - **Solution:** what gets built.
 - **Learning:** what to keep, change or stop.
@@ -53,8 +53,8 @@ Solid lines work today. Dotted lines are still to be built.
 On its own, an AI agent forgets between sessions, sounds sure when it is guessing, and can act too freely. Here, what it learns stays in files it can read again, claims carry their evidence, and the rules say when to stop and ask. Then one layer sharpens the next:
 
 - **Product → decisions.** How easy a problem is to fix is a rough estimate from reading the code, not a guess from the complaint.
-- **Market → decisions.** When a second look showed that competitors already handled some problems better than first thought, those problems' scores went down.
-- **Customers + behaviour.** Customers ask for AskOne inside Microsoft Teams, and the simulated usage snapshot shows visits arriving from links shared in Teams. Neither settles it alone; together they make it worth sizing.
+- **Competitors → decisions.** When a second look showed that competitors already handled some problems better than first thought, those problems' scores went down.
+- **What customers say + what they do.** Customers ask for AskOne inside Microsoft Teams, and the simulated usage snapshot shows visits arriving from links shared in Teams. Neither settles it alone; together they make it worth sizing.
 
 ## What it's made of
 
@@ -99,7 +99,7 @@ The system is still tied to AskOne, so this takes some manual work today.
 - **Proven on one product.** A second one is the real test.
 - **Only run with Claude so far.** The live pages, the weekly check and the Google Drive connection use Claude's own features and would need replacing in another agent.
 - **Product details are built into the skills.** They should move into one setup file.
-- **It stops at layer 6.** Nothing has gone from a ranked problem to a spec yet, and behaviour data doesn't feed the ranking.
+- **It stops at layer 4.** Nothing has gone from a ranked problem to a spec yet, and usage data doesn't feed the ranking.
 - **Reddit search is built but not connected.** It needs Reddit's approval, so threads come in as a file.
 
 ## The AskOne code
