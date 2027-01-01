@@ -1,32 +1,70 @@
-# AI-native PM OS
+# AI-native PM Operating System
 
-A working system for doing product management with an AI agent. The agent reads, sorts, scores and keeps things up to date. The PM makes the decisions. Every claim traces back to its evidence, and nothing that can't be undone happens without a person's yes.
+**An AI-native PM Operating System is about building layers of intelligence into Claude, one at a time.** It starts with Claude itself: the ground rules for how it works with you. Then you teach it your product, your customers, your market and how people behave, until it can help you decide what to build and learn whether it worked.
 
-It is built by Aastha Singh and shown on a real product as a case study: [AskOne](https://askone.org), a live Q&A tool for talks, webinars and cohort sessions. AskOne is the example, not the point. Its code is here because the system reads it.
+Each layer makes the next one smarter. Claude does the reading, sorting and scoring. The PM makes the decisions.
 
-## Why it exists
+*[AskOne](https://askone.org), a live Q&A product, is the case study. The system is the point. Built by Aastha Singh.*
 
-A PM's knowledge is usually scattered: behaviour in the code, complaints in tickets, reasoning in someone's head. An AI agent can read all of it, but on its own it forgets between sessions, sounds sure when it is guessing, and can act too freely.
+## The intelligence layers
 
-This system answers each of those with something kept in the repository:
+| Layer | What you build into Claude | On AskOne |
+|---|---|---|
+| **1. Claude intelligence** | How it works with you: what it may do alone, what needs your approval, how it reports, and how its work is checked | [Operating rules](AGENTS.md#agency-and-approval-gates), [automatic checks](tests/unit/customer-research.test.ts) |
+| **2. Product intelligence** | What the product really does, read from the code, with a source for every claim | [Product docs](docs/README.md), [Product Primer](https://claude.ai/artifact/AunEevBTQk9vMoULWdJfw9) |
+| **3. Customer intelligence** | What customers struggle with, in their own words | [22 problems from 96 sources](docs/research/README.md) |
+| **4. Market intelligence** | What else customers could use, and where you can stand out | [Competitor comparison](docs/research/competitors.md) |
+| **5. Behaviour intelligence** | What people actually do in the product | [Usage snapshot](docs/product/analytics/clarity-2026-12-15.md) |
+| **6. Decision intelligence** | What matters most, and how sure you can be | [Ranked problems, missing evidence](docs/research/analysis.md) |
+| **7. Solution intelligence** | What to build, and a spec that traces back to the evidence | Not built yet |
+| **8. Learning intelligence** | Whether it worked, and what to update in the layers below | Not built yet |
 
-| Problem | Answer |
+```mermaid
+flowchart BT
+  A["1. Claude intelligence: the ground rules"] --> P["2. Product"]
+  A --> C["3. Customer"]
+  A --> M["4. Market"]
+  A --> B["5. Behaviour"]
+  P --> D["6. Decision"]
+  C --> D
+  M --> D
+  B -.-> D
+  D -.-> S["7. Solution"]
+  S -.-> L["8. Learning"]
+```
+
+Solid lines work today. Dotted lines are still to be built.
+
+### What the PM decides
+
+- **Claude:** what it may never do without asking.
+- **Product:** what the product is for, and what the code can't answer.
+- **Customer:** which sources count, and whether a problem may be merged or removed.
+- **Market:** which segment to compare for, and where to stand out.
+- **Behaviour:** which findings deserve action.
+- **Decision:** whether the scores are right, and what to work on.
+- **Solution:** what gets built.
+- **Learning:** what to keep, change or stop.
+
+### Why layers beat separate prompts
+
+On its own, an AI agent forgets between sessions, sounds sure when it is guessing, and can act too freely. Here, what it learns stays in files it can read again, claims carry their evidence, and the rules say when to stop and ask. Then one layer sharpens the next:
+
+- **Product → decisions.** How easy a problem is to fix is a rough estimate from reading the code, not a guess from the complaint.
+- **Market → decisions.** When a second look showed that competitors already handled some problems better than first thought, those problems' scores went down.
+- **Customers + behaviour.** Customers ask for AskOne inside Microsoft Teams, and the usage snapshot shows visits arriving from links shared in Teams. Neither settles it alone; together they make it worth sizing.
+
+### How it has evolved
+
+On AskOne, product intelligence came first and the ground rules two days later. Start with the rules: everything after them depends on how Claude works with you.
+
+| When | What was added |
 |---|---|
-| It forgets | Product knowledge lives in plain Markdown files that the agent reads and updates |
-| It guesses | Claims cite a file, a line or a customer's exact words; inferences are marked; tests check the quotes and links |
-| It acts too freely | Written rules say what it may do alone and what needs approval |
-| The work goes stale | Skills turn a one-off analysis into something that can be run again |
-
-## How it works
-
-| Stage | What the agent does | What the PM decides | AskOne example | Status |
-|---|---|---|---|---|
-| **1. Understand** the product | Reads the code and writes cited docs | What the product is for, and what the code can't answer | [Product docs](docs/README.md), [Product Primer](https://claude.ai/artifact/AunEevBTQk9vMoULWdJfw9) | Working |
-| **2. Discover** problems | Merges interviews, tickets, emails and posts into problems, with quotes | Which sources count; whether a problem may be merged or removed | [Customer research](docs/research/README.md) | Working |
-| **3. Prioritize** | Scores impact, confidence and ease; compares competitors; tests how firm the order is | Whether the scores are right, and what to work on | [Analysis](docs/research/analysis.md), [Competitors](docs/research/competitors.md) | Working |
-| **4. Stay current** | Adds new sources, re-scores and updates the same page | When to refresh, and what to do when the ranking moves | [Refresh skill](.claude/skills/refresh-problem-map/SKILL.md) | Working |
-| **5. Measure** | Reads usage data and traces findings to the code | Which findings deserve action | [Usage snapshot](docs/product/analytics/clarity-2026-12-15.md) | One snapshot |
-| **6. Specify** a solution | | | | Not built yet |
+| 15 December 2026 | Product intelligence, and the first usage snapshot |
+| 17 December 2026 | Claude intelligence: operating rules, and tests that check every link and code citation |
+| 31 December 2026 | Customer, market and decision intelligence, and a skill that refreshes them |
+| 1 January 2027 | A wider competitor comparison |
+| Next | A spec for the top problem, then measuring the result |
 
 ## What it's made of
 
@@ -60,7 +98,7 @@ The skills are set up for both Claude Code (`.claude/skills/`) and Codex (`.agen
 
 The system is still tied to AskOne, so this takes some manual work today.
 
-1. **Set the rules.** Adapt [AGENTS.md](AGENTS.md): your product overview, and what the agent must ask you about.
+1. **Set the ground rules.** Adapt [AGENTS.md](AGENTS.md): your product overview, and what the agent must ask you about.
 2. **Write the product docs.** Ask the agent to document your product from its code, citing file and line.
 3. **Build the problem map.** Run the [prompts](docs/research/prompts.md) in order on your own interviews, tickets and emails.
 4. **Point the refresh skill at your sources.** Change its source table and page link, and the AskOne wording in its page template.
@@ -70,7 +108,7 @@ The system is still tied to AskOne, so this takes some manual work today.
 
 - **Proven on one product.** A second one is the real test.
 - **Product details are built into the skills.** They should move into one setup file.
-- **It stops at ranked problems.** Next is taking the top problem through to a spec, then measuring the result.
+- **It stops at layer 6.** Nothing has gone from a ranked problem to a spec yet, and behaviour data doesn't feed the ranking.
 - **Reddit search is built but not connected.** It needs Reddit's approval, so threads come in as a file.
 
 ## The AskOne code
