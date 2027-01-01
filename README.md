@@ -14,7 +14,7 @@ You don't need to write code. A coding agent is used because it can read files, 
 |---|---|---|
 | **1. Agent intelligence** | Building the PM workspace and memory (`AGENTS.md`), connecting apps (connectors) and creating a playbook (skills). | [Operating rules](AGENTS.md#agency-and-approval-gates), [automatic checks](tests/unit/customer-research.test.ts) |
 | **2. Product intelligence** | Teach the agent what the product really does, read from the code, with a source for every claim. Make the agent (Claude/Codex) remember it. | [Product docs](docs/README.md), [Product Primer](https://claude.ai/artifact/AunEevBTQk9vMoULWdJfw9) |
-| **3. Customer intelligence** | Build on agent and product intelligence, bringing three kinds of evidence into one layer:<br>• **What customers say:** their struggles, from interviews, support tickets, emails and Reddit<br>• **What they do:** how they actually use the product<br>• **What else they could use:** competitors and workarounds, and where you can stand out | **Say:** [22 problems from 96 sources](docs/research/README.md), [Problem/Opportunity Map](https://claude.ai/artifact/HxoLYofDj4r9Jw9XGrTbmC)<br>**Do:** [usage snapshot](docs/product/analytics/clarity-2026-12-15.md), from simulated data, not yet used in the ranking<br>**Could use:** [competitor comparison](docs/research/competitors.md) |
+| **3. Customer intelligence** | Build on agent and product intelligence, bringing three kinds of evidence into one layer:<br>• **Customer voice (what they say):** their struggles, from interviews, support tickets, emails and Reddit<br>• **Behaviour intelligence (what they do):** how they actually use the product<br>• **Market intelligence (what else they could use):** competitors and workarounds, and where you can stand out | **Voice:** [22 problems from 96 sources](docs/research/README.md), [Problem/Opportunity Map](https://claude.ai/artifact/HxoLYofDj4r9Jw9XGrTbmC)<br>**Behaviour:** [usage snapshot](docs/product/analytics/clarity-2026-12-15.md), from simulated data, not yet used in the ranking<br>**Market:** [competitor comparison](docs/research/competitors.md) |
 | **4. Decision intelligence** | What matters most, and how sure you can be | [Ranked problems, missing evidence](docs/research/analysis.md) |
 | **5. Solution intelligence** | What to build, and a spec that traces back to the evidence | Not built yet |
 | **6. Learning intelligence** | Whether it worked, and what to update in the layers below | Not built yet |
@@ -22,10 +22,10 @@ You don't need to write code. A coding agent is used because it can read files, 
 ```mermaid
 flowchart BT
   A["1. Agent intelligence: the ground rules"] --> P["2. Product"]
-  subgraph C["3. Customer"]
-    C1["What they say"]
-    C2["What they do"]
-    C3["What else they could use"]
+  subgraph C["3. Customer intelligence"]
+    C1["Customer voice:<br/>what they say"]
+    C2["<b>Behaviour intelligence</b>:<br/>what they do"]
+    C3["<b>Market intelligence</b>:<br/>what else they could use"]
   end
   A --> C
   P --> C
@@ -35,6 +35,8 @@ flowchart BT
   C3 --> D
   D -.-> S["5. Solution"]
   S -.-> L["6. Learning"]
+  classDef highlight fill:#FFE08A,stroke:#B7791F,stroke-width:2px,color:#1F2937
+  class C2,C3 highlight
 ```
 
 Solid lines work today. Dotted lines are still to be built.
