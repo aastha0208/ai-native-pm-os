@@ -18,6 +18,7 @@ function markdownUnder(dir: string): string[] {
 }
 
 const SOURCES = [
+  "README.md",
   "AGENTS.md",
   ...markdownUnder("docs"),
   ...markdownUnder("artifacts"),
