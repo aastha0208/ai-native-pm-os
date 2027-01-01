@@ -4,7 +4,7 @@
 
 Each layer makes the next one smarter. Claude does the reading, sorting and scoring. The PM makes the decisions.
 
-*[AskOne](https://askone.org), a live Q&A product, is the case study. The system is the point. Built by Aastha Singh.*
+*[AskOne](https://askone.org), a live Q&A product, is the case study. The system is the point.
 
 ## The intelligence layers
 
