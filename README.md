@@ -1,5 +1,7 @@
 # AI-native PM Operating System
 
+A coding agent that knows your product, customers and market, and shows its evidence when it helps you decide what to build.
+
 **An AI-native PM Operating System is about building layers of intelligence into your coding agent, one at a time.** It starts with the agent itself: the ground rules for how it works with you. Then you teach it your product, your customers, your market and how people behave, until it can help you decide what to build and learn whether it worked.
 
 Each layer makes the next one smarter. The agent does the reading, sorting and scoring. The PM makes the decisions.
@@ -16,7 +18,7 @@ You don't need to write code. A coding agent is used because it can read files, 
 | **2. Product intelligence** | What the product really does, read from the code, with a source for every claim | [Product docs](docs/README.md), [Product Primer](https://claude.ai/artifact/AunEevBTQk9vMoULWdJfw9) |
 | **3. Customer intelligence** | What customers struggle with, in their own words | [22 problems from 96 sources](docs/research/README.md) |
 | **4. Market intelligence** | What else customers could use, and where you can stand out | [Competitor comparison](docs/research/competitors.md) |
-| **5. Behaviour intelligence** | What people actually do in the product | [Usage snapshot](docs/product/analytics/clarity-2026-12-15.md) |
+| **5. Behaviour intelligence** | What people actually do in the product | [Usage snapshot](docs/product/analytics/clarity-2026-12-15.md), from simulated data |
 | **6. Decision intelligence** | What matters most, and how sure you can be | [Ranked problems, missing evidence](docs/research/analysis.md) |
 | **7. Solution intelligence** | What to build, and a spec that traces back to the evidence | Not built yet |
 | **8. Learning intelligence** | Whether it worked, and what to update in the layers below | Not built yet |
@@ -54,7 +56,7 @@ On its own, an AI agent forgets between sessions, sounds sure when it is guessin
 
 - **Product → decisions.** How easy a problem is to fix is a rough estimate from reading the code, not a guess from the complaint.
 - **Market → decisions.** When a second look showed that competitors already handled some problems better than first thought, those problems' scores went down.
-- **Customers + behaviour.** Customers ask for AskOne inside Microsoft Teams, and the usage snapshot shows visits arriving from links shared in Teams. Neither settles it alone; together they make it worth sizing.
+- **Customers + behaviour.** Customers ask for AskOne inside Microsoft Teams, and the simulated usage snapshot shows visits arriving from links shared in Teams. Neither settles it alone; together they make it worth sizing.
 
 ## What it's made of
 
@@ -71,7 +73,7 @@ The skills are set up for both Claude Code (`.claude/skills/`) and Codex (`.agen
 
 ## Case study: AskOne
 
-**Starting point:** a codebase with a one-page product overview, and a pile of customer feedback. The customers are simulated for a course and treated as real.
+**Starting point:** a codebase with a one-page product overview, and a pile of customer feedback. The customers and the usage data are simulated for a course and treated as real.
 
 **What the system produced, as of 1 January 2027:**
 
@@ -80,7 +82,7 @@ The skills are set up for both Claude Code (`.claude/skills/`) and Codex (`.agen
 - 207 customer quotes, each checked against its source
 - A comparison with the competitors and workarounds customers use today
 
-**What it found:** the questions that must be answered get lost in a fast, vote-ranked list. That is the top problem, raised by 28 people. The top two problems held their place in the top five when the scores were varied at random; third to sixth are close, so their order is not worth arguing over.
+**What it found:** the questions that must be answered get lost in a fast, vote-ranked list. That is the top problem, raised by 28 of the simulated customers. The top two problems held their place in the top five when the scores were varied at random; third to sixth are close, so their order is not worth arguing over.
 
 **What it doesn't know** is written down too: the scores are judgment, and no customer has been asked to rate them. See the [open questions](docs/research/README.md#open-questions).
 
