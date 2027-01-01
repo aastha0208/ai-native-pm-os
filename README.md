@@ -56,18 +56,6 @@ On its own, an AI agent forgets between sessions, sounds sure when it is guessin
 - **Market → decisions.** When a second look showed that competitors already handled some problems better than first thought, those problems' scores went down.
 - **Customers + behaviour.** Customers ask for AskOne inside Microsoft Teams, and the usage snapshot shows visits arriving from links shared in Teams. Neither settles it alone; together they make it worth sizing.
 
-### How it has evolved
-
-On AskOne, product intelligence came first and the ground rules two days later. Start with the rules: everything after them depends on how the agent works with you.
-
-| When | What was added |
-|---|---|
-| 15 December 2026 | Product intelligence, and the first usage snapshot |
-| 17 December 2026 | Agent intelligence: operating rules, and tests that check every link and code citation |
-| 31 December 2026 | Customer, market and decision intelligence, and a skill that refreshes them |
-| 1 January 2027 | A wider competitor comparison |
-| Next | A spec for the top problem, then measuring the result |
-
 ## What it's made of
 
 | Part | Job | Where |
