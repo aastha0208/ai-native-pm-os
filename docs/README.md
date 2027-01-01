@@ -29,7 +29,7 @@ Start with [architecture.md](architecture.md) for how the parts fit, or with [pr
 - **System docs** (this folder) follow the table in [AGENTS.md § Documentation](../AGENTS.md#documentation): one topic per file, written for engineers and PMs alike.
 - **Product docs** ([product/](product/)) describe the product from the user's side. They link down into the system docs and the code.
 - **Analytics snapshots** ([product/analytics/](product/analytics/)) are dated, because behaviour changes. Add a new file per snapshot; don't overwrite the old one.
-- **Customer research** ([research/](research/README.md)) has one file per problem and per source. The customer problems page is built from it with the `refresh-problem-map` skill.
+- **Customer research** ([research/](research/README.md)) has one file per problem and per source. The Problem/Opportunity Map is built from it with the `refresh-problem-map` skill.
 - Every doc ends with **Open questions**: what the code doesn't answer. That's the place to start when talking to the owner.
 
 ## The product primer

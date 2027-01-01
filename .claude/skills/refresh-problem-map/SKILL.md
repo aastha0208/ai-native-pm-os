@@ -1,13 +1,13 @@
 ---
 name: refresh-problem-map
-description: Refresh the "AskOne customer problems" artifact from the research files in docs/research/, and republish it at the same URL. Use when asked to refresh, update or republish the customer problems page or the problem map, to add interviews, support tickets, emails or Reddit posts to the research, to re-score or merge problems, or when the weekly research check runs.
+description: Refresh the "AskOne Problem/Opportunity Map" artifact (formerly "AskOne customer problems v2") from the research files in docs/research/, and republish it at the same URL. Use when asked to refresh, update or republish the customer problems page or the problem map, to add interviews, support tickets, emails or Reddit posts to the research, to re-score or merge problems, or when the weekly research check runs.
 ---
 
-# Refresh the customer problems page
+# Refresh the Problem/Opportunity Map
 
 `docs/research/` is the source of truth: one file per problem, one per source, plus `analysis.md` (the words, the method), `competitors.md` (the value curve) and `prompts.md` (the Prompts tab; add to it only when Aastha asks). `build.mjs` in this folder turns them into the page with `template.html`. Never edit the built page, `artifacts/customer-problems/index.html`, by hand.
 
-**The page:** slug `895cae9f-c9ff-4225-96e6-9e8f950f8ccb`, <https://claude.ai/artifact/HxoLYofDj4r9Jw9XGrTbmC>. Always republish this one. An older page titled "Ignore: AskOne customer problems v1" exists: never update, cite or share it.
+**The page:** slug `895cae9f-c9ff-4225-96e6-9e8f950f8ccb`, <https://claude.ai/artifact/HxoLYofDj4r9Jw9XGrTbmC>. Titled "AskOne Problem/Opportunity Map"; it was "AskOne customer problems v2" until `2027-01-01`. Always republish this one. An older page titled "Ignore: AskOne customer problems v1" exists: never update, cite or share it.
 
 ## Where new sources come from
 

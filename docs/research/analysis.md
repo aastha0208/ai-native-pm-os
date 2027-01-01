@@ -5,7 +5,7 @@ analysed: "2026-12-31"
 
 # What the research says
 
-The words around the numbers on the [customer problems page](https://claude.ai/artifact/HxoLYofDj4r9Jw9XGrTbmC). A name in double braces is filled in when the page is built, so counts, ranks and percentages always match the files. The words are written by hand: re-read them whenever the ranking changes.
+The words around the numbers on the [Problem/Opportunity Map](https://claude.ai/artifact/HxoLYofDj4r9Jw9XGrTbmC). A name in double braces is filled in when the page is built, so counts, ranks and percentages always match the files. The words are written by hand: re-read them whenever the ranking changes.
 
 ## Headline: Hosts keep losing the questions that matter most
 

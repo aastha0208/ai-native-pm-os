@@ -1,4 +1,4 @@
-// Builds the "AskOne customer problems" page from docs/research/ and this folder's template.html.
+// Builds the "AskOne Problem/Opportunity Map" page from docs/research/ and this folder's template.html.
 // No dependencies. Usage, from the repository root:
 //   node .claude/skills/refresh-problem-map/build.mjs            sync the links and tables in docs/research, check, write the page
 //   node .claude/skills/refresh-problem-map/build.mjs --check    check only, write nothing (the unit test runs this)

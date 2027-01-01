@@ -1,6 +1,6 @@
 # The prompts behind the page
 
-The [customer problems page](https://claude.ai/artifact/HxoLYofDj4r9Jw9XGrTbmC) shows these on its *Prompts* tab. The steps and layout follow the course map's tab (Aastha, `2027-01-01`). Prompts 1, 2, 3b and 4 are as Aastha typed them; 0 and 3 were never run here and are written for this page. Under each step: what it makes, the prompt, and an optional note. Text in square brackets is a blank to fill in.
+The [Problem/Opportunity Map](https://claude.ai/artifact/HxoLYofDj4r9Jw9XGrTbmC) shows these on its *Prompts* tab. The steps and layout follow the course map's tab (Aastha, `2027-01-01`). Prompts 1, 2, 3b and 4 are as Aastha typed them; 0 and 3 were never run here and are written for this page. Under each step: what it makes, the prompt, and an optional note. Text in square brackets is a blank to fill in.
 
 ## Step 0: Optional: install the product pack
 

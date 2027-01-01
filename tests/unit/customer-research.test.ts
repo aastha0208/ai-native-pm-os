@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 
-/* The customer problems page is built from docs/research/. The build's own check
+/* The Problem/Opportunity Map is built from docs/research/. The build's own check
    confirms that every quote is in its source, every source is used or says why
    not, no email address is left and the links both ways are current. */
 
