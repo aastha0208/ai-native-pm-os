@@ -53,4 +53,4 @@ description: Parked, not connected - for Reddit research, ask Aastha for threads
    - Themes, each with the number of accounts, a short exact quote and a link to it.
    - What disagrees with the theme.
    - What you searched, the dates it covers, and what you couldn't read.
-5. **Link it to the customer problems** in `docs/research/problems/`: which ones it supports, contradicts or doesn't cover. Add nothing there unless Aastha asks. Then follow the `refresh-customer-problems` skill, after telling Aastha that saved posts must be removed again if their authors delete them.
+5. **Link it to the customer problems** in `docs/research/problems/`: which ones it supports, contradicts or doesn't cover. Add nothing there unless Aastha asks. Then follow the `refresh-problem-map` skill, after telling Aastha that saved posts must be removed again if their authors delete them.

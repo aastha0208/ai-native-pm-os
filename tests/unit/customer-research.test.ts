@@ -8,11 +8,11 @@ import { describe, expect, it } from "vitest";
    not, no email address is left and the links both ways are current. */
 
 const ROOT = resolve(__dirname, "../..");
-const SKILL = "skills/refresh-customer-problems/SKILL.md";
+const SKILL = "skills/refresh-problem-map/SKILL.md";
 
 describe("customer research", () => {
   it("passes the build's check", () => {
-    const out = execFileSync(process.execPath, [join(ROOT, ".claude/skills/refresh-customer-problems/build.mjs"), "--check"], { encoding: "utf8" });
+    const out = execFileSync(process.execPath, [join(ROOT, ".claude/skills/refresh-problem-map/build.mjs"), "--check"], { encoding: "utf8" });
     expect(out).toMatch(/\d+ quotes checked/);
   });
 

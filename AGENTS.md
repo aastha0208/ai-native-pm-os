@@ -139,7 +139,7 @@ Detailed documentation belongs in `docs/`, one file per topic, each linked from 
 | `docs/contracts/` | The invoice service's API contract |
 | `docs/product/` | The product from the user's side: value proposition, journeys, surfaces, glossary |
 | `docs/product/analytics/` | Dated behaviour-analytics snapshots (Microsoft Clarity) |
-| `docs/research/` | Customer research: one file per problem and per source, the ranking and the competitors. Refreshed with the `refresh-customer-problems` skill |
+| `docs/research/` | Customer research: one file per problem and per source, the ranking and the competitors. Refreshed with the `refresh-problem-map` skill |
 | `docs/TESTS.md` | What the tests cover and which command runs which suite |
 | `docs/BACKLOG.md` | Deferred work, each item with the reason it waits |
 

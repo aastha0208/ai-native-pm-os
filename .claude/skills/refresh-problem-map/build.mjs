@@ -1,8 +1,8 @@
 // Builds the "AskOne customer problems" page from docs/research/ and this folder's template.html.
 // No dependencies. Usage, from the repository root:
-//   node .claude/skills/refresh-customer-problems/build.mjs            sync the links and tables in docs/research, check, write the page
-//   node .claude/skills/refresh-customer-problems/build.mjs --check    check only, write nothing (the unit test runs this)
-//   node .claude/skills/refresh-customer-problems/build.mjs --published record the ranking that is now live, after publishing
+//   node .claude/skills/refresh-problem-map/build.mjs            sync the links and tables in docs/research, check, write the page
+//   node .claude/skills/refresh-problem-map/build.mjs --check    check only, write nothing (the unit test runs this)
+//   node .claude/skills/refresh-problem-map/build.mjs --published record the ranking that is now live, after publishing
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";

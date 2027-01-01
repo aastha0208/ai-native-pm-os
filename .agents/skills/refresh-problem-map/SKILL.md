@@ -1,6 +1,6 @@
 ---
-name: refresh-customer-problems
-description: Refresh the "AskOne customer problems" artifact from the research files in docs/research/, and republish it at the same URL. Use when asked to refresh, update or republish the customer problems page, to add interviews, support tickets, emails or Reddit posts to the research, to re-score or merge problems, or when the weekly research check runs.
+name: refresh-problem-map
+description: Refresh the "AskOne customer problems" artifact from the research files in docs/research/, and republish it at the same URL. Use when asked to refresh, update or republish the customer problems page or the problem map, to add interviews, support tickets, emails or Reddit posts to the research, to re-score or merge problems, or when the weekly research check runs.
 ---
 
 # Refresh the customer problems page
@@ -46,11 +46,11 @@ When Aastha names an inbox or a subreddit, change this table: the Monday run rea
 5. **Set `analysed`** in `analysis.md` to today and run, from the repository root:
 
    ```bash
-   node .claude/skills/refresh-customer-problems/build.mjs
+   node .claude/skills/refresh-problem-map/build.mjs
    ```
 
    It checks quotes, links and headers, rewrites the lists and "Raised in" links, prints what changed since the live page and whether the top 5 did, and writes the page. Fix every error. For each `Check:` line, re-read the words it names: headings and sentences in `analysis.md` and `competitors.md` are written by hand and can stop being true when the ranking moves.
 6. **Test:** `npx vitest run tests/unit/docs-links.test.ts tests/unit/customer-research.test.ts`. If `template.html` changed, or a new kind of source appeared, also open the page in the browser pane at 375 px and 1280 px: no sideways scrolling, no console errors, and search, filter, sort and ID links work.
 7. **Republish at the same URL.** `get_artifact` on the slug for the live version and read mode, then `publish_files` with that `slug`, `base_version` and the built `index.html`; pass `shared_live` when the read mode isn't `owner`, and `artifact_title` when it is `public`. Never leave out the slug: that would create a new artifact. If the version conflicts, someone changed the page: read what changed before trying again. If nothing changed, don't republish.
-8. **Record it,** only after the publish worked: `node .claude/skills/refresh-customer-problems/build.mjs --published`. The next refresh compares with this.
+8. **Record it,** only after the publish worked: `node .claude/skills/refresh-problem-map/build.mjs --published`. The next refresh compares with this.
 9. **Report** in a few lines: which sources are new, which problems moved, whether the top 5 changed and why, what waits for Aastha's yes, and what couldn't be read.
