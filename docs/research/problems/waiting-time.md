@@ -2,7 +2,7 @@
 importance: 0.6
 satisfaction_increase: 0.9
 revenue: 2
-competitor_gap: 3
+competitor_gap: 2.5
 confidence: 5
 ease: 5
 card_quote: "T-1028"
@@ -24,11 +24,12 @@ Questions carry no time. The audience can’t tell whether a question is still a
 - Screenshots compared with the Answered tab
 - Sorting by Recent, which gives order but not age
 - Teams: times appear in the report after the meeting
+- Slido, Pigeonhole Live and Mentimeter: can sort oldest first, which also gives order but not age
 
 ## Why these scores
 
 - **Customer value:** Rarely the main complaint, but it affects both sides of the room, and seeing the time would remove it almost completely.
-- **Business impact:** Revenue 2: nobody ties it to a renewal, though it feeds the late answers in problem 1. Gap 3: no source found that Slido, Vevox or Teams shows a question’s age on screen during a session.
+- **Business impact:** Revenue 2: nobody ties it to a renewal, though it feeds the late answers in problem 1. Gap 2.5, lowered from 3: Slido, Pigeonhole Live and Mentimeter can sort oldest first, which helps moderators find the longest wait. No source found that any tool shows a question’s age on screen during a session.
 - **Confidence:** 16 people across all four source types, asking for the same thing in almost the same words; several log times by hand.
 - **Ease:** The time is already stored and already sent to the room page (src/lib/rooms.ts). It just isn’t shown.
 

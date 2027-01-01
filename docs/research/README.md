@@ -16,21 +16,21 @@ The two lists below, and "Raised in" in each source, are written by the skill's 
 | # | Problem | People | Impact | Confidence | Ease | Priority |
 |---|---|---|---|---|---|---|
 | 1 | [The questions that must be answered get lost in a fast, vote-ranked list](problems/must-answer.md) | 28 | 4.50 | 5 | 4 | 90.0 |
-| 2 | [Nobody can tell when a question was asked or how long it has waited](problems/waiting-time.md) | 16 | 2.27 | 5 | 5 | 56.6 |
+| 2 | [Nobody can tell when a question was asked or how long it has waited](problems/waiting-time.md) | 16 | 2.14 | 5 | 5 | 53.5 |
 | 3 | [Answers don’t reach the person who asked, and askers want to stay anonymous](problems/answer-reaches-asker.md) | 19 | 2.88 | 4 | 3 | 34.5 |
 | 4 | [Getting each question to the right person means sorting by hand, and hosts don’t know which topics to use](problems/right-person.md) | 15 | 2.18 | 5 | 3 | 32.6 |
-| 5 | [The same practical questions, already answered elsewhere, eat live time](problems/repeat-questions.md) | 16 | 2.67 | 4 | 3 | 32.1 |
+| 5 | [The same practical questions, already answered elsewhere, eat live time](problems/repeat-questions.md) | 16 | 2.42 | 4 | 3 | 29.1 |
 | 6 | [Hosts find out about plan limits when people are locked out](problems/surprise-limits.md) | 7 | 1.65 | 4 | 4 | 26.4 |
 | 7 | [People far from the screen can’t scan the code or read the wall](problems/back-row.md) | 11 | 1.21 | 4 | 5 | 24.1 |
 | 8 | [Harmless questions are hidden without a reason](problems/hidden-questions.md) | 9 | 1.44 | 4 | 4 | 23.1 |
 | 9 | [Hosts and audiences can’t trust the vote count](problems/vote-trust.md) | 14 | 2.17 | 5 | 2 | 21.7 |
 | 10 | [Turning a finished session into something to send takes manual work](problems/after-session.md) | 8 | 1.61 | 4 | 3 | 19.3 |
-| 11 | [The same question in different words splits the votes](problems/split-votes.md) | 5 | 2.06 | 3 | 3 | 18.5 |
-| 12 | [Companies that live in Microsoft Teams have to leave their meeting](problems/inside-teams.md) | 6 | 2.26 | 4 | 2 | 18.1 |
-| 13 | [Invoices and payment don’t fit local rules](problems/invoices.md) | 7 | 1.37 | 4 | 3 | 16.4 |
-| 14 | [Connecting an AI assistant is confusing: people don’t know what access to give](problems/agent-access.md) | 4 | 1.26 | 3 | 4 | 15.1 |
-| 15 | [Co-moderators can’t see who is handling what](problems/who-has-it.md) | 4 | 1.61 | 3 | 3 | 14.4 |
-| 16 | [An English-only interface leaves out part of the audience](problems/language.md) | 8 | 1.76 | 4 | 2 | 14.1 |
+| 11 | [Companies that live in Microsoft Teams have to leave their meeting](problems/inside-teams.md) | 6 | 2.26 | 4 | 2 | 18.1 |
+| 12 | [Invoices and payment don’t fit local rules](problems/invoices.md) | 7 | 1.37 | 4 | 3 | 16.4 |
+| 13 | [The same question in different words splits the votes](problems/split-votes.md) | 5 | 1.68 | 3 | 3 | 15.2 |
+| 14 | [Co-moderators can’t see who is handling what](problems/who-has-it.md) | 4 | 1.61 | 3 | 3 | 14.4 |
+| 15 | [Connecting an AI assistant is confusing: people don’t know what access to give](problems/agent-access.md) | 4 | 1.01 | 3 | 4 | 12.1 |
+| 16 | [An English-only interface leaves out part of the audience](problems/language.md) | 8 | 1.51 | 4 | 2 | 12.1 |
 | 17 | [Quizzes end without a winner](problems/no-winner.md) | 6 | 0.92 | 4 | 3 | 11.0 |
 | 18 | [Real names are refused, and one joke blocks naming for a day](problems/real-names.md) | 7 | 0.67 | 4 | 4 | 10.8 |
 | 19 | [Rooms don’t open at the time the host set](problems/start-time.md) | 4 | 0.89 | 3 | 4 | 10.7 |

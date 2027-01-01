@@ -2,7 +2,7 @@
 importance: 0.75
 satisfaction_increase: 0.7
 revenue: 2.5
-competitor_gap: 4.5
+competitor_gap: 3
 confidence: 3
 ease: 3
 card_quote: "I-07"
@@ -28,7 +28,7 @@ One concern arrives in several versions, and each gets a few votes. None reaches
 ## Why these scores
 
 - **Customer value:** It defeats the ranking, which is the point of the tool, but fewer people raised it.
-- **Business impact:** Revenue 2.5: no renewal at stake, but it weakens a core promise. Gap 4.5 is probably too high: I scored it before finding that Slido can cluster similar questions into topics. No source found that it combines their votes.
+- **Business impact:** Revenue 2.5: no renewal at stake, but it weakens a core promise. Gap 3, lowered from 4.5: Slido groups similar questions into topics and is trying out a warning to askers. No source found that any tool combines their votes.
 - **Confidence:** Only 5 people, though they span all three source types and describe the same thing.
 - **Ease:** Needs questions to be linked, votes to be combined fairly, and similar wording to be spotted during a live session.
 

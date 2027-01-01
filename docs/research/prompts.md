@@ -1,10 +1,18 @@
 # The prompts behind the page
 
-The [customer problems page](https://claude.ai/artifact/HxoLYofDj4r9Jw9XGrTbmC) shows these on its *Prompts* tab, in this order. Under each step: what it made, the prompt as it was typed, and an optional note. Text in square brackets is a blank to fill in. Questions, button answers and requests to save the work are left out.
+The [customer problems page](https://claude.ai/artifact/HxoLYofDj4r9Jw9XGrTbmC) shows these on its *Prompts* tab. The steps and layout follow the course map's tab (Aastha, `2027-01-01`). Prompts 1, 2, 3b and 4 are as Aastha typed them; 0 and 3 were never run here and are written for this page. Under each step: what it makes, the prompt, and an optional note. Text in square brackets is a blank to fill in.
+
+## Step 0: Optional: install the product pack
+
+Adds the competitor-analysis and value-curve skills to your project, so Claude can pick them up by itself. Not needed: this page was made without it, and Claude read both from GitHub.
+
+### Prompt
+
+Install the skills from phuryn/product-engineering on GitHub for this project only, and keep them up to date.
 
 ## Step 1: Find and rank customer problems
 
-Built the [Analysis](#analysis) and [Sources](#sources) tabs. The blank was the course's Google Drive folder.
+Builds [Analysis](#analysis) and [Sources](#sources).
 
 ### Prompt
 
@@ -23,21 +31,43 @@ Prioritize by Impact × Confidence × Ease and recommend the top 5. For business
 
 Present it as an artifact. I need to check where every finding came from. Shorten customers' surnames to an initial.
 
-## Step 2: Use the course map's layout
+## Step 2: A Reddit skill
 
-Gave the page its tabs, charts and styling, and kept the findings. The Community and Prompts tabs were added later.
+Builds a skill that searches Reddit. Here it is built but has never searched Reddit, which has to approve access first.
 
 ### Prompt
 
-Rebuild my "AskOne customer problems" artifact using this page as the template: https://claude.ai/artifact/8YyQBbtYBmZG5W8aX4Jvqr
+Create a skill for searching Reddit using the Reddit API, so I can research what people say about our product.
 
-It's public. If the artifact tool says "not found", fetch it as a web page.
+### Note
 
-Copy its layout, tabs, styling and interactions. Keep my findings, scores, quotes and source links, and don't carry over its numbers or text. Leave out the Community and Prompts tabs. Publish it as a new artifact.
+**First, get access from Reddit.**
 
-## Step 3: Keep it up to date
+1. Ask Reddit to approve your use of its API, as its [policy](https://support.reddithelp.com/hc/en-us/articles/42728983564564-Responsible-Builder-Policy) requires.
+2. Once approved, create a **script** app at [reddit.com/prefs/apps](https://www.reddit.com/prefs/apps).
+3. Reddit then shows a Client ID and a Secret. Save them in the file Claude names, never in the chat.
 
-Saved the research as files, made the skill that rebuilds this page at the same link, and set up the Monday check.
+No access? Use prompt 3b, which reads the threads from a file.
+
+## Step 3: What Reddit adds (Skipped)
+
+Needs the Reddit skill from prompt 2 to be connected, so it wasn't run here. Prompt 3b did the job instead.
+
+### Prompt
+
+Search Reddit with the skill you made and find what people say about our product in [subreddit]. Add it to the problem map as a new source, and tell me whether it changes the picture.
+
+## Step 3b: Optional: from the export file
+
+Replaces prompt 3 without Reddit, and is the one used here. Get [reddit_export.md](https://drive.google.com/file/d/1mZGXemE0VK4q4UK7U_1lrZLkJ5fyueAO/view) from the course's Google Drive first. It made [What Reddit changes](#reddit) and the [Community](#community) tab.
+
+### Prompt
+
+Analyze reddit_export.md. Add it to the problem map as a new source, and tell me whether it changes the picture.
+
+## Step 4: Keep it up to date
+
+Saves the research as files and makes a skill that rebuilds this page at the same link, then checks for new sources every Monday. Here the check reads Google Drive, and its summary stays in the Monday run instead of Slack.
 
 ### Prompt
 
@@ -46,69 +76,3 @@ Save this research as Markdown in docs/research/: one file per problem and one p
 Then create a skill that refreshes this artifact from those files. Put the artifact's template inside the skill. When I add new sources, the skill should rebuild the page and republish it at the same URL, not as a new artifact.
 
 Then every Monday morning, check for new [interview notes in a folder or connector], [emails in an inbox or connector], [support tickets in a tool or connector] and posts in [subreddit]. Update the research and the artifact, and send me a summary in [Slack channel]: what's new, and whether the top 5 changed. Ask me before deleting a problem or a source.
-
-### Note
-
-**What changed on the way.** The check reads Google Drive folders. Slack was skipped, so the summary stays in the Monday run, and Reddit isn't checked.
-
-## Step 4: Add Reddit from a file
-
-Added three Reddit accounts as sources, and the [Community](#community) tab. The file is the course's export.
-
-### Prompt
-
-Analyze reddit_export.md. Add it to the problem map as a new source, and tell me whether it changes the picture.
-
-## Step 5: Widen the value curve
-
-Added both to the [value curve](#market), with the reasons for choosing each alternative. It also turned up two competitor features the first analysis had missed, so two scores went down.
-
-### Prompt
-
-I want you to add other competitors like Pigeonhole Live, Mentimeter to the Value Curve. Also, tell me what determined these to get added
-
-## Step 6: Test the Monday check
-
-Ran the check early. A second prompt, “test it with a new file”, sent a made-up ticket all the way to the page and back out again.
-
-### Prompt
-
-run the Monday check now to test it
-
-## Step 7: Add a folder for new research
-
-Made a Google Drive folder for new research of any kind, which the Monday check also reads. Name the folder if you run this on its own.
-
-### Prompt
-
-create the folder in my Drive and add it to the check
-
-## Step 8: A Reddit skill (Parked)
-
-Built a skill that searches Reddit, tested only against simulated replies. It has never searched Reddit.
-
-### Prompt
-
-Create a skill for searching Reddit using the Reddit API, so I can research what people say about our product.
-
-### Note
-
-**Reddit has to approve access first.** Its [policy](https://support.reddithelp.com/hc/en-us/articles/42728983564564-Responsible-Builder-Policy) requires that before any use of the API. Prompt 4 works without it.
-
-## Step 9: Compare Reddit with everything else
-
-Added the table under [What Reddit changes](#reddit) and the section on [what to find out before building](#decide), and fixed an incident that was counted twice.
-
-### Prompt
-
-Compare the Reddit research findings with our existing customer feedback and opportunity map. For each finding, determine whether it:
-
-- Reinforces an existing customer problem.
-- Reveals a previously unidentified problem.
-- Challenges an existing assumption.
-- Suggests an underserved customer segment.
-- Provides evidence of dissatisfaction with a competing solution.
-
-Update the opportunity map while preserving source references. Avoid double-counting the same customer experience across multiple sources.
-
-Highlight any changes to our prioritization and explain what additional evidence we would need before making a product decision.

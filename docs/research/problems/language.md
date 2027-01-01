@@ -2,7 +2,7 @@
 importance: 0.6
 satisfaction_increase: 0.9
 revenue: 3
-competitor_gap: 2
+competitor_gap: 1
 confidence: 4
 ease: 2
 card_quote: "I-03"
@@ -23,11 +23,13 @@ People ask in their own language, but the buttons, join screen and surveys are i
 - Hosts explain the screen aloud
 - Running it in English anyway
 - Slido: 40 languages
+- Pigeonhole Live: paid translation of questions, 54 languages
+- Mentimeter: participants choose their own menu language
 
 ## Why these scores
 
 - **Customer value:** It blocks some audiences and slows others.
-- **Business impact:** Revenue 3: works councils ask for it, and one prospect may not adopt. Gap 2: Slido offers 40 languages.
+- **Business impact:** Revenue 3: works councils ask for it, and one prospect may not adopt. Gap 1, lowered from 2: Slido, Pigeonhole Live and Mentimeter all offer other languages, so this only catches up.
 - **Confidence:** 8 people across all three source types, asking for German, Polish, Portuguese or Spanish.
 - **Ease:** All interface text is in English and there is no translation setup, so every screen changes.
 

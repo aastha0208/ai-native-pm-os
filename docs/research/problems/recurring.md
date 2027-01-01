@@ -26,7 +26,7 @@ Each session has a new link, and some people end up in last week’s room.
 ## Why these scores
 
 - **Customer value:** It grows with the number of sessions.
-- **Business impact:** Revenue 1.5: raised by one meetup host on Free and one cohort instructor. Gap 2: not researched for this study.
+- **Business impact:** Revenue 1.5: raised by one meetup host on Free and one cohort instructor. Gap 2: Pigeonhole Live can copy a past session, as AskOne can. No source found for one lasting link.
 - **Confidence:** Only 2 people.
 - **Ease:** Rooms can already be duplicated. One lasting link for a series would be new.
 

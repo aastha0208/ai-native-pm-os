@@ -157,17 +157,20 @@ a.tag:hover{background:var(--hover);color:var(--text)}
 .pmeta h3{font-size:20px;line-height:1.2;display:flex;gap:10px;align-items:baseline;margin:0}
 .pn{flex:none;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--strong);font-weight:600;font-size:15px;transform:translateY(-2px)}
 .pmade{margin:8px 0 0;padding-left:40px}.pmade p{margin:0;font-size:15px;color:var(--mute)}
-.pcopy{margin:12px 0 0 40px;font:500 14px var(--body);color:var(--text);background:var(--panel);border:0;border-radius:8px;padding:0 14px;min-height:44px;cursor:pointer;box-shadow:inset 0 0 0 1px var(--strong)}
+.pcopy{margin:12px 0 0 40px;font:500 14px var(--body);color:var(--text);background:var(--panel2,var(--hover));border:0;border-radius:8px;padding:0 14px;min-height:44px;cursor:pointer;box-shadow:inset 0 0 0 1px var(--line)}
 .pcopy:hover{background:var(--hover)}
 .pwin{max-width:860px;min-width:0}
-.pbox{background:var(--panel);border-radius:20px;padding:22px clamp(16px,2.4vw,26px);box-shadow:inset 0 0 0 1px var(--line)}
-.ptext{font-size:clamp(16px,1.5vw,18px);line-height:1.55;overflow-wrap:anywhere}
+.pbox{display:grid;grid-template-columns:auto minmax(0,1fr) auto;column-gap:clamp(10px,2vw,22px);align-items:end;background:var(--panel);border-radius:26px;padding:22px clamp(14px,2.4vw,26px) 18px;box-shadow:0 0 0 1px var(--line),0 1px 2px rgba(0,0,0,.05),0 10px 30px light-dark(rgba(28,22,38,.08),rgba(0,0,0,.35))}
+.pic{display:flex;gap:clamp(10px,2vw,22px);color:var(--text);opacity:.8;padding-bottom:2px}
+.pmodel{margin:10px 22px 0 0;text-align:right;font-size:15px;max-width:none}
+#p-0{border-top:0;padding-bottom:0}
+.ptext{font-size:clamp(16px,1.6vw,19px);line-height:1.55;overflow-wrap:anywhere}
 .ptext p{margin:0;max-width:none}.ptext p+p,.ptext ul+p{margin-top:.75em}
 .ptext ul{margin:.4em 0 0;padding-left:1.2em}.ptext li+li{margin-top:.15em}
 .ph{color:var(--amberText);background:var(--amberDim);box-shadow:inset 0 0 0 1px var(--amberRing);border-radius:5px;padding:0 3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
-.pskip .pbox{background:none}
+.pskip .pbox{opacity:.62}
 .phint{margin-top:14px;padding:14px 16px;border-radius:10px;background:var(--amberDim);box-shadow:inset 0 0 0 1px var(--amberRing)}
-.phint p{margin:0;max-width:none;font-size:15px}
+.phint p{margin:0;max-width:none;font-size:15px}.phint>p:first-child b{color:var(--amberText)}.phint ol{margin:.5em 0 .4em;padding-left:1.3em;font-size:15px}.phint li+li{margin-top:.25em}
 @media(max-width:760px){.pstep{grid-template-columns:minmax(0,1fr);gap:14px}}
 footer{padding:24px max(5vw,16px) 40px;color:var(--mute);font-size:13px;border-top:1px solid var(--line)}
 footer p{max-width:none;margin:0}
@@ -248,6 +251,12 @@ a.sid{white-space:nowrap}a.sid{white-space:nowrap}</style><script>new MutationOb
 <h3 style="margin-top:26px">{{title:alternatives}}</h3>
 <div class="scroll"><table class="stack" id="comp"></table></div>
 {{html:alternatives}}
+<h3 style="margin-top:26px">{{title:coverage}}</h3>
+{{html:coverage}}
+<div class="scroll">{{table:coverage}}</div>
+<h3 style="margin-top:26px">{{title:differentiate}}</h3>
+{{html:differentiate}}
+<div class="grid2" style="margin-top:18px">{{columns:differentiate}}</div>
 </div></section>
 
 <section class="band" id="all"><div class="in">
@@ -289,24 +298,27 @@ a.sid{white-space:nowrap}a.sid{white-space:nowrap}</style><script>new MutationOb
 <div id="v-pr" hidden>
 <section class="band lead"><div class="wrap"><div class="head">
  <div>
-  <h2>The {{prompts}} prompts that made this page</h2>
-  <p class="lede">Run in order in Claude Code, opened in the AskOne course repository. The first finds and ranks the problems; the others add evidence and keep the page up to date.</p>
-  <p class="call"><b>As they were typed.</b> Small questions, button answers and requests to save the work are left out. <span class="ph">[Highlighted brackets]</span> are blanks: put your own sources there before you run a prompt.</p>
+  <h2>The {{prompts}} prompts that build this problem map</h2>
+  <p class="lede">Run them in order in Claude Code, opened in the AskOne course repository. They find and rank the problems, then keep the research and this page up to date. Prompt 3 is skipped here, because 3b adds the same Reddit threads from a file.</p>
+  <p class="call"><b>Replace the brackets.</b> <span class="ph">[Highlighted text]</span> is a blank for your own folder, inbox or channel. The sources behind this page are simulated, and the prompts ask Claude to treat them as real.</p>
  </div>
  <dl class="figs">
-  <div><dt>{{prompts}}</dt><dd>prompts, {{prompts_parked}} of them for a skill that is parked</dd></div>
+  <div><dt>{{prompts}}</dt><dd>prompts in order; 3 is skipped, 3b replaces it</dd></div>
   <div><dt>2</dt><dd>skills from phuryn/product-engineering, named in prompt 1</dd></div>
-  <div><dt>1</dt><dd>skill that rebuilds this page, from prompt 3</dd></div>
-  <div><dt>Weekly</dt><dd>check for new research, every Monday</dd></div>
+  <div><dt>1</dt><dd>skill for searching Reddit, from prompt 2</dd></div>
+  <div><dt>Weekly</dt><dd>check for new research, from prompt 4</dd></div>
  </dl>
 </div></div></section>
 <section class="band"><div class="wrap">
- <div class="sec-head"><h2>What you need</h2><p>To make a page like this from your own research.</p></div>
+ <div class="sec-head"><h2>What you need</h2><p>Claude does the technical work and asks when it needs you.</p></div>
  <ul class="pneed">
-  <li><b>Claude Code</b>, opened in the repository where the research should live.</li>
+  <li><b>Claude Code</b>, opened in the course repository.</li>
   <li><b>Your sources</b>, in a folder Claude can read or through a connector. This page uses Google Drive.</li>
-  <li><b>Two skills</b>, competitor-analysis and value-curve, from <a href="https://github.com/phuryn/product-engineering">phuryn/product-engineering</a>. Claude reads them from GitHub when a prompt names them.</li>
+  <li><b>Two skills</b> for prompt 1, competitor-analysis and value-curve, from <a href="https://github.com/phuryn/product-engineering">phuryn/product-engineering</a>. Claude can read them straight from GitHub.</li>
+  <li><b>Reddit's approval</b>, only for prompts 2 and 3. Without it, use 3b and the export file.</li>
+  <li><b>Slack, connected to Claude</b>, only if you want prompt 4's weekly summary there.</li>
  </ul>
+{{prompt_setup}}
 </div></section>
 <section class="band"><div class="wrap">
  <div class="sec-head"><h2>The prompts</h2><p>Each one builds on what the earlier ones made.</p></div>

@@ -28,7 +28,7 @@ Work on these five next, in this order. Explore solutions for {{rank:must-answer
 
 Missing security paperwork ([procurement](problems/procurement.md)) and no [Microsoft Teams app](problems/inside-teams.md) rank low because they are hard to fix. But they are behind a blocked renewal ([I-23](sources/I-23.md)), a cancellation ([E-27](sources/E-27.md)) and a stalled rollout to about 2,000 people ([E-25](sources/E-25.md)). This ranking can't settle whether AskOne wants to sell to large companies.
 
-## Firmness: The first two are solid; third to fifth are close
+## Firmness: The first two are solid; third to sixth are close
 
 I changed my scores at random 10,000 times to see which problems stayed in the top five.
 
@@ -36,7 +36,7 @@ I changed my scores at random 10,000 times to see which problems stayed in the t
 
 - **Problems 1 and 2 hold.** They stayed in the top five in {{in_top5:1}}% and {{in_top5:2}}% of trials.
 - **Problems 3, 4 and 5 are close to level.** Their priorities are {{score:answer-reaches-asker}}, {{score:right-person}} and {{score:repeat-questions}}, and they made it in {{in_top5:answer-reaches-asker}}%, {{in_top5:right-person}}% and {{in_top5:repeat-questions}}% of trials. Don't read much into their order.
-- **The sixth could replace one of them.** Surprise plan limits made it in {{in_top5:surprise-limits}}%.
+- **Fifth place is the least certain.** Surprise plan limits are sixth with {{score:surprise-limits}} and made it in {{in_top5:surprise-limits}}%. A newer tool already answers repeated questions, which narrows the lead ([what competitors do](#market)).
 
 Each trial moved importance and satisfaction increase by up to 0.15 and every other score by up to 1 point.
 
@@ -53,7 +53,7 @@ I compared each finding from three Reddit threads with the interviews, tickets a
 
 ### What it does to the priorities
 
-- **Same top five, same order.** Without Reddit, the five score 90.0, 56.1, 33.6, 32.2 and 31.1, and the sixth 27.2 (checked on 31 December 2026).
+- **Same top five, same order.** Without Reddit, the five score 90.0, 53.0, 33.6, 32.2 and 28.1, and the sixth 27.2 (checked on 31 December 2026).
 - **More people behind each.** Reddit adds three people each to problems {{rank:must-answer}}, {{rank:answer-reaches-asker}} and {{rank:repeat-questions}}, and two each to {{rank:waiting-time}} and {{rank:right-person}}.
 - **One low problem leans on it.** Quizzes without a winner are #{{rank:no-winner}} with Reddit and #21 without, because of one comment.
 

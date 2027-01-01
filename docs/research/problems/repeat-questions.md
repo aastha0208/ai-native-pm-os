@@ -2,7 +2,7 @@
 importance: 0.7
 satisfaction_increase: 0.7
 revenue: 3
-competitor_gap: 4
+competitor_gap: 3
 confidence: 4
 ease: 3
 card_quote: "I-09"
@@ -28,11 +28,12 @@ Warnings to respect in any solution: a wrong answer about a bonus or deadline wo
 - Rejecting them one by one
 - A pinned handbook link and a “top 10” document, which cut repeats by about half for one moderator ([R-01](../sources/R-01.md))
 - Writing an FAQ by hand after the session
+- PresEngage: AI answers from the presenter’s own slides and notes, and passes the rest to the presenter
 
 ## Why these scores
 
 - **Customer value:** It costs time in every session and crowds out real questions, but each case is small.
-- **Business impact:** Revenue 3: a repeated cost for Premium teams; no one says they would leave over it. Gap 4: no source found that a competitor answers from the host’s own material.
+- **Business impact:** Revenue 3: a repeated cost for Premium teams; no one says they would leave over it. Gap 3, lowered from 4: PresEngage, a newer tool, answers from the presenter’s own slides and notes. No source found that Slido, Teams, Pigeonhole Live or Mentimeter does.
 - **Confidence:** 16 people across all four source types. One point off because six people warn that a wrong automatic answer would be worse than none.
 - **Ease:** Comments on questions exist, and so does a connection to an AI model for moderation, but there is nowhere to keep reusable answers.
 

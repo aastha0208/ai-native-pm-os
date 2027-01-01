@@ -2,7 +2,7 @@
 importance: 0.4
 satisfaction_increase: 0.7
 revenue: 1.5
-competitor_gap: 3
+competitor_gap: 2
 confidence: 3
 ease: 4
 card_quote: "I-09"
@@ -22,11 +22,12 @@ People give an assistant too much access, or too little and hit an error they do
 
 - Granting everything
 - Deleting the token and giving up
+- Mentimeter: connects to Claude and ChatGPT by signing in
 
 ## Why these scores
 
 - **Customer value:** A small, technical group.
-- **Business impact:** Revenue 1.5: few people. Gap 3: assistant access is something AskOne offers, so it should work well.
+- **Business impact:** Revenue 1.5: few people. Gap 2, lowered from 3: Mentimeter now has its own Claude and ChatGPT connections, so this is no longer something only AskOne offers.
 - **Confidence:** 4 people across all three source types.
 - **Ease:** Mostly clearer wording and error messages.
 
