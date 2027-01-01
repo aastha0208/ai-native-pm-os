@@ -2,9 +2,7 @@
 
 A coding agent that knows your product, customers and market, and shows its evidence when it helps you decide what to build.
 
-**An AI-native PM Operating System is about building layers of intelligence into your coding agent, one at a time.** It starts with the agent itself: the ground rules for how it works with you. Then you teach it your product, your customers, your market and how people behave, until it can help you decide what to build and learn whether it worked.
-
-Each layer makes the next one smarter. The agent does the reading, sorting and scoring. The PM makes the decisions.
+**An AI-native PM Operating System is about building layers of intelligence into your coding agent, one at a time.** It starts with the agent itself: the ground rules for how it works with you. Then you teach it your product, your customers, your market and how people behave, until it can help you decide what to build and learn whether it worked. Each layer makes the next one smarter. The agent does the reading, sorting and scoring. The PM makes the decisions.
 
 You don't need to write code. A coding agent is used because it can read files, run checks and keep its work. I built this with [Claude Code](https://claude.com/claude-code). The approach is designed to work with any coding agent that can read files and run commands.
 
