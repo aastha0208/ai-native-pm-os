@@ -2,33 +2,36 @@
 
 A coding agent that knows your product, customers and market, and shows its evidence when it helps you decide what to build.
 
-**An AI-native PM Operating System is about building layers of intelligence into your coding agent, one at a time.** It starts with the agent itself: the ground rules for how it works with you. Then you teach it your product and your customers (what they say, what they do and what else they could use), until it can help you decide what to build and learn whether it worked. Each layer makes the next one smarter. The agent does the reading, sorting and scoring. The PM makes the decisions.
+**An AI-native PM Operating System is about building layers of intelligence into your coding agent, one at a time.** It starts with the agent itself: the ground rules for how it works with you. Then you teach it your product and your customers: what they say, what they do and what else they could use. Each layer makes the next one smarter. The agent does the reading, sorting and scoring. The PM makes the decisions.
+
+On AskOne, the case study, this system turned 96 simulated sources into 22 ranked problems. The top one: **hosts lose the questions that must be answered.** [See the map](https://claude.ai/artifact/HxoLYofDj4r9Jw9XGrTbmC).
 
 You don't need to write code. A coding agent is used because it can read files, run checks and keep its work. I built this with [Claude Code](https://claude.com/claude-code). The approach is designed to work with any coding agent that can read files and run commands.
 
-*[AskOne](https://askone.org), a live Q&A product, is the case study. The system is the point.*
+*[AskOne](https://askone.org) is a live Q&A product. The system is the point.*
 
 ## The intelligence layers
 
 | Layer | What you build into the agent | On AskOne |
 |---|---|---|
-| **1. Agent intelligence** | Building the PM workspace and memory (`AGENTS.md`), connecting apps (connectors) and creating a playbook (skills). | [Operating rules](AGENTS.md#agency-and-approval-gates), [automatic checks](tests/unit/customer-research.test.ts) |
+| **1. Agent intelligence** | Set the ground rules and memory (`AGENTS.md`), connect your apps (connectors) and create a playbook (skills). | [Operating rules](AGENTS.md#agency-and-approval-gates), [skills](#what-its-made-of), [automatic checks](tests/unit/customer-research.test.ts) |
 | **2. Product intelligence** | Teach the agent what the product really does, read from the code, with a source for every claim. Make the agent (Claude/Codex) remember it. | [Product docs](docs/README.md), [Product Primer](https://claude.ai/artifact/AunEevBTQk9vMoULWdJfw9) |
 | **3. Customer intelligence** | Build on agent and product intelligence, bringing three kinds of evidence into one layer:<br>• **Customer voice (what they say):** their struggles, from interviews, support tickets, emails and Reddit<br>• **Behaviour intelligence (what they do):** how they actually use the product<br>• **Market intelligence (what else they could use):** competitors and workarounds, and where you can stand out | **Voice:** [22 problems from 96 sources](docs/research/README.md), [Problem/Opportunity Map](https://claude.ai/artifact/HxoLYofDj4r9Jw9XGrTbmC)<br>**Behaviour:** [usage snapshot](docs/product/analytics/clarity-2026-12-15.md), from simulated data, not yet used in the ranking<br>**Market:** [competitor comparison](docs/research/competitors.md) |
 | **4. Decision intelligence** | What matters most, and how sure you can be | [Ranked problems, missing evidence](docs/research/analysis.md) |
 | **5. Solution intelligence** | What to build, and a spec that traces back to the evidence | Not built yet |
-| **6. Learning intelligence** | Whether it worked, and what to update in the layers below | Not built yet |
+| **6. Learning intelligence** | Whether it worked, and what to update in the earlier layers | Not built yet |
 
 ```mermaid
-flowchart BT
-  A["1. Agent intelligence: the ground rules"] --> P["2. Product"]
-  subgraph C["3. Customer intelligence"]
-    C1["Customer voice:<br/>what they say"]
-    C2["<b>Behaviour intelligence</b>:<br/>what they do"]
-    C3["<b>Market intelligence</b>:<br/>what else they could use"]
-  end
+%%{init: {"flowchart": {"rankSpacing": 26, "nodeSpacing": 30, "padding": 8}}}%%
+flowchart TB
+  A["1. Agent: the ground rules"] --> P["2. Product"]
   A --> C
   P --> C
+  subgraph C["3. Customer intelligence"]
+    C1["Customer voice:<br/>what they say"]
+    C2["<b>Behaviour:</b><br/>what they do"]
+    C3["<b>Market:</b><br/>what else they could use"]
+  end
   P --> D["4. Decision"]
   C1 --> D
   C2 -.-> D
@@ -39,7 +42,7 @@ flowchart BT
   class C2,C3 highlight
 ```
 
-Solid lines work today. Dotted lines are still to be built.
+Read it from top to bottom. Solid lines work today. Dotted lines are still to be built.
 
 ### What the PM decides
 
@@ -92,7 +95,7 @@ The system is still tied to AskOne, so this takes some manual work today.
 
 1. **Set the ground rules.** Adapt [AGENTS.md](AGENTS.md): your product overview, and what the agent must ask you about.
 2. **Write the product docs.** Ask the agent to document your product from its code, citing file and line.
-3. **Build the problem map.** Run the [prompts](docs/research/prompts.md) in order on your own interviews, tickets and emails.
+3. **Build the problem map.** Run the [prompts](docs/research/prompts.md) in order on your own interviews, tickets and emails. Skip prompts 2 and 3 unless Reddit has approved your API access: save useful threads in a file and use prompt 3b.
 4. **Point the refresh skill at your sources.** Change its source table and page link, and the AskOne wording in its page template.
 5. **Keep the checks.** They are what make the output worth trusting.
 
