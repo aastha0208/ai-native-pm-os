@@ -1,6 +1,6 @@
 # AI-native PM Operating System
 
-**An AI-native PM Operating System is about building layers of intelligence into Claude, one at a time.** It starts with Claude itself: the ground rules for how it works with you. Then you teach it your product, your customers, your market and how people behave, until it can help you decide what to build and learn whether it worked.
+**An AI-native PM Operating System is about building layers of intelligence into your coding agent, one at a time.** It starts with Claude itself: the ground rules for how it works with you. Then you teach it your product, your customers, your market and how people behave, until it can help you decide what to build and learn whether it worked.
 
 Each layer makes the next one smarter. Claude does the reading, sorting and scoring. The PM makes the decisions.
 
@@ -8,9 +8,9 @@ Each layer makes the next one smarter. Claude does the reading, sorting and scor
 
 ## The intelligence layers
 
-| Layer | What you build into Claude | On AskOne |
+| Layer | What you build into the agent | On AskOne |
 |---|---|---|
-| **1. Claude intelligence** | How it works with you: what it may do alone, what needs your approval, how it reports, and how its work is checked | [Operating rules](AGENTS.md#agency-and-approval-gates), [automatic checks](tests/unit/customer-research.test.ts) |
+| **1. Agent intelligence** | How it works with you: what it may do alone, what needs your approval, how it reports, and how its work is checked | [Operating rules](AGENTS.md#agency-and-approval-gates), [automatic checks](tests/unit/customer-research.test.ts) |
 | **2. Product intelligence** | What the product really does, read from the code, with a source for every claim | [Product docs](docs/README.md), [Product Primer](https://claude.ai/artifact/AunEevBTQk9vMoULWdJfw9) |
 | **3. Customer intelligence** | What customers struggle with, in their own words | [22 problems from 96 sources](docs/research/README.md) |
 | **4. Market intelligence** | What else customers could use, and where you can stand out | [Competitor comparison](docs/research/competitors.md) |
